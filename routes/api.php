@@ -27,10 +27,23 @@ Route::middleware('web', 'auth')->group(function () {
     Route::get('clients', function () {
         return \App\Models\Client::all();
     });
+    // Lots en stock, du plus proche de la péremption au plus lointain (FEFO) : la vente sort d'abord ce qui périme.
     Route::post('getLots', function () {
         return \App\Models\CommandeProduit::where('qte', '>', 0)
             ->where('produit_id', request()->id)
+            ->orderByRaw('expirationDate IS NULL')
+            ->orderBy('expirationDate')
+            ->orderBy('id')
             ->get();
+    });
+    // Référentiel public des médicaments : recherche par nom, DCI ou code-barres, et création de la fiche produit.
+    Route::get('referentiel', function () {
+        $q = trim((string) request('q', ''));
+
+        return mb_strlen($q) < 2 ? [] : \App\Models\MedicamentReference::recherche($q)->limit(12)->get();
+    });
+    Route::post('referentiel/{reference}/produit', function (\App\Models\MedicamentReference $reference) {
+        return $reference->versProduit()->fresh();
     });
     Route::post('lastLot', function () {
         return \App\Models\CommandeProduit::where('produit_id', request()->id)

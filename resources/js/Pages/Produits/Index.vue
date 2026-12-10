@@ -160,6 +160,27 @@ function closeModal() {
     editingProduct.value = null;
 }
 
+// Code-barres scanné ou tapé à la création : les champs vides sont remplis depuis le référentiel des médicaments.
+const referenceTrouvee = ref('');
+async function remplirDepuisReferentiel() {
+    referenceTrouvee.value = '';
+    const code = (form.barcode || '').trim();
+    if (isEditing.value || !/^\d{13}$/.test(code)) return;
+    try {
+        const [m] = (await axios.get('/api/referentiel', {params: {q: code}})).data;
+        if (!m) return;
+        form.label ||= m.nom;
+        form.dci ||= m.dci || '';
+        form.forme ||= m.forme || '';
+        form.dosage ||= m.dosage || '';
+        form.description ||= m.presentation || '';
+        if (!form.prix_public && m.ppv) form.prix_public = Number(m.ppv);
+        if (m.unites_boite && (!form.unite || form.unite === 1)) form.unite = m.unites_boite;
+        form.perissable = true;
+        referenceTrouvee.value = `Rempli depuis le référentiel : ${m.nom} (${m.presentation || ''}). Prix de 2014 à vérifier.`;
+    } catch {}
+}
+
 function generateBarcode() {
     form.barcode = Math.floor(100000 + Math.random() * 9999999999) + '';
 }
@@ -818,7 +839,7 @@ function formatCurrency(value) {
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5Z"/>
                                                         </svg>
                                                     </div>
-                                                    <input v-model="form.barcode" type="text" :disabled="isEditing"
+                                                    <input v-model="form.barcode" type="text" :disabled="isEditing" @keydown.enter.prevent="remplirDepuisReferentiel" @blur="remplirDepuisReferentiel"
                                                            class="block w-full rounded-xl border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 pl-10 pr-4 font-mono transition-colors disabled:bg-gray-50 disabled:text-gray-500"
                                                            placeholder="Code-barres">
                                                 </div>
@@ -830,6 +851,7 @@ function formatCurrency(value) {
                                                     Générer
                                                 </button>
                                             </div>
+                                            <p v-if="referenceTrouvee" class="mt-1.5 text-xs text-emerald-700">{{ referenceTrouvee }}</p>
                                             <InputError :message="form.errors.barcode" class="mt-1.5"/>
                                         </div>
 

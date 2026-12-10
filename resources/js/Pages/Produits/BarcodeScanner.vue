@@ -52,13 +52,50 @@ function onBarcodeKeydown(e) {
     }
 }
 
+// Douchette réglée en QWERTY sur un PC AZERTY : « &é"'(-è_çà » au lieu de « 1234567890 ».
+const AZERTY = {'&': '1', 'é': '2', '"': '3', "'": '4', '(': '5', '-': '6', 'è': '7', '_': '8', 'ç': '9', 'à': '0'};
+function corrigerAzerty(code) {
+    return /\d/.test(code) || !/^[&é"'(\-è_çà]+$/.test(code) ? code : [...code].map(c => AZERTY[c]).join('');
+}
+
+// Boîte connue du référentiel national mais pas encore dans les produits de la pharmacie.
+const aCreer = ref(null);
+const creation = ref(false);
+async function creerFiche() {
+    if (!aCreer.value) return;
+    creation.value = true;
+    try {
+        const res = await axios.post(`/api/referentiel/${aCreer.value.id}/produit`);
+        allProducts.value.push(res.data);
+        showStatus('success', `Fiche « ${res.data.label} » créée. Faites un approvisionnement pour avoir du stock.`);
+        aCreer.value = null;
+    } catch {
+        showStatus('error', 'Création impossible');
+    } finally {
+        creation.value = false;
+        focusBarcode();
+    }
+}
+
 async function processBarcode(code) {
     clearTimeout(statusTimeout);
+    code = corrigerAzerty(code);
+    aCreer.value = null;
 
     // Find product by barcode
     const product = allProducts.value.find(p => p.barcode === code);
 
     if (!product) {
+        if (/^\d{13}$/.test(code)) {
+            try {
+                const [ref] = (await axios.get('/api/referentiel', {params: {q: code}})).data;
+                if (ref) {
+                    aCreer.value = ref;
+                    showStatus('error', `${ref.nom} n'est pas encore dans vos produits.`);
+                    return;
+                }
+            } catch {}
+        }
         showStatus('error', `Aucun produit trouvé pour: ${code}`);
         return;
     }
@@ -254,6 +291,17 @@ onUnmounted(() => document.removeEventListener('keydown', onGlobalKeydown));
                         {{ scanMessage }}
                     </div>
                 </Transition>
+
+                <!-- Boîte trouvée dans le référentiel national -->
+                <div v-if="aCreer" class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                    <p class="font-semibold">{{ aCreer.nom }} <span class="font-normal">{{ aCreer.dosage }}</span></p>
+                    <p class="text-xs">{{ aCreer.dci }} · {{ aCreer.presentation }}<template v-if="aCreer.ppv"> · PPV 2014 : {{ aCreer.ppv }} DH (à vérifier)</template></p>
+                    <p class="mt-1 text-xs">Trouvé dans le référentiel des médicaments. Créez la fiche, puis ajoutez du stock par un approvisionnement.</p>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50" :disabled="creation" @click="creerFiche">Créer la fiche produit</button>
+                        <button type="button" class="rounded-lg px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-100" @click="aCreer = null; focusBarcode()">Ignorer</button>
+                    </div>
+                </div>
 
                 <!-- Divider -->
                 <div class="relative">
