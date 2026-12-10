@@ -2,7 +2,8 @@
 import {ref, computed, onMounted, onUnmounted, nextTick} from 'vue';
 import AutoComplete from 'primevue/autocomplete';
 import Button from 'primevue/button'
-const emit = defineEmits(['added', 'updated', 'removed']);
+import {usePage} from '@inertiajs/vue3';
+const emit = defineEmits(['added', 'updated', 'removed', 'carte']);
 
 const props = defineProps({
     produits: {type: Array, default: () => []}
@@ -82,11 +83,17 @@ async function processBarcode(code) {
     code = corrigerAzerty(code);
     aCreer.value = null;
 
+    // Carte Dwayno scannée dans le champ produit : on la passe au client.
+    if (/\/c\/[A-Za-z0-9]{40}/.test(code) || /^[A-Za-z0-9]{40}$/.test(code) || /^9\d{9}$/.test(code)) {
+        emit('carte', code);
+        return;
+    }
+
     // Find product by barcode
     const product = allProducts.value.find(p => p.barcode === code);
 
     if (!product) {
-        if (/^\d{13}$/.test(code)) {
+        if (/^\d{13}$/.test(code) && !usePage().props.officine?.para) {
             try {
                 const [ref] = (await axios.get('/api/referentiel', {params: {q: code}})).data;
                 if (ref) {

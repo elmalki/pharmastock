@@ -45,6 +45,20 @@ Route::middleware('web', 'auth')->group(function () {
     Route::post('referentiel/{reference}/produit', function (\App\Models\MedicamentReference $reference) {
         return $reference->versProduit()->fresh();
     });
+    // Liaison Dwayno : la caisse reconnaît le client (carte QR / code-barres ou téléphone). Voir App\Services\Dwayno.
+    Route::prefix('dwayno')->group(function () {
+        $relais = fn (string $methode, string $chemin, array $donnees = []) => (function () use ($methode, $chemin, $donnees) {
+            [$code, $json] = app(\App\Services\Dwayno::class)->appel($methode, $chemin, $donnees);
+
+            return response()->json($json, $code ?: 503);
+        })();
+
+        Route::get('client', fn () => $relais('get', 'client', ['code' => (string) request('code')]));
+        Route::post('bons', fn () => $relais('post', 'bons', ['client_id' => (int) request('client_id')]));
+        Route::get('bons/{code}', fn (string $code) => $relais('get', 'bons/'.rawurlencode($code)));
+        Route::get('preparations', fn () => $relais('get', 'preparations'));
+        Route::post('preparations/{id}', fn (int $id) => $relais('post', "preparations/{$id}", ['etape' => (string) request('etape')]))->whereNumber('id');
+    });
     Route::post('lastLot', function () {
         return \App\Models\CommandeProduit::where('produit_id', request()->id)
             ->latest('id')

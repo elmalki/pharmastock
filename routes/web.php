@@ -31,6 +31,8 @@ Route::middleware([
     Route::resource('clients', \App\Http\Controllers\ClientController::class);
     Route::get('ventes/{vente}/pdf', [\App\Http\Controllers\VenteController::class, 'pdf'])->name('ventes.pdf');
     Route::resource('ventes', \App\Http\Controllers\VenteController::class);
+    // Parapharmacie : produits d'ordonnances mixtes envoyés par la pharmacie (via Dwayno), à préparer pour le client.
+    Route::get('preparations', fn () => Inertia::render('Preparations/Index'))->name('preparations');
     Route::resource('produits', \App\Http\Controllers\ProduitController::class);
     Route::resource('commandes', \App\Http\Controllers\CommandeController::class);
     Route::get('destockages/pdf', [\App\Http\Controllers\DestockageController::class, 'yearPdf'])->name('destockages.pdf');

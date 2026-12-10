@@ -42,6 +42,14 @@ class HandleInertiaRequests extends Middleware
             'notifications'=>fn()=>auth()->user()?->unreadNotifications,
             'permissions'=>fn()=>auth()->user()?->getPermissionsViaRoles()->pluck('name')->toArray(),
             'roles'=>fn()=>auth()->user()?->getRoleNames(),
+            // Type d'installation (pharmacie ou parapharmacie) et liaison Dwayno.
+            'officine' => [
+                'type' => config('officine.type'),
+                'para' => config('officine.type') === 'parapharmacie',
+                'dwayno' => app(\App\Services\Dwayno::class)->actif(),
+                'marge' => config('officine.marge_defaut'),
+                'tva' => config('officine.tva_defaut'),
+            ],
             'enums' => [
                 'modes_paiement' => ModePaiement::values(),
                 'statuts_vente' => StatutVente::values(),

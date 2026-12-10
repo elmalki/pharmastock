@@ -1,6 +1,6 @@
 <script setup>
 import AppLayout from "@/Layouts/AppLayout.vue";
-import {router, Link, useForm} from '@inertiajs/vue3';
+import {router, Link, useForm, usePage} from '@inertiajs/vue3';
 import {ref, computed, nextTick} from "vue";
 import ConfirmationModal from "@/Components/ConfirmationModal.vue";
 import DangerButton from "@/Components/DangerButton.vue";
@@ -108,7 +108,13 @@ function nextStep() { if (currentStep.value < totalSteps) currentStep.value++ }
 function prevStep() { if (currentStep.value > 1) currentStep.value-- }
 function goToStep(step) { currentStep.value = step }
 
+// Installation parapharmacie : marque, gamme et durée d'usage à la place des champs du médicament.
+const para = computed(() => !!usePage().props.officine?.para);
+
 const form = useForm({
+    marque: '',
+    gamme: '',
+    duree_usage_jours: null,
     barcode: '',
     label: '',
     dci: '',
@@ -142,6 +148,9 @@ function openEdit(produit) {
     form.forme = produit.forme || '';
     form.dosage = produit.dosage || '';
     form.laboratoire = produit.laboratoire || '';
+    form.marque = produit.marque || '';
+    form.gamme = produit.gamme || '';
+    form.duree_usage_jours = produit.duree_usage_jours || null;
     form.description = produit.description || '';
     form.perissable = !!produit.perissable;
     form.ordonnance_requise = !!produit.ordonnance_requise;
@@ -165,7 +174,7 @@ const referenceTrouvee = ref('');
 async function remplirDepuisReferentiel() {
     referenceTrouvee.value = '';
     const code = (form.barcode || '').trim();
-    if (isEditing.value || !/^\d{13}$/.test(code)) return;
+    if (isEditing.value || para.value || !/^\d{13}$/.test(code)) return;
     try {
         const [m] = (await axios.get('/api/referentiel', {params: {q: code}})).data;
         if (!m) return;
@@ -891,12 +900,44 @@ function formatCurrency(value) {
                                                 </svg>
                                             </div>
                                             <div>
-                                                <h4 class="text-sm font-bold text-gray-900">Détails pharmaceutiques</h4>
-                                                <p class="text-xs text-gray-400">Composition et caractéristiques</p>
+                                                <h4 class="text-sm font-bold text-gray-900">{{ para ? 'Détails du produit' : 'Détails pharmaceutiques' }}</h4>
+                                                <p class="text-xs text-gray-400">{{ para ? 'Marque, gamme et durée d\'usage' : 'Composition et caractéristiques' }}</p>
                                             </div>
                                         </div>
 
-                                        <div class="grid grid-cols-2 gap-4">
+                                        <!-- Parapharmacie -->
+                                        <div v-if="para" class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Marque</label>
+                                                <input v-model="form.marque" type="text"
+                                                       class="block w-full rounded-xl border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-4 transition-colors"
+                                                       placeholder="Ex. : Bioderma, Avène, La Roche-Posay">
+                                                <InputError :message="form.errors.marque" class="mt-1.5"/>
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Gamme</label>
+                                                <input v-model="form.gamme" type="text"
+                                                       class="block w-full rounded-xl border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-4 transition-colors"
+                                                       placeholder="Ex. : Sensibio, Cicalfate">
+                                                <InputError :message="form.errors.gamme" class="mt-1.5"/>
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Contenance</label>
+                                                <input v-model="form.dosage" type="text"
+                                                       class="block w-full rounded-xl border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-4 transition-colors"
+                                                       placeholder="200 ml, 50 g…">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Durée d'usage (jours)</label>
+                                                <input v-model.number="form.duree_usage_jours" type="number" min="5" max="365"
+                                                       class="block w-full rounded-xl border border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm py-2.5 px-4 transition-colors"
+                                                       placeholder="Ex. : 30">
+                                                <p class="mt-1 text-xs text-gray-400">Le client reçoit un rappel peu avant la fin (s'il l'accepte).</p>
+                                                <InputError :message="form.errors.duree_usage_jours" class="mt-1.5"/>
+                                            </div>
+                                        </div>
+
+                                        <div v-if="!para" class="grid grid-cols-2 gap-4">
                                             <div>
                                                 <label class="block text-sm font-semibold text-gray-700 mb-1.5">DCI</label>
                                                 <input v-model="form.dci" type="text"
@@ -913,7 +954,7 @@ function formatCurrency(value) {
                                             </div>
                                         </div>
 
-                                        <div class="grid grid-cols-2 gap-4">
+                                        <div v-if="!para" class="grid grid-cols-2 gap-4">
                                             <div>
                                                 <label class="block text-sm font-semibold text-gray-700 mb-1.5">Dosage</label>
                                                 <input v-model="form.dosage" type="text"
@@ -954,7 +995,7 @@ function formatCurrency(value) {
                                                 </div>
                                             </label>
 
-                                            <label class="relative flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all"
+                                            <label v-if="!para" class="relative flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all"
                                                    :class="form.ordonnance_requise ? 'border-amber-300 bg-amber-50' : 'border-gray-200 bg-white hover:border-gray-300'">
                                                 <div class="relative">
                                                     <input type="checkbox" v-model="form.ordonnance_requise" class="sr-only peer">

@@ -59,7 +59,7 @@
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <span class="text-gray-400 text-xs font-medium">Dhs</span>
                         </div>
-                        <input type="number" step="0.01" v-model="entree.prix_achat"
+                        <input type="number" step="0.01" v-model="entree.prix_achat" @blur="prixParMarge"
                                class="block w-full rounded-xl border border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500 sm:text-sm py-2.5 pl-10 pr-4 tabular-nums transition-colors"
                                placeholder="0.00">
                     </div>
@@ -136,11 +136,22 @@
 import DatePicker from "primevue/datepicker";
 import {computed} from "vue";
 import Button from 'primevue/button'
+import {usePage} from '@inertiajs/vue3';
 
 const props = defineProps({entree: Object, label: String, id: Number, perissable: Boolean});
 const emit = defineEmits(['removeItem']);
 
 const remove = () => emit('remove-item', props.id);
+
+// Parapharmacie (prix libre) : TVA par défaut, et prix de vente proposé depuis la marge si on ne l'a pas saisi.
+const officine = usePage().props.officine ?? {};
+if (officine.para && (props.entree.tva === null || props.entree.tva === undefined)) props.entree.tva = officine.tva;
+function prixParMarge() {
+    const achat = parseFloat(props.entree.prix_achat) || 0;
+    if (!officine.para || achat <= 0 || parseFloat(props.entree.prix_vente) > 0) return;
+    const ttc = achat * (1 + (parseFloat(props.entree.tva) || 0) / 100);
+    props.entree.prix_vente = (Math.round(ttc * (1 + officine.marge / 100) * 10) / 10).toFixed(2);
+}
 
 const totalHT = computed(() => (parseFloat(props.entree.qte) || 0) * (parseFloat(props.entree.prix_achat) || 0));
 const totalTVA = computed(() => totalHT.value * (parseFloat(props.entree.tva) || 0) / 100);

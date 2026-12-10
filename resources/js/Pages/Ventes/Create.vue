@@ -8,6 +8,7 @@ import AutoComplete from 'primevue/autocomplete';
 import InputText from 'primevue/inputtext';
 import Select from 'primevue/select';
 import DatePicker from 'primevue/datepicker';
+import ClientDwayno from "@/Components/ClientDwayno.vue";
 
 const props = defineProps({nextNumero: String});
 const page = usePage();
@@ -21,8 +22,16 @@ const form = useForm({
     dateEcheance: null,
     montantPaye: 0,
     remise: 0,
-    produits: []
+    produits: [],
+    dwayno_client_id: null,
+    dwayno_client: null,
+    bon_code: null,
 });
+
+// Client reconnu par Dwayno (carte ou téléphone) et bon de fidélité appliqué (parapharmacie).
+const clientDwayno = ref(null);
+const bonDwayno = ref(null);
+const carteDwayno = ref(null);
 
 const allClients = ref([]);
 const clientSuggestions = ref([]);
@@ -56,7 +65,8 @@ const subtotal = computed(() => {
     return s;
 });
 const discountAmount = computed(() => (subtotal.value * (parseFloat(form.remise) || 0)) / 100);
-const total = computed(() => subtotal.value - discountAmount.value);
+const bonMontant = computed(() => bonDwayno.value ? Math.min(bonDwayno.value.valeur_dh, Math.max(0, subtotal.value - discountAmount.value)) : 0);
+const total = computed(() => subtotal.value - discountAmount.value - bonMontant.value);
 const totalArticles = computed(() => form.produits.length);
 const totalUnites = computed(() => {
     let s = 0;
@@ -98,12 +108,50 @@ function removeProduct(i) {
     form.produits.splice(i, 1);
 }
 
+// Familles courantes : une allergie à la pénicilline concerne aussi l'amoxicilline, etc. (aide, pas une garantie).
+const FAMILLES = {
+    penicilline: ['penicilline', 'amoxicilline', 'ampicilline', 'cloxacilline', 'oxacilline', 'pivmecillinam', 'amoxil', 'augmentin', 'clamoxyl'],
+    aspirine: ['aspirine', 'acide acetylsalicylique', 'aspegic', 'aspro', 'ibuprofene', 'diclofenac', 'ketoprofene', 'naproxene', 'voltarene', 'brufen', 'profenid'],
+    ains: ['ibuprofene', 'diclofenac', 'ketoprofene', 'naproxene', 'piroxicam', 'voltarene', 'brufen', 'profenid'],
+    sulfamide: ['sulfamethoxazole', 'cotrimoxazole', 'bactrim', 'sulfadiazine'],
+    codeine: ['codeine', 'codoliprane', 'tramadol'],
+};
+const sansAccents = (t) => (t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// Sécurité au comptoir : le produit rappelle-t-il une allergie déclarée par le patient ?
+function allergieTouchee(product) {
+    const texte = sansAccents(`${product.label} ${product.dci ?? ''}`);
+    return (clientDwayno.value?.allergies ?? []).find(a => {
+        const mot = sansAccents(a).trim();
+        if (mot.length < 4) return false;
+        const famille = Object.entries(FAMILLES).find(([cle]) => mot.includes(cle))?.[1] ?? [];
+        return texte.includes(mot) || texte.includes(mot.slice(0, 6)) || famille.some(m => texte.includes(m));
+    });
+}
+
+// Client reconnu après le scan des produits : on vérifie aussi le panier déjà rempli.
+watch(clientDwayno, (c) => {
+    if (!c?.allergies?.length) return;
+    const touches = form.produits.filter(p => allergieTouchee(p)).map(p => p.label);
+    if (touches.length) alert(`ATTENTION allergie déclarée (${c.allergies.join(', ')}) :\n${touches.join('\n')}`);
+});
+
 function onProductAdded(product) {
+    const allergie = allergieTouchee(product);
+    if (allergie && !confirm(`ATTENTION : le patient a déclaré une allergie « ${allergie} ».
+${product.label}${product.dci ? ' (' + product.dci + ')' : ''}
+
+Ajouter quand même ?`)) {
+        return;
+    }
     form.produits.push(product);
 }
 
 function submit() {
     form.montantPaye = total.value;
+    form.dwayno_client_id = clientDwayno.value?.id ?? null;
+    form.dwayno_client = clientDwayno.value ? `${clientDwayno.value.prenom ?? ''} ${clientDwayno.value.nom ?? ''}`.trim() : null;
+    form.bon_code = bonDwayno.value?.code ?? null;
     form.post(route('ventes.store'));
 }
 
@@ -116,6 +164,8 @@ function resetForm() {
     form.montantPaye = 0;
     form.dateEcheance = null;
     montantRecu.value = null;
+    clientDwayno.value = null;
+    bonDwayno.value = null;
     const defaultClient = allClients.value.find(c => c.id === 1) || allClients.value[0] || null;
     selectedClient.value = defaultClient;
     form.client_id = defaultClient ? defaultClient.id : null;
@@ -173,6 +223,7 @@ function resetForm() {
                                     </template>
                                 </AutoComplete>
                             </div>
+                            <ClientDwayno ref="carteDwayno" v-model:client="clientDwayno" v-model:bon="bonDwayno"/>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-medium text-gray-600 mb-1">Date</label>
@@ -205,6 +256,10 @@ function resetForm() {
                                 <div v-if="(form.remise || 0) > 0" class="flex justify-between text-sm">
                                     <span class="text-gray-500">Remise ({{ form.remise }}%)</span>
                                     <span class="font-medium tabular-nums text-red-500">- {{ fmt(discountAmount) }}</span>
+                                </div>
+                                <div v-if="bonMontant > 0" class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Bon fidélité {{ bonDwayno.code }}</span>
+                                    <span class="font-medium tabular-nums text-red-500">- {{ fmt(bonMontant) }}</span>
                                 </div>
                             </div>
                             <div class="bg-slate-800 px-4 py-4">
@@ -272,7 +327,7 @@ function resetForm() {
                 <!-- ===== RIGHT: SIDEBAR ===== -->
                 <div class="lg:col-span-7 xl:col-span-8 space-y-4">
                     <!-- Barcode Scanner + Product search -->
-                    <BarcodeScanner :produits="form.produits" @added="onProductAdded" @updated="() => {}" @removed="() => {}"/>
+                    <BarcodeScanner :produits="form.produits" @carte="(c) => carteDwayno?.chercher(c)" @added="onProductAdded" @updated="() => {}" @removed="() => {}"/>
 
                     <!-- Cart header -->
                     <div class="flex items-center justify-between">

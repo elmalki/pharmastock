@@ -43,6 +43,7 @@
 import 'vuetify/styles'
 import {ref, watch} from 'vue'
 import ProductInput from "@/Pages/Produits/product-input.vue";
+import {usePage} from '@inertiajs/vue3';
 const emit = defineEmits(['selected'])
 const props = defineProps({produits:Array})
 let produits = []
@@ -94,6 +95,11 @@ async function scannerBoite() {
     if (!code) return
     const connu = produits.find(p => p.barcode === code)
     if (connu) return ajouterAuPanier(connu, 'ajouté')
+    if (usePage().props.officine?.para) {
+        messageOk.value = false
+        message.value = `Code ${code} inconnu : créez le produit dans Produits (marque, gamme, prix).`
+        return
+    }
     try {
         const [reference] = (await axios.get('/api/referentiel', {params: {q: code}})).data
         if (!reference) {

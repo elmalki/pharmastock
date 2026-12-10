@@ -19,6 +19,7 @@ class Produit extends Model
         'barcode', 'label', 'dci', 'forme', 'dosage', 'laboratoire',
         'unite', 'description', 'perissable', 'ordonnance_requise',
         'prix_public', 'limit_command', 'generated', 'categorie_id',
+        'marque', 'gamme', 'duree_usage_jours',
     ];
     protected $with = ['categorie'];
     protected $appends = ['qte', 'qtePerime'];

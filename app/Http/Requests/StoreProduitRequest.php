@@ -36,6 +36,9 @@ class StoreProduitRequest extends FormRequest
             'generated' => 'boolean',
             'limit_command' => 'nullable|integer|min:0',
             'categorie_id' => 'nullable|exists:categories,id',
+            'marque' => 'nullable|string|max:80',
+            'gamme' => 'nullable|string|max:80',
+            'duree_usage_jours' => 'nullable|integer|min:5|max:365',
         ];
     }
 

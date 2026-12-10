@@ -160,7 +160,7 @@ class VenteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreVenteRequest $request)
+    public function store(StoreVenteRequest $request, \App\Services\Dwayno $dwayno)
     {
         DB::beginTransaction();
 
@@ -176,6 +176,22 @@ class VenteController extends Controller
             // 2. Calculer la remise et le total
             $remisePercent = (float)$request->remise;
             $remiseAmount = ($subtotal * $remisePercent) / 100;
+
+            // Bon de fidélité (parapharmacie seulement) : vérifié auprès de Dwayno, il s'ajoute à la remise.
+            $bonCode = null;
+            $bonMontant = 0;
+            if ($request->filled('bon_code')) {
+                if (config('officine.type') !== 'parapharmacie') {
+                    throw new \Exception('Les bons de fidélité ne s\'utilisent qu\'à la parapharmacie.');
+                }
+                [$code, $json] = $dwayno->appel('get', 'bons/'.rawurlencode($request->bon_code));
+                if ($code !== 200 || ($json['bon']['etat'] ?? null) !== 'valide') {
+                    throw new \Exception('Bon refusé : '.($json['message'] ?? ('état '.($json['bon']['etat'] ?? 'inconnu'))));
+                }
+                $bonCode = $json['bon']['code'];
+                $bonMontant = round(min((float) $json['bon']['valeur_dh'], max(0, $subtotal - $remiseAmount)), 2);
+                $remiseAmount += $bonMontant;
+            }
             $total = $subtotal - $remiseAmount;
 
             // 3. Créer la vente principale
@@ -192,6 +208,10 @@ class VenteController extends Controller
                 'montantPaye' => $request->montantPaye,
                 'reste' => $total - $request->montantPaye,
                 'statut' => $request->montantPaye >= $total ? 'payé' : 'partiel',
+                'dwayno_client_id' => $request->dwayno_client_id ?: null,
+                'dwayno_client' => $request->dwayno_client_id ? $request->dwayno_client : null,
+                'bon_code' => $bonCode,
+                'bon_montant' => $bonMontant,
             ]);
 
             // 4. Traiter chaque produit et ses lots
@@ -234,7 +254,20 @@ class VenteController extends Controller
             }
 
             $this->syncCaisseMouvement($vente);
+
+            // Le bon ne sert qu'une fois : on le consomme avant de valider la vente.
+            if ($bonCode) {
+                [$code, $json] = $dwayno->appel('post', 'bons/'.rawurlencode($bonCode).'/utiliser');
+                if ($code !== 200) {
+                    throw new \Exception('Bon refusé : '.($json['message'] ?? 'Dwayno ne répond pas, réessayez ou retirez le bon.'));
+                }
+            }
             DB::commit();
+
+            // Points (parapharmacie) ou relevé mutuelle (pharmacie) ; en cas d'échec, renvoi plus tard.
+            $dwayno->envoyerVente($vente);
+            Vente::whereNotNull('dwayno_client_id')->whereNull('dwayno_envoye_le')->where('id', '!=', $vente->id)
+                ->where('created_at', '>=', now()->subDays(30))->limit(5)->get()->each(fn ($v) => $dwayno->envoyerVente($v));
 
             return redirect()->route('ventes.index')
                 ->with('success', "Vente #{$vente->n_facture} créée avec succès! Total: " . number_format($total, 2) . " MAD");
@@ -461,6 +494,9 @@ class VenteController extends Controller
             $vente->delete();
 
             DB::commit();
+
+            // Dwayno : la vente sort du relevé, ou ses points sont repris.
+            app(\App\Services\Dwayno::class)->annulerVente($vente);
 
             return redirect()->route('ventes.index')
                 ->dangerBanner('Vente supprimée');
