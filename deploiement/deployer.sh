@@ -40,6 +40,7 @@ rm -rf "$TMP"
 
 echo "== Vérification"
 sleep 3
-for p in login; do
-  curl -s -o /dev/null -w "https://pharmastock.kmt-service.com/$p -> %{http_code}\n" "https://pharmastock.kmt-service.com/$p"
+for c in "${CIBLES[@]}"; do
+  d=$([ "$c" = parastock ] && echo para.kmt-service.com || echo pharmastock.kmt-service.com)
+  curl -s -o /dev/null -w "https://$d/login -> %{http_code}\n" "https://$d/login"
 done
