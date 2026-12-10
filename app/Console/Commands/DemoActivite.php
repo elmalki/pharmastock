@@ -98,7 +98,8 @@ class DemoActivite extends Command
     /** Produits du stock + médicaments courants pris dans le référentiel. */
     private function produits()
     {
-        foreach (self::COURANTS as $nom) {
+        // Parapharmacie : seulement ses propres produits (aucun médicament).
+        foreach (config('officine.type') === 'parapharmacie' ? [] : self::COURANTS as $nom) {
             $ref = MedicamentReference::whereNotNull('code_ean')->whereNotNull('ppv')->where('ppv', '>', 0)
                 ->where('nom', 'like', $nom.'%')->orderBy('ppv')->first();
             $ref?->versProduit();
