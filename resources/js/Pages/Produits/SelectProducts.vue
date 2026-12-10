@@ -1,13 +1,13 @@
 <template>
     <div class="mt-6">
         <!-- Réception rapide : chaque boîte scannée ajoute le produit (fiche créée depuis le référentiel si besoin) -->
-        <form class="mb-4" @submit.prevent="scannerBoite">
+        <div class="mb-4">
             <label class="mb-1 block text-xs font-semibold uppercase tracking-wider text-gray-500">Scanner les boîtes reçues</label>
-            <input v-model="scan" type="text" autocomplete="off"
+            <input v-model="scan" type="text" autocomplete="off" @keydown.enter.prevent="scannerBoite"
                    class="block w-full rounded-xl border border-gray-300 px-4 py-2.5 font-mono tracking-wider focus:border-emerald-500 focus:ring-emerald-500"
                    placeholder="Scannez le code-barres de la boîte, puis Entrée">
             <p v-if="message" class="mt-1 text-xs" :class="messageOk ? 'text-emerald-700' : 'text-red-700'">{{ message }}</p>
-        </form>
+        </div>
         <v-layout row>
             <v-autocomplete
                 multiple
