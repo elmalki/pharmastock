@@ -15,6 +15,9 @@ Route::get('/', function () {
     ]);
 });
 
+// Démo depuis kmt-service.com : jeton vérifié par le service de codes, puis connexion au compte de démonstration.
+Route::get('/demo/entrer', [\App\Http\Controllers\DemoController::class, 'entrer'])->middleware('throttle:30,1')->name('demo.entrer');
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
