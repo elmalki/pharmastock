@@ -40,6 +40,17 @@ Route::middleware([
     Route::resource('users', \App\Http\Controllers\UserController::class);
     Route::resource('roles', \App\Http\Controllers\RoleController::class);
     Route::resource('permissions', \App\Http\Controllers\PermissionController::class);
+    // Inventaire initial (installation) : scan boîte par boîte ou import Excel.
+    Route::prefix('inventaire')->name('inventaire.')->controller(\App\Http\Controllers\InventaireController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('scan', 'scan')->name('scan');
+        Route::get('recherche', 'recherche')->name('recherche');
+        Route::post('produit', 'creerProduit')->name('produit');
+        Route::post('lignes', 'ajouter')->name('ajouter');
+        Route::delete('lignes/{id}', 'supprimer')->whereNumber('id')->name('supprimer');
+        Route::get('modele', 'modele')->name('modele');
+        Route::post('import', 'import')->name('import');
+    });
     Route::get('caisse', [\App\Http\Controllers\CaisseController::class, 'index'])->name('caisse.index');
     Route::post('caisse/vider', [\App\Http\Controllers\CaisseController::class, 'vider'])->name('caisse.vider');
     Route::get('export', [\App\Http\Controllers\ProduitController::class,'export']);
