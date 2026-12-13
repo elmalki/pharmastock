@@ -264,6 +264,8 @@ class VenteController extends Controller
             }
             DB::commit();
 
+            \App\Services\NotifChef::vente($vente);
+
             // Points (parapharmacie) ou relevé mutuelle (pharmacie) ; en cas d'échec, renvoi plus tard.
             $dwayno->envoyerVente($vente);
             Vente::whereNotNull('dwayno_client_id')->whereNull('dwayno_envoye_le')->where('id', '!=', $vente->id)

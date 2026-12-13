@@ -7,6 +7,17 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// Application du chef (APK) : jeton Sanctum, pas de session.
+Route::prefix('chef')->name('chef.')->group(function () {
+    Route::post('connexion', [\App\Http\Controllers\Api\ChefController::class, 'connexion'])->middleware('throttle:10,1')->name('connexion');
+    Route::middleware(['auth:sanctum', 'throttle:120,1'])->group(function () {
+        Route::get('tableau', [\App\Http\Controllers\Api\ChefController::class, 'tableau'])->name('tableau');
+        Route::get('alertes', [\App\Http\Controllers\Api\ChefController::class, 'alertes'])->name('alertes');
+        Route::post('appareil', [\App\Http\Controllers\Api\ChefController::class, 'appareil'])->name('appareil');
+        Route::post('deconnexion', [\App\Http\Controllers\Api\ChefController::class, 'deconnexion'])->name('deconnexion');
+    });
+});
+
 Route::middleware('web', 'auth')->group(function () {
     Route::get('produits', function () {
         return \App\Models\Produit::all();

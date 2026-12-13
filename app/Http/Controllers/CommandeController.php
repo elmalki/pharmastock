@@ -86,6 +86,7 @@ class CommandeController extends Controller
             $commande->produits()->attach($produit['id'],$data);
         }
         $commande->update();
+        \App\Services\NotifChef::appro($commande);
         return redirect()->route('commandes.index')->banner('Commande crée avec succes');
 
     }
