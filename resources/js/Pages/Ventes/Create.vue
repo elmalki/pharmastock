@@ -174,7 +174,7 @@ function resetForm() {
 
 <template>
     <AppLayout title="Nouvelle Vente">
-        <div class="py-6 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto" @keydown.enter.prevent="">
+        <div class="py-6 px-3 sm:px-6 lg:px-8 max-w-[1400px] mx-auto pb-28 lg:pb-6" @keydown.enter.prevent="">
             <Breadcrumbs :pages="[
                 {name: 'Ventes', href: route('ventes.index'), current: false},
                 {name: 'Nouvelle Vente', href: route('ventes.create'), current: true}
@@ -184,9 +184,10 @@ function resetForm() {
                 <p class="text-sm text-red-700">{{ form.errors.error }}</p>
             </div>
 
-            <div class="mt-4 lg:grid lg:grid-cols-12 lg:gap-6">
+            <!-- Téléphone : d'abord le scan et le panier, puis le client et le paiement ; total et validation en bas d'écran -->
+            <div class="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-6">
                 <!-- ===== LEFT: CART ===== -->
-                <div class="lg:col-span-5 xl:col-span-4 lg:mt-0">
+                <div class="order-2 lg:order-1 lg:col-span-5 xl:col-span-4 lg:mt-0">
                     <div class="lg:sticky lg:top-24 space-y-4">
                         <!-- Order details -->
                         <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 space-y-3">
@@ -325,7 +326,7 @@ function resetForm() {
                     </div>
                 </div>
                 <!-- ===== RIGHT: SIDEBAR ===== -->
-                <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+                <div class="order-1 lg:order-2 lg:col-span-7 xl:col-span-8 space-y-4">
                     <!-- Barcode Scanner + Product search -->
                     <BarcodeScanner :produits="form.produits" @carte="(c) => carteDwayno?.chercher(c)" @added="onProductAdded" @updated="() => {}" @removed="() => {}"/>
 
@@ -364,15 +365,15 @@ function resetForm() {
                             </div>
                             <div class="flex items-center gap-3 flex-shrink-0">
                                 <span class="text-sm font-bold text-indigo-600 tabular-nums">{{ fmt(productSubtotal(item)) }}</span>
-                                <button type="button" @click="removeProduct(ii)" class="w-7 h-7 flex items-center justify-center rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors">
+                                <button type="button" @click="removeProduct(ii)" aria-label="Retirer" class="w-10 h-10 lg:w-7 lg:h-7 flex items-center justify-center rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
                             </div>
                         </div>
                         <!-- Lots -->
                         <div class="divide-y divide-gray-100">
-                            <div v-for="(lot, li) in item.lots" :key="li" class="flex items-center gap-4 px-4 py-2.5 hover:bg-gray-50/50">
-                                <div class="flex-1 min-w-0">
+                            <div v-for="(lot, li) in item.lots" :key="li" class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 hover:bg-gray-50/50">
+                                <div class="basis-full sm:basis-0 flex-1 min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span class="font-mono text-xs font-medium text-gray-700">{{ lot.n_lot }}</span>
                                         <span class="text-xs text-gray-400">&middot;</span>
@@ -386,20 +387,33 @@ function resetForm() {
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1 flex-shrink-0">
-                                    <button type="button" @click="decreaseQuantity(ii, li)" class="w-7 h-7 flex items-center justify-center rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-500">
+                                    <button type="button" @click="decreaseQuantity(ii, li)" aria-label="Moins" class="w-10 h-10 lg:w-7 lg:h-7 flex items-center justify-center rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-500">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"/></svg>
                                     </button>
-                                    <input type="number" v-model.number="lot.sortie" :max="lot.qte" class="w-16 text-center rounded-md border-gray-200 py-1 text-sm font-semibold tabular-nums focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" :class="lot.sortie < 0 ? 'text-red-600' : ''"/>
-                                    <button type="button" @click="increaseQuantity(ii, li)" :class="{'opacity-30 cursor-not-allowed': lot.sortie >= lot.qte}" class="w-7 h-7 flex items-center justify-center rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-500">
+                                    <input type="number" v-model.number="lot.sortie" :max="lot.qte" inputmode="numeric" class="w-16 h-10 lg:h-auto text-center rounded-md border-gray-200 py-1 text-sm font-semibold tabular-nums focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" :class="lot.sortie < 0 ? 'text-red-600' : ''"/>
+                                    <button type="button" @click="increaseQuantity(ii, li)" :class="{'opacity-30 cursor-not-allowed': lot.sortie >= lot.qte}" aria-label="Plus" class="w-10 h-10 lg:w-7 lg:h-7 flex items-center justify-center rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-500">
                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                                     </button>
                                 </div>
-                                <div class="w-24 text-right flex-shrink-0">
+                                <div class="ml-auto w-24 text-right flex-shrink-0">
                                     <span class="text-sm font-semibold tabular-nums" :class="(lot.sortie || 0) > 0 ? 'text-gray-900' : 'text-gray-300'">{{ fmt((lot.sortie || 0) * (lot.prix_vente || 0)) }}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+            <!-- Téléphone : total et validation toujours visibles -->
+            <div class="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+                <div class="mx-auto flex max-w-[1400px] items-center gap-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs text-gray-500">{{ totalArticles }} article{{ totalArticles > 1 ? 's' : '' }} &middot; {{ totalUnites }} unité{{ totalUnites > 1 ? 's' : '' }}</p>
+                        <p class="text-xl font-bold tabular-nums text-gray-900">{{ fmt(total) }}</p>
+                    </div>
+                    <button type="button" @click="submit" :disabled="form.processing || form.produits.length === 0"
+                            class="min-h-[48px] rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white disabled:opacity-40">
+                        {{ form.processing ? 'Traitement...' : 'Valider la vente' }}
+                    </button>
                 </div>
             </div>
         </div>

@@ -3,6 +3,7 @@ import {ref, computed, onMounted, onUnmounted, nextTick} from 'vue';
 import AutoComplete from 'primevue/autocomplete';
 import Button from 'primevue/button'
 import {usePage} from '@inertiajs/vue3';
+import ScanCamera from '@/Components/ScanCamera.vue';
 const emit = defineEmits(['added', 'updated', 'removed', 'carte']);
 
 const props = defineProps({
@@ -280,6 +281,9 @@ onUnmounted(() => document.removeEventListener('keydown', onGlobalKeydown));
                         </div>
                     </div>
                 </div>
+
+                <!-- Caméra du téléphone : une boîte lue = le même effet qu'un scan à la douchette -->
+                <ScanCamera titre="Scanner les boîtes avec la caméra" @code="(c) => processBarcode(c.ean || c.brut)"/>
 
                 <!-- Status toast -->
                 <Transition

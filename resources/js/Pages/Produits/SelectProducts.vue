@@ -6,6 +6,7 @@
             <input v-model="scan" type="text" autocomplete="off" @keydown.enter.prevent="scannerBoite"
                    class="block w-full rounded-xl border border-gray-300 px-4 py-2.5 font-mono tracking-wider focus:border-emerald-500 focus:ring-emerald-500"
                    placeholder="Scannez le code-barres de la boîte, puis Entrée">
+            <ScanCamera class="mt-2" titre="Scanner les boîtes avec la caméra" @code="scannerCamera"/>
             <p v-if="message" class="mt-1 text-xs" :class="messageOk ? 'text-emerald-700' : 'text-red-700'">{{ message }}</p>
         </div>
         <v-layout row>
@@ -44,6 +45,8 @@ import 'vuetify/styles'
 import {ref, watch} from 'vue'
 import ProductInput from "@/Pages/Produits/product-input.vue";
 import {usePage} from '@inertiajs/vue3';
+import ScanCamera from '@/Components/ScanCamera.vue';
+import {lireCodeBoite} from '@/Components/gs1.js';
 const emit = defineEmits(['selected'])
 const props = defineProps({produits:Array})
 let produits = []
@@ -82,17 +85,35 @@ const corrigerAzerty = (code) => /\d/.test(code) || !/^[&é"'(\-è_çà]+$/.test
 const scan = ref('')
 const message = ref('')
 const messageOk = ref(true)
+// Chaque boîte scannée compte pour 1 ; le DataMatrix remplit aussi le lot et la péremption.
+let lu = {expiration: null, lot: null}
 const ajouterAuPanier = (produit, origine) => {
-    if (!selected.value?.some(p => p.id === produit.id)) {
+    const deja = selected.value?.find(p => p.id === produit.id)
+    if (!deja) {
         selected.value = [...(selected.value || []), produit]
     }
+    const e = (deja ?? produit).entree
+    e.qte = (parseInt(e.qte) || 0) + 1
+    if (lu.lot && !e.n_lot) e.n_lot = lu.lot
+    if (lu.expiration && !e.expirationDate) {
+        const [a, m, j] = lu.expiration.split('-').map(Number)
+        e.expirationDate = new Date(a, m - 1, j, 12)
+    }
     messageOk.value = true
-    message.value = `${produit.label} ${origine}. Renseignez le lot, la quantité et la péremption ci-dessous.`
+    message.value = `${produit.label} ${deja ? '' : origine + ' '}: ${e.qte} boîte${e.qte > 1 ? 's' : ''}.`
+        + (lu.lot || lu.expiration ? ` Lot ${lu.lot ?? '—'}, péremption ${lu.expiration ?? '—'} lus sur la boîte.` : ' Vérifiez le lot et la péremption ci-dessous.')
+}
+function scannerCamera(c) {
+    scan.value = c.brut
+    scannerBoite()
 }
 async function scannerBoite() {
-    const code = corrigerAzerty(scan.value.trim())
+    const brut = scan.value.trim()
     scan.value = ''
-    if (!code) return
+    if (!brut) return
+    const boite = lireCodeBoite(corrigerAzerty(brut))
+    lu = {expiration: boite.expiration, lot: boite.lot}
+    const code = boite.ean
     const connu = produits.find(p => p.barcode === code)
     if (connu) return ajouterAuPanier(connu, 'ajouté')
     if (usePage().props.officine?.para) {
