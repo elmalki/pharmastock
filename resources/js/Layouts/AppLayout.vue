@@ -1,5 +1,6 @@
 <script setup>
-import {ref} from 'vue';
+import {onMounted, ref} from 'vue';
+import {demarrerEnvoi} from '@/caisseHorsLigne.js';
 import {Head, Link, router, usePage} from '@inertiajs/vue3';
 import ApplicationMark from '@/Components/ApplicationMark.vue';
 import Banner from '@/Components/Banner.vue';
@@ -38,6 +39,9 @@ const switchToTeam = (team) => {
 };
 
 const logout = () => router.post(route('logout'));
+
+// Ventes faites sans internet : envoyées dès que la connexion revient, quelle que soit la page ouverte.
+onMounted(demarrerEnvoi);
 </script>
 
 <template>

@@ -144,7 +144,8 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Inscription libre fermée : les comptes sont créés par l'administrateur (INSCRIPTION_OUVERTE=true pour la rouvrir).
+        ...(env('INSCRIPTION_OUVERTE', false) ? [Features::registration()] : []),
         Features::resetPasswords(),
         // Features::emailVerification(),
         Features::updateProfileInformation(),

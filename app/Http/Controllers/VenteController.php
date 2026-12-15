@@ -162,6 +162,18 @@ class VenteController extends Controller
      */
     public function store(StoreVenteRequest $request, \App\Services\Dwayno $dwayno)
     {
+        // Vente gardée par la caisse pendant une coupure d'internet, puis renvoyée : déjà reçue = rien à refaire.
+        $cle = $request->input('cle_locale');
+        if ($cle && Vente::withTrashed()->where('cle_locale', $cle)->exists()) {
+            return $request->wantsJson() ? response()->json(['ok' => true, 'deja' => true])
+                : redirect()->route('ventes.index')->with('success', 'Vente déjà enregistrée.');
+        }
+        // Numéro déjà pris (vente renvoyée en retard, deux caisses) : le serveur donne le prochain numéro libre.
+        $numero = $request->n_facture;
+        if ($cle || !$numero || Vente::withTrashed()->where('n_facture', $numero)->exists()) {
+            $numero = self::nextNumeroFacture();
+        }
+
         DB::beginTransaction();
 
         try {
@@ -196,7 +208,8 @@ class VenteController extends Controller
 
             // 3. Créer la vente principale
             $vente = Vente::create([
-                'n_facture' => $request->n_facture,
+                'n_facture' => $numero,
+                'cle_locale' => $cle,
                 'client_id' => $request->client_id,
                 'user_id' => Auth::id(),
                 'date' => $request->date,
@@ -271,6 +284,9 @@ class VenteController extends Controller
             Vente::whereNotNull('dwayno_client_id')->whereNull('dwayno_envoye_le')->where('id', '!=', $vente->id)
                 ->where('created_at', '>=', now()->subDays(30))->limit(5)->get()->each(fn ($v) => $dwayno->envoyerVente($v));
 
+            if ($request->wantsJson()) {
+                return response()->json(['ok' => true, 'n_facture' => $vente->n_facture]);
+            }
             return redirect()->route('ventes.index')
                 ->with('success', "Vente #{$vente->n_facture} créée avec succès! Total: " . number_format($total, 2) . " MAD");
 
@@ -280,6 +296,9 @@ class VenteController extends Controller
             // Rollback en cas d'erreur
             DB::rollBack();
 
+            if ($request->wantsJson()) {
+                return response()->json(['message' => 'Erreur lors de la création de la vente: ' . $e->getMessage()], 500);
+            }
             return back()
                 ->withErrors(['error' => 'Erreur lors de la création de la vente: ' . $e->getMessage()])
                 ->withInput();

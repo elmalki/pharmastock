@@ -19,7 +19,7 @@ class Vente extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'n_facture', 'date', 'paiement', 'dateEcheance', 'ordonnance',
+        'n_facture', 'cle_locale', 'date', 'paiement', 'dateEcheance', 'ordonnance',
         'montantPaye', 'subtotal', 'remise', 'remise_amount', 'reste',
         'statut', 'benefice', 'client_id', 'user_id',
         'dwayno_client_id', 'dwayno_client', 'bon_code', 'bon_montant',

@@ -9,6 +9,7 @@ import InputText from 'primevue/inputtext';
 import Select from 'primevue/select';
 import DatePicker from 'primevue/datepicker';
 import ClientDwayno from "@/Components/ClientDwayno.vue";
+import {enLigne, enAttente, envoiEnCours, serveurJoignable, garderVente, envoyerEnAttente, oublierVente, demarrerEnvoi} from '@/caisseHorsLigne.js';
 
 const props = defineProps({nextNumero: String});
 const page = usePage();
@@ -147,11 +148,23 @@ Ajouter quand même ?`)) {
     form.produits.push(product);
 }
 
-function submit() {
+const venteGardee = ref('');
+onMounted(demarrerEnvoi);
+
+async function submit() {
+    if (form.processing || form.produits.length === 0) return;
     form.montantPaye = total.value;
     form.dwayno_client_id = clientDwayno.value?.id ?? null;
     form.dwayno_client = clientDwayno.value ? `${clientDwayno.value.prenom ?? ''} ${clientDwayno.value.nom ?? ''}`.trim() : null;
     form.bon_code = bonDwayno.value?.code ?? null;
+    // Pas d'internet : la vente est gardée sur l'appareil et partira toute seule au retour de la connexion.
+    if (!(await serveurJoignable())) {
+        garderVente(form.data());
+        venteGardee.value = `Vente de ${fmt(total.value)} gardée sur l'appareil. Elle sera envoyée dès le retour d'internet.`;
+        resetForm();
+        setTimeout(() => (venteGardee.value = ''), 8000);
+        return;
+    }
     form.post(route('ventes.store'));
 }
 
@@ -182,6 +195,31 @@ function resetForm() {
 
             <div v-if="form.errors.error" class="mt-4 rounded-lg bg-red-50 p-4 border border-red-200">
                 <p class="text-sm text-red-700">{{ form.errors.error }}</p>
+            </div>
+
+            <!-- Caisse sans internet : état de la connexion et ventes qui attendent d'être envoyées -->
+            <div v-if="!enLigne" class="mt-4 rounded-xl bg-amber-100 px-4 py-3 text-sm font-medium text-amber-950 ring-1 ring-amber-300">
+                Pas de connexion internet. Vous pouvez continuer à vendre : les ventes sont gardées sur l'appareil.
+                Ne fermez pas cette page.
+            </div>
+            <div v-if="venteGardee" class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 ring-1 ring-emerald-300">
+                {{ venteGardee }}
+            </div>
+            <div v-if="enAttente.length" class="mt-3 rounded-xl bg-white px-4 py-3 text-sm text-gray-900 ring-1 ring-gray-200">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-semibold">{{ enAttente.length }} vente{{ enAttente.length > 1 ? 's' : '' }} en attente d'envoi</span>
+                    <button type="button" @click="envoyerEnAttente" :disabled="envoiEnCours"
+                            class="min-h-[40px] rounded-lg bg-slate-800 px-3 text-sm font-semibold text-white disabled:opacity-50">
+                        {{ envoiEnCours ? 'Envoi…' : 'Envoyer maintenant' }}
+                    </button>
+                </div>
+                <ul v-if="enAttente.some(v => v.erreur)" class="mt-2 space-y-1">
+                    <li v-for="v in enAttente.filter(v => v.erreur)" :key="v.cle" class="flex flex-wrap items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-red-900">
+                        <span class="flex-1">Vente du {{ new Date(v.quand).toLocaleString('fr-FR') }} refusée : {{ v.erreur }}</span>
+                        <button type="button" class="min-h-[40px] rounded-lg bg-white px-3 font-semibold ring-1 ring-red-300"
+                                @click="oublierVente(v.cle)">Retirer</button>
+                    </li>
+                </ul>
             </div>
 
             <!-- Téléphone : d'abord le scan et le panier, puis le client et le paiement ; total et validation en bas d'écran -->

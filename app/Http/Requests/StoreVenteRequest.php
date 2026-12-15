@@ -26,6 +26,7 @@ class StoreVenteRequest extends FormRequest
             'paiement' => 'required|string',
             'client_id' => 'nullable|exists:clients,id',
             'n_facture' => 'nullable|string|max:255',
+            'cle_locale' => 'nullable|string|max:40',
             'dateEcheance' => 'nullable|date',
             'montantPaye' => 'required|numeric',
             'remise' => 'nullable|numeric|min:0|max:100',

@@ -26,7 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
-            if (!app()->environment(['local', 'testing']) && in_array($response->getStatusCode(), [500, 503, 404, 403])) {
+            // Les appels JSON (axios, application du chef) gardent leur réponse JSON.
+            if (!app()->environment(['local', 'testing']) && !$request->expectsJson() && !$request->is('api/*') && in_array($response->getStatusCode(), [500, 503, 404, 403])) {
                 return Inertia::render('Errors/404', ['status' => $response->getStatusCode()])
                     ->toResponse($request)
                     ->setStatusCode($response->getStatusCode());

@@ -38,6 +38,13 @@ Route::middleware('web', 'auth')->group(function () {
     Route::get('clients', function () {
         return \App\Models\Client::all();
     });
+    // Caisse hors ligne : savoir si le serveur répond, et garder une copie de tous les lots en stock sur l'appareil.
+    Route::get('ping', fn () => response()->json(['ok' => true]));
+    Route::get('lots-stock', function () {
+        return \App\Models\CommandeProduit::where('qte', '>', 0)
+            ->orderByRaw('expirationDate IS NULL')->orderBy('expirationDate')->orderBy('id')
+            ->get()->groupBy('produit_id');
+    });
     // Lots en stock, du plus proche de la péremption au plus lointain (FEFO) : la vente sort d'abord ce qui périme.
     Route::post('getLots', function () {
         return \App\Models\CommandeProduit::where('qte', '>', 0)

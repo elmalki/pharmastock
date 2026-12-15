@@ -4,6 +4,7 @@ import AutoComplete from 'primevue/autocomplete';
 import Button from 'primevue/button'
 import {usePage} from '@inertiajs/vue3';
 import ScanCamera from '@/Components/ScanCamera.vue';
+import {chargerProduits, chargerLots} from '@/caisseHorsLigne.js';
 const emit = defineEmits(['added', 'updated', 'removed', 'carte']);
 
 const props = defineProps({
@@ -33,8 +34,8 @@ const totalUnits = computed(() => {
 
 // Load products
 onMounted(async () => {
-    const res = await axios.get('/api/produits');
-    allProducts.value = res.data;
+    // Copie gardée sur l'appareil : la caisse continue si internet coupe.
+    allProducts.value = await chargerProduits();
     focusBarcode();
 });
 
@@ -124,7 +125,7 @@ async function processBarcode(code) {
     } else {
         // Fetch lots and add product
         try {
-            const res = await axios.post('/api/getLots', {id: product.id});
+            const res = {data: await chargerLots(product.id)};
             if (res.data.length === 0) {
                 showStatus('error', `${product.label} — aucun lot en stock`);
                 return;
@@ -172,7 +173,7 @@ async function onProductSelect(e) {
         const existing = props.produits.find(p => p.id === product.id);
         if (!existing) {
             try {
-                const res = await axios.post('/api/getLots', {id: product.id});
+                const res = {data: await chargerLots(product.id)};
                 if (res.data.length === 0) {
                     showStatus('error', `${product.label} — aucun lot en stock`);
                     selectedProduct.value = null;

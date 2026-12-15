@@ -1,0 +1,27 @@
+# Ajouté à côté du docker-compose.yml de chaque installation (__P__ = pharmastock ou parastock) par installer-vps.sh.
+# planif     : le planificateur Laravel (renvoi Dwayno toutes les 10 min…).
+# sauvegarde : une sauvegarde de la base chaque nuit, 30 gardées (≈ 7 Mo).
+services:
+  planif:
+    image: kmt/php:8.4
+    container_name: __P__-planif
+    restart: unless-stopped
+    user: "33:33"
+    working_dir: /var/www/html
+    environment: [HOME=/tmp]
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - ./app:/var/www/html
+    networks: [default, kmt_db]
+    logging: {driver: json-file, options: {max-size: "1m", max-file: "2"}}
+  sauvegarde:
+    image: mysql:8.0
+    container_name: __P__-sauvegarde
+    restart: unless-stopped
+    entrypoint: ["bash", "/sauvegarde-quotidienne.sh"]
+    volumes:
+      - ./app:/app:ro
+      - ./sauvegardes:/sauvegardes
+      - ./sauvegarde-quotidienne.sh:/sauvegarde-quotidienne.sh:ro
+    networks: [kmt_db]
+    logging: {driver: json-file, options: {max-size: "1m", max-file: "2"}}

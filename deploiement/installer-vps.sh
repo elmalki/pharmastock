@@ -28,12 +28,20 @@ git -C "$APP" log --oneline -1
 sudo rm -rf "$APP/public/build" && sudo tar -xzf "$SRC/build.tgz" -C "$APP/public"
 sudo chown -R 33:33 "$APP/storage" "$APP/bootstrap/cache"
 
-echo "== 3. Base et caches"
+echo "== 3. Réglages de production, planificateur et sauvegarde de nuit"
+# Jamais de mode debug en ligne (il affiche le code et la configuration en cas d'erreur).
+sudo sed -i -e 's/^APP_ENV=.*/APP_ENV=production/' -e 's/^APP_DEBUG=.*/APP_DEBUG=false/' -e 's/^LOG_LEVEL=.*/LOG_LEVEL=warning/' "$APP/.env"
+sed "s/__P__/$PROJET/g" "$APP/deploiement/docker-compose.override.yml" > "$DIR/docker-compose.override.yml"
+cp "$APP/deploiement/sauvegarde-quotidienne.sh" "$DIR/sauvegarde-quotidienne.sh"
+(cd "$DIR" && sudo docker compose up -d planif sauvegarde 2>&1 | sed "/^\s*$/d" | tail -3)
+
+echo "== 4. Base et caches"
 A="sudo docker exec -u 33 -e HOME=/tmp -w /var/www/html $PROJET-app php artisan"
 $A migrate --force
 # Le référentiel des médicaments ne sert qu'à la pharmacie.
 if [ "$PROJET" = pharmastock ]; then $A pharmastock:importer-medicaments --si-vide; fi
 $A optimize:clear >/dev/null
+sudo docker restart "$PROJET-planif" >/dev/null   # relit le nouveau code
 
 echo "== Terminé"
 sudo docker ps --format "{{.Names}}\t{{.Status}}" | grep "$PROJET"
