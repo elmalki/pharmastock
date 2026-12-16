@@ -9,6 +9,7 @@ import InputText from 'primevue/inputtext';
 import Select from 'primevue/select';
 import DatePicker from 'primevue/datepicker';
 import ClientDwayno from "@/Components/ClientDwayno.vue";
+import PriseEnChargeVente from "@/Components/PriseEnChargeVente.vue";
 import {enLigne, enAttente, envoiEnCours, serveurJoignable, garderVente, envoyerEnAttente, oublierVente, demarrerEnvoi} from '@/caisseHorsLigne.js';
 
 const props = defineProps({nextNumero: String});
@@ -27,7 +28,12 @@ const form = useForm({
     dwayno_client_id: null,
     dwayno_client: null,
     bon_code: null,
+    prise_en_charge: null,
 });
+
+// AMO / mutuelle : aperçu de la part de l'organisme (tiers payant = le patient ne paie que sa part).
+const calculPec = ref(null);
+const estPara = computed(() => !!page.props.officine?.para);
 
 // Client reconnu par Dwayno (carte ou téléphone) et bon de fidélité appliqué (parapharmacie).
 const clientDwayno = ref(null);
@@ -68,6 +74,8 @@ const subtotal = computed(() => {
 const discountAmount = computed(() => (subtotal.value * (parseFloat(form.remise) || 0)) / 100);
 const bonMontant = computed(() => bonDwayno.value ? Math.min(bonDwayno.value.valeur_dh, Math.max(0, subtotal.value - discountAmount.value)) : 0);
 const total = computed(() => subtotal.value - discountAmount.value - bonMontant.value);
+const partOrganisme = computed(() => (form.prise_en_charge && calculPec.value?.tiers_payant) ? Math.min(calculPec.value.part_organisme, Math.max(0, total.value)) : 0);
+const aPayer = computed(() => total.value - partOrganisme.value);
 const totalArticles = computed(() => form.produits.length);
 const totalUnites = computed(() => {
     let s = 0;
@@ -81,7 +89,7 @@ const isEspece = computed(() => form.paiement === 'Éspèce');
 const monnaie = computed(() => {
     const recu = parseFloat(montantRecu.value) || 0;
     if (recu <= 0) return null;
-    return recu - total.value;
+    return recu - aPayer.value;
 });
 
 // Reset montantRecu when switching away from cash
@@ -153,19 +161,19 @@ onMounted(demarrerEnvoi);
 
 async function submit() {
     if (form.processing || form.produits.length === 0) return;
-    form.montantPaye = total.value;
+    form.montantPaye = aPayer.value;
     form.dwayno_client_id = clientDwayno.value?.id ?? null;
     form.dwayno_client = clientDwayno.value ? `${clientDwayno.value.prenom ?? ''} ${clientDwayno.value.nom ?? ''}`.trim() : null;
     form.bon_code = bonDwayno.value?.code ?? null;
     // Pas d'internet : la vente est gardée sur l'appareil et partira toute seule au retour de la connexion.
     if (!(await serveurJoignable())) {
         garderVente(form.data());
-        venteGardee.value = `Vente de ${fmt(total.value)} gardée sur l'appareil. Elle sera envoyée dès le retour d'internet.`;
+        venteGardee.value = `Vente de ${fmt(aPayer.value)} gardée sur l'appareil. Elle sera envoyée dès le retour d'internet.`;
         resetForm();
         setTimeout(() => (venteGardee.value = ''), 8000);
         return;
     }
-    form.post(route('ventes.store'));
+    form.post(route('ventes.store'), {onSuccess: () => { form.prise_en_charge = null; calculPec.value = null; }});
 }
 
 function resetForm() {
@@ -176,6 +184,8 @@ function resetForm() {
     form.remise = 0;
     form.montantPaye = 0;
     form.dateEcheance = null;
+    form.prise_en_charge = null;
+    calculPec.value = null;
     montantRecu.value = null;
     clientDwayno.value = null;
     bonDwayno.value = null;
@@ -285,6 +295,9 @@ function resetForm() {
                             </div>
                         </div>
 
+                        <PriseEnChargeVente v-if="!estPara" v-model="form.prise_en_charge" v-model:calcul="calculPec"
+                                            :produits="form.produits" :client="selectedClient"/>
+
                         <!-- Totals -->
                         <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                             <div class="p-4 space-y-2">
@@ -306,6 +319,16 @@ function resetForm() {
                                     <span class="text-sm font-medium text-slate-300">Total</span>
                                     <span class="text-2xl font-bold tabular-nums text-white">{{ fmt(total) }}</span>
                                 </div>
+                                <template v-if="partOrganisme > 0">
+                                    <div class="mt-2 flex items-center justify-between text-sm text-slate-200">
+                                        <span>Part organisme (tiers payant)</span>
+                                        <span class="tabular-nums">- {{ fmt(partOrganisme) }}</span>
+                                    </div>
+                                    <div class="mt-1 flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-white">À payer par le patient</span>
+                                        <span class="text-xl font-bold tabular-nums text-emerald-300">{{ fmt(aPayer) }}</span>
+                                    </div>
+                                </template>
                             </div>
 
                             <!-- Cash payment: amount received & change -->
@@ -446,7 +469,9 @@ function resetForm() {
                 <div class="mx-auto flex max-w-[1400px] items-center gap-3">
                     <div class="min-w-0 flex-1">
                         <p class="text-xs text-gray-500">{{ totalArticles }} article{{ totalArticles > 1 ? 's' : '' }} &middot; {{ totalUnites }} unité{{ totalUnites > 1 ? 's' : '' }}</p>
-                        <p class="text-xl font-bold tabular-nums text-gray-900">{{ fmt(total) }}</p>
+                        <p class="text-xl font-bold tabular-nums text-gray-900">{{ fmt(aPayer) }}
+                            <span v-if="partOrganisme > 0" class="text-xs font-medium text-gray-600">à payer (total {{ fmt(total) }})</span>
+                        </p>
                     </div>
                     <button type="button" @click="submit" :disabled="form.processing || form.produits.length === 0"
                             class="min-h-[48px] rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white disabled:opacity-40">

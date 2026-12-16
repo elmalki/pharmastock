@@ -206,6 +206,13 @@ onMounted(demarrerEnvoi);
                                     <span class="hidden xl:inline">Caisse</span>
                                 </Link>
 
+                                <Link v-if="!$page.props.officine?.para" :href="route('tiers-payant.index')"
+                                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150"
+                                      :class="isActive('tiers-payant.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+                                    <span class="hidden xl:inline">Tiers payant</span>
+                                </Link>
+
                                 <Link v-if="$page.props.officine?.para && $page.props.officine?.dwayno" :href="route('preparations')"
                                       class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150"
                                       :class="isActive('preparations') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'">
@@ -422,6 +429,7 @@ onMounted(demarrerEnvoi);
                             <ResponsiveNavLink :href="route('clients.index')" :active="route().current('clients.*')">Clients</ResponsiveNavLink>
 
                             <ResponsiveNavLink :href="route('ventes.index')" :active="route().current('ventes.*')">Ventes</ResponsiveNavLink>
+                            <ResponsiveNavLink v-if="!$page.props.officine?.para" :href="route('tiers-payant.index')" :active="route().current('tiers-payant.*')">Tiers payant (AMO / mutuelles)</ResponsiveNavLink>
                             <ResponsiveNavLink v-if="$page.props.officine?.para && $page.props.officine?.dwayno" :href="route('preparations')" :active="route().current('preparations')">Préparations (ordonnances)</ResponsiveNavLink>
 
                             <div class="px-4 pt-3 pb-1"><span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Approvisionnement</span></div>

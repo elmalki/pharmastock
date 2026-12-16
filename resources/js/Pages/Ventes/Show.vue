@@ -113,6 +113,33 @@ function paiementSeverity(p) {
                 </div>
             </div>
 
+            <!-- AMO / mutuelle -->
+            <div v-if="vente.prise_en_charge" class="mb-6 rounded-xl border border-indigo-200 bg-white p-4 shadow-sm">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            {{ vente.prise_en_charge.mode === 'tiers_payant' ? 'Tiers payant' : 'Feuille de soins' }}
+                        </div>
+                        <div class="text-base font-semibold text-gray-900">{{ vente.prise_en_charge.organisme?.nom }} · {{ vente.prise_en_charge.taux }} %</div>
+                        <div class="text-sm text-gray-700">
+                            {{ vente.prise_en_charge.patient_nom || '—' }}
+                            <span v-if="vente.prise_en_charge.immatriculation"> · n° {{ vente.prise_en_charge.immatriculation }}</span>
+                            <span v-if="vente.prise_en_charge.medecin_nom"> · Dr {{ vente.prise_en_charge.medecin_nom }}</span>
+                        </div>
+                        <div class="mt-1 text-sm text-gray-900">
+                            Part organisme <b class="tabular-nums">{{ fmt(vente.prise_en_charge.part_organisme) }}</b>
+                            · part patient <b class="tabular-nums">{{ fmt(vente.prise_en_charge.part_patient) }}</b>
+                        </div>
+                        <div v-if="vente.prise_en_charge.bordereau" class="text-xs text-gray-600">Bordereau {{ vente.prise_en_charge.bordereau.numero }}</div>
+                        <div v-if="vente.prise_en_charge.motif_rejet" class="mt-1 rounded bg-red-50 px-2 py-1 text-xs text-red-800">Rejeté : {{ vente.prise_en_charge.motif_rejet }}</div>
+                    </div>
+                    <a :href="route('ventes.feuille', vente.id)" target="_blank"
+                       class="inline-flex min-h-[40px] items-center rounded-lg bg-indigo-600 px-3 text-sm font-semibold text-white">
+                        Relevé de délivrance (PDF)
+                    </a>
+                </div>
+            </div>
+
             <!-- Stats -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4">

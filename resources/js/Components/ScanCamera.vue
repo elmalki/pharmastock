@@ -5,7 +5,11 @@ import {nextTick, onBeforeUnmount, ref} from 'vue';
 import {lireCodeBoite} from '@/Components/gs1.js';
 
 const emit = defineEmits(['code']);
-const props = defineProps({titre: {type: String, default: 'Scanner avec la caméra'}});
+const props = defineProps({
+    titre: {type: String, default: 'Scanner avec la caméra'},
+    // Formats lus : boîtes par défaut ; ['qr_code'] pour le code de la feuille de soins électronique.
+    formats: {type: Array, default: () => ['ean_13', 'ean_8', 'data_matrix', 'code_128', 'upc_a']},
+});
 
 const video = ref(null);
 const active = ref(false);
@@ -17,11 +21,11 @@ let boucle = null;
 let dernierQuand = 0;
 
 async function creerDetecteur() {
-    const formats = ['ean_13', 'ean_8', 'data_matrix', 'code_128', 'upc_a'];
+    const formats = props.formats;
     if ('BarcodeDetector' in window) {
         try {
             const pris = await window.BarcodeDetector.getSupportedFormats();
-            if (pris.includes('ean_13') && pris.includes('data_matrix')) return new window.BarcodeDetector({formats});
+            if (formats.every(f => pris.includes(f) || f === 'ean_8' || f === 'upc_a' || f === 'code_128')) return new window.BarcodeDetector({formats: formats.filter(f => pris.includes(f))});
         } catch {}
     }
     const [{BarcodeDetector, prepareZXingModule}, {default: wasm}] = await Promise.all([

@@ -14,7 +14,8 @@ class ImporterMedicaments extends Command
 
     public function handle(): int
     {
-        if ($this->option('si-vide') && MedicamentReference::exists()) {
+        // Déjà chargé : on ne relance que si la base de remboursement (prix_br) manque encore.
+        if ($this->option('si-vide') && MedicamentReference::whereNotNull('prix_br')->exists()) {
             $this->line('Référentiel déjà chargé ('.MedicamentReference::count().' médicaments).');
 
             return self::SUCCESS;
@@ -45,6 +46,7 @@ class ImporterMedicaments extends Command
                 'unites_boite' => $l['unites_boite'] !== '' ? (int) $l['unites_boite'] : null,
                 'ppv' => $l['ppv'] !== '' ? $l['ppv'] : null,
                 'ph' => $l['ph'] !== '' ? $l['ph'] : null,
+                'prix_br' => ($l['prix_br'] ?? '') !== '' ? $l['prix_br'] : null,
                 'type' => $l['type'] ?: null,
                 'taux_remboursement' => $l['taux_remboursement'] !== '' ? (int) $l['taux_remboursement'] : null,
                 'source' => 'cnops-2014',
@@ -70,7 +72,7 @@ class ImporterMedicaments extends Command
             return 0;
         }
         $avecCode = array_values(array_filter($lot, fn ($l) => $l['code_ean']));
-        $colonnes = ['nom', 'dci', 'dosage', 'forme', 'presentation', 'unites_boite', 'ppv', 'ph', 'type', 'taux_remboursement', 'source', 'updated_at'];
+        $colonnes = ['nom', 'dci', 'dosage', 'forme', 'presentation', 'unites_boite', 'ppv', 'ph', 'prix_br', 'type', 'taux_remboursement', 'source', 'updated_at'];
         if ($avecCode) {
             MedicamentReference::upsert($avecCode, ['code_ean'], $colonnes);
         }

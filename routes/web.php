@@ -33,6 +33,16 @@ Route::middleware([
     Route::resource('fournisseurs', \App\Http\Controllers\FournisseurController::class);
     Route::resource('clients', \App\Http\Controllers\ClientController::class);
     Route::get('ventes/{vente}/pdf', [\App\Http\Controllers\VenteController::class, 'pdf'])->name('ventes.pdf');
+    Route::get('ventes/{vente}/feuille-soins', [\App\Http\Controllers\TiersPayantController::class, 'feuille'])->name('ventes.feuille');
+    Route::prefix('tiers-payant')->name('tiers-payant.')->controller(\App\Http\Controllers\TiersPayantController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('organismes/{organisme?}', 'enregistrerOrganisme')->name('organismes.enregistrer');
+        Route::post('bordereaux', 'creerBordereau')->name('bordereaux.creer');
+        Route::post('bordereaux/{bordereau}/envoyer', 'envoyerBordereau')->name('bordereaux.envoyer');
+        Route::post('bordereaux/{bordereau}/payer', 'payerBordereau')->name('bordereaux.payer');
+        Route::get('bordereaux/{bordereau}/pdf', 'pdfBordereau')->name('bordereaux.pdf');
+        Route::post('dossiers/{dossier}/rejeter', 'rejeter')->name('dossiers.rejeter');
+    });
     Route::resource('ventes', \App\Http\Controllers\VenteController::class);
     // Parapharmacie : produits d'ordonnances mixtes envoyés par la pharmacie (via Dwayno), à préparer pour le client.
     Route::get('preparations', fn () => Inertia::render('Preparations/Index'))->name('preparations');

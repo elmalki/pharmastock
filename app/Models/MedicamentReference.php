@@ -12,7 +12,7 @@ class MedicamentReference extends Model
 
     protected $guarded = ['id'];
 
-    protected $casts = ['ppv' => 'decimal:2', 'ph' => 'decimal:2', 'unites_boite' => 'integer'];
+    protected $casts = ['ppv' => 'decimal:2', 'ph' => 'decimal:2', 'prix_br' => 'decimal:2', 'unites_boite' => 'integer'];
 
     public function scopeRecherche(Builder $q, string $terme): Builder
     {

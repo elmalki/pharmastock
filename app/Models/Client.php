@@ -8,7 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Client extends Model
 {
     use HasFactory;
-    protected $fillable = ['nom','tel'];
+    protected $fillable = ['nom', 'tel', 'cin', 'immatriculation', 'organisme_id', 'beneficiaire'];
+
+    public function organisme()
+    {
+        return $this->belongsTo(Organisme::class);
+    }
 
     public function ventes()
     {

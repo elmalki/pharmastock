@@ -268,6 +268,11 @@ class VenteController extends Controller
 
             $this->syncCaisseMouvement($vente);
 
+            // AMO / mutuelle : part de l'organisme calculée sur les lignes enregistrées (le serveur fait foi).
+            if ($request->filled('prise_en_charge.organisme_id')) {
+                \App\Services\TiersPayant::enregistrer($vente->fresh(), $request->input('prise_en_charge'));
+            }
+
             // Le bon ne sert qu'une fois : on le consomme avant de valider la vente.
             if ($bonCode) {
                 [$code, $json] = $dwayno->appel('post', 'bons/'.rawurlencode($bonCode).'/utiliser');
@@ -321,7 +326,7 @@ class VenteController extends Controller
     public function show(Vente $vente)
     {
         return Inertia::render('Ventes/Show', [
-            'vente' => $vente->load('produits', 'client', 'user'),
+            'vente' => $vente->load('produits', 'client', 'user', 'priseEnCharge.organisme', 'priseEnCharge.bordereau:id,numero'),
         ]);
     }
 
@@ -475,6 +480,12 @@ class VenteController extends Controller
             }
 
             $this->syncCaisseMouvement($vente);
+
+            // Vente modifiée : la prise en charge pas encore facturée est recalculée sur les nouvelles lignes.
+            $pec = $vente->priseEnCharge()->first();
+            if ($pec && in_array($pec->statut, ['a_facturer', 'feuille'])) {
+                \App\Services\TiersPayant::enregistrer($vente->fresh(), $pec->only(['organisme_id', 'taux', 'patient_nom', 'immatriculation', 'cin', 'beneficiaire', 'medecin_nom', 'medecin_inpe', 'date_ordonnance', 'code_fse']));
+            }
             DB::commit();
 
             return redirect()->route('ventes.index')
@@ -507,6 +518,9 @@ class VenteController extends Controller
 
             // Detach products from pivot table
             $vente->produits()->detach();
+
+            // Prise en charge pas encore payée par l'organisme : annulée avec la vente.
+            $vente->priseEnCharge()->whereIn('statut', ['a_facturer', 'feuille', 'rejete'])->update(['statut' => 'annule', 'bordereau_id' => null]);
 
             // Remove caisse mouvement linked to this vente (cash payment)
             \App\Models\CaisseMouvement::where('vente_id', $vente->id)->delete();

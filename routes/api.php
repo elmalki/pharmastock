@@ -40,6 +40,8 @@ Route::middleware('web', 'auth')->group(function () {
     });
     // Caisse hors ligne : savoir si le serveur répond, et garder une copie de tous les lots en stock sur l'appareil.
     Route::get('ping', fn () => response()->json(['ok' => true]));
+    Route::get('organismes', [\App\Http\Controllers\TiersPayantController::class, 'organismes']);
+    Route::post('tiers-payant/calcul', [\App\Http\Controllers\TiersPayantController::class, 'calcul']);
     Route::get('lots-stock', function () {
         return \App\Models\CommandeProduit::where('qte', '>', 0)
             ->orderByRaw('expirationDate IS NULL')->orderBy('expirationDate')->orderBy('id')

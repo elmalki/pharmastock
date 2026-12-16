@@ -38,6 +38,11 @@ class Vente extends Model
         'reste' => 'decimal:2',
         'benefice' => 'decimal:2',
     ];
+    public function priseEnCharge()
+    {
+        return $this->hasOne(PriseEnCharge::class);
+    }
+
     public function client()
     {
         return $this->belongsTo(Client::class);

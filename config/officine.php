@@ -14,6 +14,16 @@ return [
     // TVA proposée par défaut sur les lots reçus (parapharmacie : 20 %).
     'tva_defaut' => (int) env('OFFICINE_TVA', env('OFFICINE_TYPE') === 'parapharmacie' ? 20 : 0),
 
+    // Identité imprimée sur les relevés de délivrance et les bordereaux de tiers payant.
+    'identite' => [
+        'nom' => env('PHARMACY_NAME', env('APP_NAME', 'Pharmacie')),
+        'pharmacien' => env('OFFICINE_PHARMACIEN'),
+        'adresse' => env('OFFICINE_ADRESSE'),
+        'tel' => env('OFFICINE_TEL'),
+        'inpe' => env('OFFICINE_INPE'),
+        'ice' => env('OFFICINE_ICE'),
+    ],
+
     // Liaison avec Dwayno : client reconnu par sa carte ou son numéro, points (para), relevé mutuelle (pharmacie).
     'dwayno' => [
         'url' => rtrim((string) env('DWAYNO_URL', ''), '/'),
