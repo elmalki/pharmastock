@@ -20,8 +20,8 @@ class NotifChef
     public static function vente(Vente $vente): void
     {
         $total = (float) ($vente->subtotal ?? 0) - (float) ($vente->remise_amount ?? 0);
-        $client = optional($vente->client)->nom;
-        $corps = self::mad($total).($client ? ' · '.$client : '').((float) $vente->reste > 0 ? ' · reste '.self::mad((float) $vente->reste) : '');
+        // Jamais le nom du patient : la notification passe par Google (Firebase), hors du Maroc.
+        $corps = self::mad($total).((float) $vente->reste > 0 ? ' · reste '.self::mad((float) $vente->reste) : '');
         self::publier('vente', 'Vente #'.$vente->n_facture, $corps, $total, $vente->id);
     }
 

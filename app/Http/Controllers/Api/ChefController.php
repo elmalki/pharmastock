@@ -7,6 +7,8 @@ use App\Models\CommandeProduit;
 use App\Models\User;
 use App\Models\Vente;
 use Illuminate\Http\Request;
+use App\Models\JournalSecurite;
+use App\Support\Securite;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -20,14 +22,30 @@ class ChefController extends Controller
             'email' => 'required|email',
             'password' => 'required|string',
             'appareil' => 'nullable|string|max:80',
+            'code' => 'nullable|string|max:40',
         ]);
         $user = User::where('email', $data['email'])->first();
         if (! $user || ! Hash::check($data['password'], $user->password)) {
+            JournalSecurite::noter('app_chef_echec', ['email' => mb_substr($data['email'], 0, 120)], $user?->id);
             throw ValidationException::withMessages(['email' => 'Email ou mot de passe incorrect.']);
         }
         if (! $user->hasAnyRole(config('chef.roles'))) {
             throw ValidationException::withMessages(['email' => 'Ce compte n\'a pas accès à l\'application du chef.']);
         }
+        // Double authentification : code à 6 chiffres (ou code de récupération) si elle est activée ;
+        // obligatoire pour les comptes du chef quand la règle est active.
+        if ($user->two_factor_confirmed_at) {
+            if (blank($data['code'] ?? null)) {
+                throw ValidationException::withMessages(['code' => 'Entrez le code à 6 chiffres de votre application d\'authentification.']);
+            }
+            if (! Securite::verifierCode($user, $data['code'])) {
+                JournalSecurite::noter('double_auth_echec', ['app' => 'chef'], $user->id);
+                throw ValidationException::withMessages(['code' => 'Code de double authentification incorrect.']);
+            }
+        } elseif (Securite::doubleAuthExigee($user)) {
+            throw ValidationException::withMessages(['email' => 'Activez d\'abord la double authentification dans votre profil, sur le site de la pharmacie.']);
+        }
+        JournalSecurite::noter('app_chef', ['appareil' => $data['appareil'] ?? null], $user->id);
 
         return response()->json([
             'jeton' => $user->createToken('chef:'.($data['appareil'] ?? 'telephone'), ['chef'])->plainTextToken,

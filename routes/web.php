@@ -29,6 +29,7 @@ Route::middleware([
     })->name('commandes.search');
     Route::post('commandes/search',[\App\Http\Controllers\CommandeController::class,'search']);
     Route::get('/dashboard',[\App\Http\Controllers\DashboardController::class,'index'])->name('dashboard');
+    Route::get('/securite', [\App\Http\Controllers\SecuriteController::class, 'index'])->name('securite.index');
     Route::resource('categories', CategoryController::class);
     Route::resource('fournisseurs', \App\Http\Controllers\FournisseurController::class);
     Route::resource('clients', \App\Http\Controllers\ClientController::class);

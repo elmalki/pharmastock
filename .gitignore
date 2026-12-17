@@ -22,3 +22,6 @@ yarn-error.log
 
 # Accès de test (jamais versionnés)
 *.local.txt
+
+# Dossiers CNSS / CNDP de KMT (Word, à compléter et signer) : restent sur le PC, pas sur le serveur.
+/conformite/

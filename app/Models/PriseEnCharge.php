@@ -14,6 +14,8 @@ class PriseEnCharge extends Model
     protected $casts = [
         'lignes' => 'array', 'date_ordonnance' => 'date:Y-m-d', 'taux' => 'float',
         'montant_total' => 'float', 'montant_remboursable' => 'float', 'part_organisme' => 'float', 'part_patient' => 'float',
+        // Chiffrés en base (clé APP_KEY) : voir la migration chiffrement_donnees_patients.
+        'patient_nom' => 'encrypted', 'immatriculation' => 'encrypted', 'cin' => 'encrypted', 'code_fse' => 'encrypted',
     ];
 
     public function vente()

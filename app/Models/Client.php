@@ -10,6 +10,9 @@ class Client extends Model
     use HasFactory;
     protected $fillable = ['nom', 'tel', 'cin', 'immatriculation', 'organisme_id', 'beneficiaire'];
 
+    // Chiffrés en base (clé APP_KEY). Le nom reste en clair pour la recherche au comptoir.
+    protected $casts = ['tel' => 'encrypted', 'cin' => 'encrypted', 'immatriculation' => 'encrypted'];
+
     public function organisme()
     {
         return $this->belongsTo(Organisme::class);

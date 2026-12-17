@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Toujours en clair : les textes gris des formulaires deviennent illisibles si le téléphone est en mode sombre. */
+:root { color-scheme: light; }
+body { background-color: #f3f4f6; }
+
 [x-cloak] {
     display: none;
 }

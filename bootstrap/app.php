@@ -15,11 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Derrière le Caddy du VPS (port lié à 127.0.0.1 seulement) : HTTPS et vraie adresse IP du visiteur.
+        $middleware->trustProxies(at: '*');
         $middleware->append(\App\Http\Middleware\PasDIndexation::class);
+        $middleware->append(\App\Http\Middleware\EnTetesSecurite::class);
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
             \App\Http\Middleware\SessionDemo::class,
+            \App\Http\Middleware\DoubleAuthObligatoire::class,
         ]);
 
         //

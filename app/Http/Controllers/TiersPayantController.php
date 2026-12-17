@@ -175,6 +175,7 @@ class TiersPayantController extends Controller
     public function pdfBordereau(Bordereau $bordereau)
     {
         $bordereau->load(['organisme', 'dossiers' => fn ($q) => $q->with('vente:id,n_facture,date')->orderBy('id')]);
+        \App\Models\JournalSecurite::noter('document', ['type' => 'bordereau', 'numero' => $bordereau->numero]);
 
         return Pdf::setOption(['isFontSubsettingEnabled' => true])->loadView('pdf.bordereau', ['b' => $bordereau, 'officine' => config('officine.identite')])
             ->setPaper('A4', 'landscape')->stream("Bordereau-{$bordereau->numero}.pdf");
@@ -184,6 +185,7 @@ class TiersPayantController extends Controller
     public function feuille(Vente $vente)
     {
         $pec = $vente->priseEnCharge()->with('organisme')->firstOrFail();
+        \App\Models\JournalSecurite::noter('document', ['type' => 'releve', 'vente' => $vente->n_facture]);
 
         return Pdf::setOption(['isFontSubsettingEnabled' => true])->loadView('pdf.feuille-soins', ['vente' => $vente, 'pec' => $pec, 'officine' => config('officine.identite')])
             ->setPaper('A5')->stream('Releve-'.str_replace('/', '-', $vente->n_facture).'.pdf');

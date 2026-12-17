@@ -31,6 +31,10 @@ sudo chown -R 33:33 "$APP/storage" "$APP/bootstrap/cache"
 echo "== 3. Réglages de production, planificateur et sauvegarde de nuit"
 # Jamais de mode debug en ligne (il affiche le code et la configuration en cas d'erreur).
 sudo sed -i -e 's/^APP_ENV=.*/APP_ENV=production/' -e 's/^APP_DEBUG=.*/APP_DEBUG=false/' -e 's/^LOG_LEVEL=.*/LOG_LEVEL=warning/' "$APP/.env"
+# Sessions chiffrées, cookie envoyé en HTTPS seulement.
+regle() { if sudo grep -q "^$1=" "$APP/.env"; then sudo sed -i "s/^$1=.*/$1=$2/" "$APP/.env"; else echo "$1=$2" | sudo tee -a "$APP/.env" >/dev/null; fi; }
+regle SESSION_ENCRYPT true
+regle SESSION_SECURE_COOKIE true
 sed "s/__P__/$PROJET/g" "$APP/deploiement/docker-compose.override.yml" > "$DIR/docker-compose.override.yml"
 cp "$APP/deploiement/sauvegarde-quotidienne.sh" "$DIR/sauvegarde-quotidienne.sh"
 (cd "$DIR" && sudo docker compose up -d planif sauvegarde 2>&1 | sed "/^\s*$/d" | tail -3)

@@ -70,7 +70,8 @@ const maxWidthClass = computed(() => {
 
 <template>
     <dialog class="z-50 m-0 min-h-full min-w-full overflow-y-auto bg-transparent backdrop:bg-transparent" ref="dialog">
-        <div class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50" scroll-region>
+        <!-- Téléphone : panneau qui monte du bas ; ordinateur : fenêtre centrée. -->
+        <div class="fixed inset-0 overflow-y-auto z-50 sm:px-0 sm:py-6" scroll-region>
             <transition
                 enter-active-class="ease-out duration-300"
                 enter-from-class="opacity-0"
@@ -92,8 +93,10 @@ const maxWidthClass = computed(() => {
                 leave-from-class="opacity-100 translate-y-0 sm:scale-100"
                 leave-to-class="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
-                <div v-show="show" class="mb-6 bg-white rounded-lg overflow-hidden shadow-xl transform transition-all sm:w-full sm:mx-auto" :class="maxWidthClass">
-                    <slot v-if="showSlot"/>
+                <div v-show="show" class="flex min-h-full flex-col justify-end pt-10 sm:block sm:min-h-0 sm:pt-0">
+                    <div class="w-full bg-white rounded-t-2xl overflow-hidden shadow-xl transform transition-all sm:mb-6 sm:rounded-lg sm:mx-auto" :class="maxWidthClass">
+                        <slot v-if="showSlot"/>
+                    </div>
                 </div>
             </transition>
         </div>
