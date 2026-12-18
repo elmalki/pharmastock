@@ -48,9 +48,9 @@ const submit = () => {
                     </svg>
                 </div>
 
-                <h1 class="text-4xl font-bold mb-3 text-center">PharmaStock</h1>
+                <h1 class="text-4xl font-bold mb-3 text-center">Lfarmaçien</h1>
                 <p class="text-emerald-100 text-lg text-center max-w-md leading-relaxed">
-                    Votre solution de gestion de stock pharmaceutique
+                    Le logiciel de votre officine : comptoir, tiers payant, stock
                 </p>
 
                 <!-- Feature highlights -->
@@ -217,7 +217,7 @@ const submit = () => {
 
                 <!-- Footer -->
                 <p class="mt-8 text-center text-xs text-gray-400">
-                    PharmaStock &copy; {{ new Date().getFullYear() }} — Tous droits réservés
+                    Lfarmaçien &copy; {{ new Date().getFullYear() }} — Tous droits réservés
                 </p>
             </div>
         </div>

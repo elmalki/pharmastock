@@ -1,6 +1,6 @@
 <?php
 
-// Application du chef (APK PharmaStock Chef).
+// Application du chef (APK Lfarmaçien Chef, ancien nom PharmaStock Chef).
 return [
     // Compte de service Firebase (JSON), déposé par l'utilisateur sur le serveur, hors git.
     // Sans ce fichier, les alertes restent visibles dans l'application mais ne partent pas en push.

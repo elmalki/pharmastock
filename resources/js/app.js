@@ -30,7 +30,7 @@ const MyPreset = definePreset(Aura, {
         }
     }
 });
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Lfarmaçien';
 const vuetify = createVuetify({
     components,
     directives,
