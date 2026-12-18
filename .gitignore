@@ -25,3 +25,6 @@ yarn-error.log
 
 # Dossiers CNSS / CNDP de KMT (Word, à compléter et signer) : restent sur le PC, pas sur le serveur.
 /conformite/
+# Kit d installation : fichiers produits par onboarding/_generer.py
+/onboarding/*.docx
+/onboarding/*.xlsx
