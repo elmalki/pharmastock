@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lfarmaçien — logos, série 2</title>
+<style>
+  @font-face { font-family: 'Archivo Narrow'; font-weight: 700; src: url('archivo-narrow-latin-700-normal.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Archivo Narrow", "Aptos Narrow", sans-serif; font-weight: 700; background: #0A1424; color: #fff; padding: 18px; }
+  header { margin-bottom: 16px; }
+  header h1 { font-size: 26px; letter-spacing: .2px; }
+  header h1 b { color: #3DF08F; }
+  header p { color: #B9C6D8; font-size: 15px; margin-top: 4px; max-width: 900px; }
+  .grille { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .grille { grid-template-columns: 1fr 1fr; } }
+  .carte { border-radius: 20px; overflow: hidden; background: #fff; color: #13254A; }
+  .scene { display: flex; align-items: center; gap: 18px; padding: 22px; }
+  .scene.sombre { background: #0D1B30; color: #fff; }
+  .scene.vert { background: #0B8F4E; color: #fff; }
+  .scene.noir { background: #05080B; color: #fff; }
+  .icone { width: 112px; height: 112px; flex: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.28)); }
+  .avatar { width: 58px; height: 58px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0,0,0,.25); }
+  .avatar svg { width: 100%; height: 100%; display: block; }
+  .mot { font-size: 50px; line-height: 1; letter-spacing: -0.6px; white-space: nowrap; }
+  .mot svg { height: 1em; width: 0.5em; vertical-align: -0.3em; overflow: visible; }
+  .sous { display: block; font-size: 13px; letter-spacing: 3.2px; text-transform: uppercase; margin-top: 6px; opacity: .75; }
+  .bas { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-top: 1px solid rgba(0,0,0,.08); background: #fff; }
+  .bas .petit { font-size: 30px; }
+  .num { background: #13254A; color: #fff; border-radius: 8px; padding: 2px 10px; font-size: 15px; }
+  .titre { font-size: 19px; }
+  .idee { font-size: 14px; color: #44526A; margin-top: 3px; line-height: 1.35; font-weight: 600; }
+  .neon-txt { color: #E9FFF2; text-shadow: 0 0 4px #3DF08F, 0 0 12px #3DF08F, 0 0 26px #0B8F4E; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gVert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3DF08F"/><stop offset="1" stop-color="#0B8F4E"/></linearGradient>
+    <linearGradient id="gVertFonce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B864"/><stop offset="1" stop-color="#05663A"/></linearGradient>
+    <linearGradient id="gNuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A3360"/><stop offset="1" stop-color="#0A1830"/></linearGradient>
+    <linearGradient id="gOr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#C8922E"/></linearGradient>
+    <linearGradient id="gMenthe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9FFF3"/><stop offset="1" stop-color="#BFF0D3"/></linearGradient>
+    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<header>
+  <h1>Lfarma<b>ç</b>ien — série 2</h1>
+  <p>Cinq idées où tout se joue dans le « ç ». Pour chacune : l'icône de l'appli, la photo de profil Facebook (rond), et le nom sur fond clair et sombre.</p>
+</header>
+<div class="grille" id="grille"></div>
+
+<script>
+// Tous les « ç » sont dessinés dans une boîte 60 × 100, ligne de base à y = 70.
+const S = (vb, inner) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+
+// 1. Serpent : le « c » est le corps, la cédille est la queue, la tête mord le haut.
+const serpent = (corps, tete, oeil, ecailles = true) => `
+  <path d="M44.8 29.2 A21 21 0 1 0 30 65" fill="none" stroke="${corps}" stroke-width="11" stroke-linecap="round"/>
+  ${ecailles ? `<path d="M44.8 29.2 A21 21 0 1 0 30 65" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="11" stroke-dasharray="1.6 5.4"/>` : ''}
+  <path d="M30 65 C42 66 44 75 37 80" fill="none" stroke="${corps}" stroke-width="7" stroke-linecap="round"/>
+  <path d="M37 80 C30 85 26 91 33 96" fill="none" stroke="${corps}" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="48.5" cy="25.5" rx="9" ry="6.8" fill="${tete}" transform="rotate(-38 48.5 25.5)"/>
+  <circle cx="50.6" cy="22.6" r="2.1" fill="${oeil}"/><circle cx="51.1" cy="22.2" r=".9" fill="#0A1424"/>
+  <path d="M55 19.6 l4.2 -3.2 m-4.2 3.2 l5 -1" stroke="#FF4D4D" stroke-width="1.3" stroke-linecap="round"/>`;
+
+// 2. Néon : croissant + petite croix de pharmacie en guise de cédille.
+const croissant = `M44 24 A26 26 0 1 0 44 64 A21 21 0 1 1 44 24 Z`;
+const croix = `M25.5 77 h6 v5.5 h5.5 v6 h-5.5 v5.5 h-6 v-5.5 h-5.5 v-6 h5.5 Z`;
+const neon = (col, lueur) => `<g ${lueur ? 'filter="url(#neon)"' : ''}>
+  <path d="${croissant}" fill="none" stroke="${col}" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="${croix}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linejoin="round"/></g>`;
+const neonPlein = (col) => `<path d="${croissant}" fill="${col}"/><path d="${croix}" fill="${col}"/>`;
+
+// 3. Pixels : une croix lumineuse en modules (comme un DataMatrix), le « ç » découpé dedans.
+const PIX_C = ['.XXXX', 'X....', 'X....', 'X....', '.XXXX'];
+const PIX_CED = [[2, 0], [3, 1], [2, 2]]; // [colonne, rangée] sous le « c »
+function pixelGlyphe(col) { // modules de 10, le « c » de y 20 à 70
+  let o = '';
+  PIX_C.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'X') o += `<rect x="${6 + x * 10}" y="${20 + y * 10}" width="8.6" height="8.6" rx="1.6" fill="${col}"/>`; }));
+  PIX_CED.forEach(([x, y]) => o += `<rect x="${6 + x * 10}" y="${71 + y * 10}" width="8.6" height="8.6" rx="1.6" fill="${col}"/>`);
+  return o;
+}
+function pixelCroix() { // grille 11 × 11 dans 120 px, croix de 5 modules de large
+  const m = 9.6, o0 = 7.2; let s = '';
+  const trou = new Set();
+  PIX_C.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'X') trou.add(`${3 + x},${2 + y}`); }));
+  PIX_CED.forEach(([x, y]) => trou.add(`${3 + x},${7 + y}`));
+  const nuances = ['#0FA85B', '#12B864', '#0B9A52', '#16C46C'];
+  for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++) {
+    const dansCroix = (x >= 3 && x <= 7) || (y >= 3 && y <= 7);
+    if (!dansCroix) continue;
+    const t = trou.has(`${x},${y}`);
+    s += `<rect x="${o0 + x * m}" y="${o0 + y * m}" width="${m - 1.6}" height="${m - 1.6}" rx="1.8" fill="${t ? '#13254A' : nuances[(x * 7 + y * 3) % 4]}"/>`;
+  }
+  return s;
+}
+
+const pixC = (col) => `<path d="M44.8 29.2 A21 21 0 1 0 44.8 58.8" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="square"/>` + [[25,70],[31,77],[25,84]].map(([x,y]) => `<rect x="${x}" y="${y}" width="6.4" height="6.4" rx="1" fill="${col}"/>`).join('');
+
+// 4. Gélule : le « c » est une gélule courbée (moitié verte, moitié blanche), la cédille un comprimé.
+const gelule = (vert, blanc, contour) => `
+  <path d="M44.8 29.2 A21 21 0 0 0 9 44" fill="none" stroke="${contour}" stroke-width="16" stroke-linecap="round"/>
+  <path d="M9 44 A21 21 0 0 0 44.8 58.8" fill="none" stroke="${contour}" stroke-width="16" stroke-linecap="round"/>
+  <path d="M44.8 29.2 A21 21 0 0 0 9 44" fill="none" stroke="${vert}" stroke-width="12" stroke-linecap="round"/>
+  <path d="M9 44 A21 21 0 0 0 44.8 58.8" fill="none" stroke="${blanc}" stroke-width="12" stroke-linecap="round"/>
+  <path d="M38 27.5 A17 17 0 0 0 16 34" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="30" cy="85" r="8.5" fill="${vert}" stroke="${contour}" stroke-width="2.4"/>
+  <path d="M25 85 h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+
+// 5. Bulle : le « ç » est une bulle de parole ; sa queue est la cédille. Le pharmacien qui vous parle.
+const bulle = (col) => `
+  <path d="M44.8 29.2 A21 21 0 1 0 44.8 58.8" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round"/>
+  <path d="M22 60 L34 64.5 L22.5 86 Z" fill="${col}" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+
+const G = (inner, vb = '6 0 46 100', w = 0.5) => S(vb, inner).replace('<svg ', `<svg style="width:${w}em" `); // glyphe pour le mot
+const mot = (couleur, g, cls = '') => `<span class="${cls}" style="color:${couleur}">Lfarma</span>${g}<span class="${cls}" style="color:${couleur}">ien</span>`;
+const place = (inner, tx, ty, k) => `<g transform="translate(${tx} ${ty}) scale(${k})">${inner}</g>`;
+
+const logos = [
+  { t: 'Le serpent', idee: 'Le « ç » tout entier est un serpent : le corps fait le « c », la queue fait la cédille. Le symbole de la pharmacie devient la lettre.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="url(#gNuit)"/>${place(serpent('url(#gVert)', '#3DF08F', '#fff'), 22, 4, 1.15)}`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="url(#gNuit)"/>${place(serpent('url(#gVert)', '#3DF08F', '#fff'), 25, 9, 1.05)}`),
+    scene: 'sombre', motH: mot('#fff', G(serpent('#3DF08F', '#3DF08F', '#0D1B30', false))),
+    motB: mot('#13254A', G(serpent('#0B8F4E', '#0B8F4E', '#fff', false))), sous: 'logiciel de pharmacie' },
+
+  { t: 'Néon de garde', idee: 'La nuit, on cherche la pharmacie à son néon vert. Ici le « c » est le croissant, la cédille une petite croix. Ça brille.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="#05080B"/>${place(neon('#46FF9A', true), 26, 4, 1.12)}`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="#05080B"/>${place(neon('#46FF9A', true), 28, 8, 1.04)}`),
+    scene: 'noir', motH: mot('#E9FFF2', G(`<g filter="url(#neon)">${neonPlein('#46FF9A')}</g>`, '4 0 44 100', 0.44), 'neon-txt'),
+    motB: mot('#13254A', G(neonPlein('#0B8F4E'), '4 0 44 100', 0.44)), sous: 'pharmacie · jour et nuit' },
+
+  { t: 'Croix pixel', idee: 'La croix lumineuse des pharmacies, faite de modules comme un code DataMatrix — celui qu\'on scanne sur chaque boîte. Le « ç » est dessiné dedans, en bleu nuit.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="#fff"/>${pixelCroix()}`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="#fff"/>${pixelCroix()}`),
+    scene: 'vert', motH: mot('#fff', G(pixC('#fff'))),
+    motB: mot('#13254A', G(pixC('#0B8F4E'))), sous: 'scannez. vendez. c\'est fait.' },
+
+  { t: 'La gélule', idee: 'Le « c » est une gélule courbée, verte et blanche ; la cédille est un comprimé. Ludique, se reconnaît de loin.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="url(#gMenthe)"/>${place(gelule('url(#gVertFonce)', '#fff', '#0B4F2E'), 26, 2, 1.12)}`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="url(#gMenthe)"/>${place(gelule('url(#gVertFonce)', '#fff', '#0B4F2E'), 28, 6, 1.04)}`),
+    scene: 'sombre', motH: mot('#fff', G(gelule('#14B864', '#fff', '#0D1B30'))),
+    motB: mot('#13254A', G(gelule('#0B8F4E', '#fff', '#13254A'))), sous: 'le logiciel de l\'officine' },
+
+  { t: 'La bulle', idee: '« Lfarmaçien », c\'est le pharmacien du quartier qui vous parle. Le « ç » est une bulle de parole, sa queue est la cédille.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="url(#gVertFonce)"/>${place(bulle('#fff'), 22, 4, 1.15)}<circle cx="94" cy="26" r="9" fill="url(#gOr)"/>`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="url(#gVertFonce)"/>${place(bulle('#fff'), 25, 9, 1.05)}`),
+    scene: 'vert', motH: mot('#fff', G(bulle('#FFD27A'))),
+    motB: mot('#13254A', G(bulle('#0B8F4E'))), sous: 'votre pharmacien, en mieux organisé' },
+];
+
+document.getElementById('grille').innerHTML = logos.map((l, i) => `
+  <section class="carte">
+    <div class="scene ${l.scene}">
+      <div class="icone">${l.icone}</div>
+      <div><div class="mot">${l.motH}</div><span class="sous">${l.sous}</span></div>
+    </div>
+    <div class="bas">
+      <div class="avatar">${l.avatar}</div>
+      <div style="flex:1;min-width:0">
+        <div><span class="num">${i + 1}</span> <span class="titre">${l.t}</span></div>
+        <p class="idee">${l.idee}</p>
+      </div>
+    </div>
+    <div class="bas"><div class="mot petit">${l.motB}</div></div>
+  </section>`).join('');
+</script>
+</body>
+</html>
