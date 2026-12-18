@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lfarmaçien — logos, série 3 (coupe d'Hygie et croissant)</title>
+<style>
+  @font-face { font-family: 'Archivo Narrow'; font-weight: 700; src: url('archivo-narrow-latin-700-normal.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Archivo Narrow", "Aptos Narrow", sans-serif; font-weight: 700; background: #0A1424; color: #fff; padding: 18px; }
+  header { margin-bottom: 16px; }
+  header h1 { font-size: 26px; }
+  header h1 b { color: #3DF08F; }
+  header p { color: #B9C6D8; font-size: 15px; margin-top: 4px; max-width: 900px; }
+  .grille { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .grille { grid-template-columns: 1fr 1fr; } }
+  .carte { border-radius: 20px; overflow: hidden; background: #fff; color: #13254A; }
+  .scene { display: flex; align-items: center; gap: 18px; padding: 22px; }
+  .scene.blanc { background: #fff; }
+  .scene.sombre { background: #0D1B30; color: #fff; }
+  .scene.vert { background: #0B8F4E; color: #fff; }
+  .icone { width: 120px; height: 120px; flex: none; filter: drop-shadow(0 8px 16px rgba(0,0,0,.22)); }
+  .avatar { width: 58px; height: 58px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0,0,0,.25); }
+  .avatar svg { width: 100%; height: 100%; display: block; }
+  .mot { font-size: 50px; line-height: 1; letter-spacing: -0.6px; white-space: nowrap; }
+  .mot svg { height: 1em; width: 0.41em; vertical-align: -0.3em; overflow: visible; }
+  .sous { display: block; font-size: 13px; letter-spacing: 3.2px; text-transform: uppercase; margin-top: 6px; opacity: .75; }
+  .bas { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-top: 1px solid rgba(0,0,0,.08); background: #fff; }
+  .bas.nuit { background: #0D1B30; color: #fff; border-top: 0; }
+  .bas .petit { font-size: 30px; }
+  .num { background: #13254A; color: #fff; border-radius: 8px; padding: 2px 10px; font-size: 15px; }
+  .titre { font-size: 19px; }
+  .idee { font-size: 14px; color: #44526A; margin-top: 3px; line-height: 1.35; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gVert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C870"/><stop offset="1" stop-color="#067A3F"/></linearGradient>
+    <linearGradient id="gOr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#C8922E"/></linearGradient>
+    <linearGradient id="gNuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A3360"/><stop offset="1" stop-color="#0A1830"/></linearGradient>
+    <!-- croissant : grand disque moins un disque décalé à droite -->
+    <mask id="mCroissant" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">
+      <rect width="120" height="120" fill="#fff"/><circle cx="67" cy="52" r="39" fill="#000"/>
+    </mask>
+  </defs>
+</svg>
+
+<header>
+  <h1>Lfarma<b>ç</b>ien — série 3 : la coupe d'Hygie</h1>
+  <p>Inspirée de l'enseigne des pharmacies marocaines (croissant + coupe et serpent), redessinée pour Lfarmaçien : le croissant fait le « c », la queue du serpent fait la cédille. Croissant en vert ou en or : le croissant rouge sur fond blanc est l'emblème protégé du Croissant-Rouge.</p>
+</header>
+<div class="grille" id="grille"></div>
+
+<script>
+const S = (vb, inner) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+const place = (inner, tx, ty, k) => `<g transform="translate(${tx} ${ty}) scale(${k})">${inner}</g>`;
+
+// Coupe d'Hygie dessinée pour Lfarmaçien (boîte 120 × 120, coupe centrée en x = 60).
+// fond = couleur du fond, pour le liseré qui détache le serpent de la coupe.
+function coupe(cCoupe, cSerpent, fond, queue = 'courte') {
+  const bol = `<path d="M20 45 C36 47.5 84 47.5 100 45 C96 48.5 93 50.5 91 53 C85 68 73 74 60 74 C47 74 35 68 29 53 C27 50.5 24 48.5 20 45 Z" fill="${cCoupe}"/>`;
+  const pied = `<rect x="57.4" y="72" width="5.2" height="21" fill="${cCoupe}"/><path d="M42 101 C50 99.5 55 97 57 92 L63 92 C65 97 70 99.5 78 101 Z" fill="${cCoupe}"/>`;
+  const corps = queue === 'cedille'
+    ? 'M71 21 C58 13 45 22 51 31 C57 40 73 39 71 52 C69.5 61 52 60 53 70 C54 78 67 76 66 83 C65 89 54 88 55 95 C56 102 66 104 64 112'
+    : 'M71 21 C58 13 45 22 51 31 C57 40 73 39 71 52 C69.5 61 52 60 53 70 C54 78 67 76 66 83 C65 89 54 88 55 94 C56 98 62 99 66 98';
+  const serpent = `
+    <path d="${corps}" fill="none" stroke="${fond}" stroke-width="10" stroke-linecap="round"/>
+    <path d="${corps}" fill="none" stroke="${cSerpent}" stroke-width="6" stroke-linecap="round"/>
+    <path d="M67 20 C70 14 79 15 80 20 C81 25 74 27 70 25 Z" fill="${cSerpent}" stroke="${fond}" stroke-width="1.5"/>
+    <circle cx="76" cy="19.6" r="1.3" fill="${fond}"/>
+    <path d="M80.5 21 l4 1.6 m-4 -1.6 l3.4 3" stroke="#E5484D" stroke-width="1.1" stroke-linecap="round"/>`;
+  return bol + pied + serpent;
+}
+
+// Glyphe « ç » du mot : croissant + petite queue de serpent (boîte 60 × 100, ligne de base 70).
+const gCroissant = `M44 24 A26 26 0 1 0 44 64 A21 21 0 1 1 44 24 Z`;
+const gQueue = (col, fond) => `<path d="M28 66 C40 68 40 77 33 81 C27 85 26 91 32 95" fill="none" stroke="${col}" stroke-width="4.6" stroke-linecap="round"/><circle cx="32.5" cy="95.5" r="2.6" fill="${col}"/>`;
+const gFeuille = (col, nerv) => `<path d="M28 66 C40 71 40 85 26 95 C19 85 21 73 28 66 Z" fill="${col}"/><path d="M27.5 70 C29 78 28.5 86 25.5 93" fill="none" stroke="${nerv}" stroke-width="1.3"/>`;
+const G = (inner) => S('4 0 41 100', inner);
+const mot = (couleur, g) => `<span style="color:${couleur}">Lfarma</span>${g}<span style="color:${couleur}">ien</span>`;
+
+// Croissant en haut à gauche, ouvert à droite (disque 50,54 r 46 moins disque 69,54 r 37).
+const croissant = (col) => `<circle cx="50" cy="54" r="46" fill="${col}" mask="url(#mCroissant)"/>`;
+
+const logos = [
+  { t: 'Hilal & coupe', idee: 'L\'enseigne marocaine revisitée : le croissant (vert) est le « c », la coupe et son serpent au centre, la queue du serpent descend sous le croissant et fait la cédille.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="#fff"/>${croissant('url(#gVert)')}${place(coupe('#13254A', '#0B8F4E', '#fff', 'cedille'), 26, 8, 0.78)}`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="#fff"/>${place(croissant('url(#gVert)') + place(coupe('#13254A', '#0B8F4E', '#fff', 'cedille'), 26, 8, 0.78), 6, 4, 0.92)}`),
+    scene: 'blanc', motH: mot('#13254A', G(`<path d="${gCroissant}" fill="#0B8F4E"/>${gQueue('#0B8F4E')}`)),
+    motB: mot('#fff', G(`<path d="${gCroissant}" fill="#3DDC84"/>${gQueue('#3DDC84')}`)), basNuit: true, sous: 'logiciel de pharmacie' },
+
+  { t: 'Hilal d\'or, nuit', idee: 'La même idée en version prestige : croissant or, coupe et serpent verts sur bleu nuit. Se voit très bien en photo de profil.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="url(#gNuit)"/>${croissant('url(#gOr)')}${place(coupe('#2BD47D', '#2BD47D', '#122849', 'cedille'), 26, 8, 0.78)}`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="url(#gNuit)"/>${place(croissant('url(#gOr)') + place(coupe('#2BD47D', '#2BD47D', '#122849', 'cedille'), 26, 8, 0.78), 6, 4, 0.92)}`),
+    scene: 'sombre', motH: mot('#fff', G(`<path d="${gCroissant}" fill="url(#gOr)"/>${gQueue('#2BD47D')}`)),
+    motB: mot('#13254A', G(`<path d="${gCroissant}" fill="#C8922E"/>${gQueue('#0B8F4E')}`)), sous: 'pharmacie · comptoir · stock' },
+
+  { t: 'Croix & coupe', idee: 'La croix verte des pharmacies avec la coupe en blanc. Dans le nom, le « ç » garde le croissant et la queue du serpent.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="#fff"/><path d="M42 8 h36 a4 4 0 0 1 4 4 v26 h26 a4 4 0 0 1 4 4 v36 a4 4 0 0 1 -4 4 h-26 v26 a4 4 0 0 1 -4 4 h-36 a4 4 0 0 1 -4 -4 v-26 h-26 a4 4 0 0 1 -4 -4 v-36 a4 4 0 0 1 4 -4 h26 v-26 a4 4 0 0 1 4 -4 Z" fill="url(#gVert)"/>${place(coupe('#fff', '#fff', '#0E9A52'), 12, 10, 0.8)}`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="url(#gVert)"/>${place(coupe('#fff', '#fff', '#0E9A52'), 6, 4, 0.9)}`),
+    scene: 'vert', motH: mot('#fff', G(`<path d="${gCroissant}" fill="#fff"/>${gQueue('#FFD27A')}`)),
+    motB: mot('#13254A', G(`<path d="${gCroissant}" fill="#0B8F4E"/>${gQueue('#0B8F4E')}`)), sous: 'le logiciel de l\'officine' },
+
+  { t: 'Hilal, croix & feuille', idee: 'Plus doux : croissant vert, croix bleu nuit, et une feuille qui fait la cédille. Bien pour une pharmacie qui fait aussi parapharmacie.',
+    icone: S('0 0 120 120', `<rect width="120" height="120" rx="28" fill="#fff"/>${croissant('url(#gVert)')}<path d="M58 30 h14 v14 h14 v14 h-14 v14 h-14 v-14 h-14 v-14 h14 Z" fill="#13254A" rx="2"/><path d="M46 92 C60 94 66 104 58 116 C46 110 42 100 46 92 Z" fill="#7CCB4A"/><path d="M47 94 C52 100 55 106 57 113" fill="none" stroke="#fff" stroke-width="1.4"/>`),
+    avatar: S('0 0 120 120', `<rect width="120" height="120" fill="#fff"/>${place(croissant('url(#gVert)') + '<path d="M58 30 h14 v14 h14 v14 h-14 v14 h-14 v-14 h-14 v-14 h14 Z" fill="#13254A"/><path d="M46 92 C60 94 66 104 58 116 C46 110 42 100 46 92 Z" fill="#7CCB4A"/>', 8, 2, 0.88)}`),
+    scene: 'blanc', motH: mot('#13254A', G(`<path d="${gCroissant}" fill="#0B8F4E"/>${gFeuille('#7CCB4A', '#fff')}`)),
+    motB: mot('#fff', G(`<path d="${gCroissant}" fill="#3DDC84"/>${gFeuille('#9BE070', '#0D1B30')}`)), basNuit: true, sous: 'pharmacie & parapharmacie' },
+];
+
+document.getElementById('grille').innerHTML = logos.map((l, i) => `
+  <section class="carte">
+    <div class="scene ${l.scene}">
+      <div class="icone">${l.icone}</div>
+      <div><div class="mot">${l.motH}</div><span class="sous">${l.sous}</span></div>
+    </div>
+    <div class="bas">
+      <div class="avatar">${l.avatar}</div>
+      <div style="flex:1;min-width:0">
+        <div><span class="num">${i + 1}</span> <span class="titre">${l.t}</span></div>
+        <p class="idee">${l.idee}</p>
+      </div>
+    </div>
+    <div class="bas ${l.basNuit ? 'nuit' : ''}"><div class="mot petit">${l.motB}</div></div>
+  </section>`).join('');
+</script>
+</body>
+</html>
