@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:"Aptos Narrow","Archivo Narrow","Noto Kufi Arabic",sans-serif}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;padding:90px 80px;display:flex;flex-direction:column;background:#0B7A4B;color:#fff}
+.s.w{background:#F3F8F5;color:#10201a}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 30px "Archivo Narrow";direction:ltr}
+.top .lg{display:flex;align-items:center;gap:14px}
+.top svg{width:76px;height:76px}
+.pill{display:inline-block;padding:8px 22px;border-radius:40px;background:rgba(255,255,255,.16);font:600 26px "Noto Kufi Arabic"}
+.w .pill{background:#0B7A4B;color:#fff}
+h1{font:800 76px/1.35 "Noto Kufi Arabic";margin-top:40px}
+h2{font:800 64px/1.35 "Noto Kufi Arabic";margin-top:30px}
+.sub{font:500 40px/1.6 "Noto Kufi Arabic";margin-top:24px;opacity:.92}
+.fr{font-family:"Archivo Narrow","Noto Kufi Arabic"}
+.cta{margin-top:auto;align-self:flex-start;background:#fff;color:#0B7A4B;font:800 42px "Noto Kufi Arabic";padding:20px 46px;border-radius:80px}
+.w .cta{background:#0B7A4B;color:#fff}
+.num{font:700 300px/1 "Archivo Narrow";color:#0B7A4B;opacity:.13;position:absolute;left:60px;bottom:30px}
+bdi{unicode-bidi:isolate;white-space:nowrap}
+.w h2{font-size:84px}.w .sub{font-size:44px}.w .li{font-size:40px;padding:32px 30px}.w .ill{margin-top:80px;transform:scale(1.25)}.w .ph{transform:scale(1.12);transform-origin:top center}
+.ph{background:#0F2A22;border-radius:44px;padding:18px;width:470px;margin:40px auto 0}
+.sc{background:#fff;border-radius:30px;padding:24px 20px;color:#0F2A22;direction:ltr}
+.sc h4{font:700 30px "Archivo Narrow";color:#0B7A4B;margin-bottom:14px}
+.r{display:flex;justify-content:space-between;align-items:center;border-radius:14px;padding:14px;margin-bottom:12px;font:600 25px "Archivo Narrow";background:#F1F5F3;white-space:nowrap}
+.r b{font-size:20px;padding:4px 12px;border-radius:30px;color:#fff}
+.red{background:#E8483A}.amb{background:#C25E00}.grn{background:#0B7A4B}
+.list{margin-top:44px;display:grid;gap:20px}
+.li{display:flex;gap:22px;align-items:center;background:#fff;color:#10201a;border-radius:22px;padding:26px 28px;font:600 36px/1.5 "Noto Kufi Arabic"}
+.s:not(.w) .li{background:rgba(255,255,255,.1);color:#fff}
+.ck{flex:none;width:52px;height:52px;border-radius:50%;background:#0B7A4B;display:grid;place-items:center}
+.s:not(.w) .ck{background:#fff}
+.grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cell{background:#fff;color:#10201a;border-radius:24px;padding:30px 26px}
+.cell b{display:block;font:800 40px "Noto Kufi Arabic";color:#E8483A}
+.cell span{font:500 30px/1.6 "Noto Kufi Arabic"}
+.ill{margin:50px auto 0;display:block}
+.hero{display:flex;align-items:center;gap:26px;direction:ltr;margin-top:46px;font:700 92px/1 "Archivo Narrow"}.hero svg{width:150px;height:150px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.3))}
+.sw{position:absolute;bottom:70px;left:80px;font:600 30px "Noto Kufi Arabic";opacity:.85}
+</style></head><body>
+<div id="out"></div>
+<script>
+{
+const LG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+  <linearGradient id="eor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A3"/><stop offset=".55" stop-color="#E7B04F"/><stop offset="1" stop-color="#B9802A"/></linearGradient>
+  <linearGradient id="eemer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16B866"/><stop offset="1" stop-color="#04502B"/></linearGradient>
+  <linearGradient id="evertc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BD47D"/><stop offset="1" stop-color="#0B8F4E"/></linearGradient>
+  <linearGradient id="enuit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C3766"/><stop offset="1" stop-color="#091628"/></linearGradient>
+  <radialGradient id="elum" cx=".28" cy=".2" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="eombre" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".28"/></filter>
+</defs><rect width="512" height="512" rx="112" fill="url(#eemer)"/><rect width="512" height="512" rx="112" fill="url(#elum)"/><g transform="translate(34 4)"><path d="M332.6 99.9 A196 196 0 1 0 332.6 412.1 A166 166 0 1 1 332.6 99.9 Z" fill="url(#eor)"/><g transform="translate(298 228) scale(1.1)" filter="url(#eombre)"><g fill="#FFFFFF"><path d="M-132 -10 C-112 2 112 2 132 -10 C122 -2 106 4 96 12 C78 56 44 80 0 82 C-44 80 -78 56 -96 12 C-106 4 -122 -2 -132 -10 Z"/><rect x="-7" y="78" width="14" height="52"/><ellipse cx="0" cy="84" rx="15" ry="5.5"/><path d="M-62 152 C-34 148 -14 142 -10 128 L10 128 C14 142 34 148 62 152 Z"/></g><path d="M20 118 C6 124 -22 114 -20 104 C-18 94 24 98 22 86 C20 74 -22 80 -20 64 C-18 46 30 44 28 18 C26 -8 -36 -18 -36 -54 C-36 -90 -2 -112 24 -100 C36 -94 42 -84 41 -74" fill="none" stroke="#05502C" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/><g fill="#05502C" transform="translate(42 -66) scale(1.26) translate(-42 66)"><path d="M42 -82 C54 -82 58 -66 52 -56 C48 -49 36 -49 32 -56 C26 -66 30 -82 42 -82 Z"/></g><path d="M20 118 C6 124 -22 114 -20 104 C-18 94 24 98 22 86 C20 74 -22 80 -20 64 C-18 46 30 44 28 18 C26 -8 -36 -18 -36 -54 C-36 -90 -2 -112 24 -100 C36 -94 42 -84 41 -74" fill="none" stroke="url(#eor)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><g fill="url(#eor)"><path d="M42 -82 C54 -82 58 -66 52 -56 C48 -49 36 -49 32 -56 C26 -66 30 -82 42 -82 Z"/></g><circle cx="47" cy="-66" r="3.4" fill="#FFFFFF"/><path d="M42 -50 l-3 12 m3 -12 l4 11" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" fill="none"/></g></g></svg>`;
+const top=(w)=>`<div class="top"><div class="lg">${LG}<span>Lfarmaçien</span></div><span>by KMT</span></div>`;
+const CK='<span class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="color:#0B7A4B"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+const CKW='<span class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+const phone=`<div class="ph"><div class="sc"><h4>Alertes du jour</h4>
+<div class="r">Paracétamol 500 mg <b class="red">Rupture</b></div>
+<div class="r">Amoxicilline 1 g <b class="amb">À commander</b></div>
+<div class="r">Sirop 125 ml <b class="amb">Périme bientôt</b></div>
+<div class="r">Vitamine C 1 g <b class="grn">OK</b></div></div></div>`;
+const list=(a,white)=>`<div class="list">${a.map(t=>`<div class="li">${white?CKW:CK}<span>${t}</span></div>`).join('')}</div>`;
+const scan=`<svg class="ill" width="520" height="300" viewBox="0 0 520 300"><rect width="520" height="300" rx="30" fill="#fff"/>${[30,60,78,110,128,170,190,230,250,282,300,340,362,400,420,460].map((x,i)=>`<rect x="${x}" y="50" width="${i%3?12:24}" height="200" fill="#0F2A22"/>`).join('')}<rect x="10" y="146" width="500" height="8" fill="#E8483A"/></svg>`;
+const L=t=>`<bdi dir="ltr">${t}</bdi>`;const CTA=`صيفط ${L('DEMO')} فـ ${L('WhatsApp')}`;
+const S={
+'post-lancement':`<div class="s">${top()}<div class="hero">${LG}<span>Lfarmaçien</span></div><h1 style="margin-top:26px">الستوك ديال الصيدلية<br>كامل فـ تيليفونك</h1><p class="sub"><span class="fr">Rupture · Périmés · Inventaire · Commandes</span></p>${phone}<span class="cta">${CTA}</span></div>`,
+'carrousel-1':`<div class="s">${top()}<span class="pill" style="margin-top:60px;align-self:flex-start">Lfarmaçien</span><h1 style="font-size:92px">5 حوايج<br>كيديرهم ليك<br>فالصيدلية</h1><p class="sub">من الكونطوار حتى الكوموند ديال ${L('grossiste')}</p><span class="sw">← سحب</span></div>`,
+'carrousel-2':`<div class="s w"><span class="num">1</span>${top()}<h2>${L('Scan')} واحد<br>بالتيليفون</h2><p class="sub">${L('EAN-13')} و ${L('DataMatrix')}: كيتسجلو ${L('lot')} و ${L('date de péremption')} بوحدهم، و ${L('fiche produit')} كتعمر من ${L('référentiel CNOPS')}</p>${scan}</div>`,
+'carrousel-3':`<div class="s w"><span class="num">2</span>${top()}<h2>${L('Rupture')} كتعرفها<br>قبل الكليان</h2><p class="sub">كل دوا عندو ${L('seuil')} ديالو. ملي كيهبط، كيبان ليك فـ ${L('À commander')}</p>${phone}</div>`,
+'carrousel-4':`<div class="s w"><span class="num">3</span>${top()}<h2>اللي غادي يتپيرما<br>هو اللي كيخرج الأول</h2><p class="sub">البيع كيتبع ${L('FEFO')}، واللوطات اللي قربو كيبانو ليك. و ${L('liste des périmés')} كتخرج فـ ${L('Excel')}</p>${list([`${L('FEFO')} فالبيع`,'تنبيه على اللوطات اللي قربو',L('Export liste des périmés')])}</div>`,
+'carrousel-5':`<div class="s w"><span class="num">4</span>${top()}<h2>${L('Inventaire')}<br>بلا ورقة وبلا ستيلو</h2><p class="sub">${L('Scan')} بالكاميرا ولا بالدوشيت، ولا جيب ملف ${L('Excel')} اللي عندك</p>${list([L('Scan caméra'),L('Douchette'),L('Import Excel')])}</div>`,
+'carrousel-6':`<div class="s w"><span class="num">5</span>${top()}<h2>${L('Tiers payant')}<br>${L('AMO')} و ${L('mutuelles')}</h2><p class="sub">فالكونطوار، بلا ما تخرج من التطبيق</p>${list([L('Prise en charge'),L('Relevé de délivrance'),L('Bordereaux'),L('Paiements et rejets')])}</div>`,
+'carrousel-7':`<div class="s">${top()}<h1 style="margin-top:120px">بغيتي تشوفو<br>خدام فـ تيليفونك؟</h1><p class="sub">${L('Démo')} مع واحد من ${L('KMT')}، فالوقت اللي يناسبك</p><span class="cta">${CTA}</span></div>`,
+'post-amo':`<div class="s">${top()}<h1>${L('AMO')} و ${L('mutuelles')}<br>فالكونطوار</h1><p class="sub">${L('Tiers payant')} كامل فـ ${L('Lfarmaçien')}</p>${list([L('Prise en charge à la vente'),L('Relevé de délivrance'),L('Bordereaux'),L('Paiements et rejets')],true)}<span class="cta" style="margin-top:auto">${CTA}</span></div>`,
+'post-securite':`<div class="s w">${top()}<h1>الداتا ديال المرضى<br>أمانة</h1><p class="sub">${L('Lfarmaçien')} مبني باش يحميها</p>${list([L('Données patients chiffrées'),L('Double authentification obligatoire'),L('Journal de sécurité'),L('Sauvegarde chaque nuit')])}<span class="cta" style="margin-top:auto">${CTA}</span></div>`,
+'post-recap':`<div class="s">${top()}<h1>4 مشاكل<br>وحل واحد</h1><div class="grid">
+<div class="cell"><b>Rupture</b><span>كتبان قبل ما يسالي الدوا</span></div>
+<div class="cell"><b>Périmés</b><span>${L('FEFO')} وتنبيه قبل الوقت</span></div>
+<div class="cell"><b>Inventaire</b><span>${L('Scan')} ولا ${L('Excel')}</span></div>
+<div class="cell"><b>Commandes</b><span>${L('À commander')} و ${L('bon de commande')}</span></div></div>
+<span class="cta">${CTA}</span></div>`
+};
+const k=decodeURIComponent(location.hash.slice(1))||'post-lancement';
+document.getElementById('out').innerHTML=S[k];
+window.KEYS=Object.keys(S);
+}
+</script></body></html>
+
+
