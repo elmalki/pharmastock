@@ -4,6 +4,6 @@ import { Link } from '@inertiajs/vue3';
 
 <template>
     <Link :href="'/'">
-        <img src="../Images/logo.png" class="w-2/5 mx-auto"/>
+        <img src="../Images/logo.png" alt="Lfarmaçien" class="w-24 h-24 mx-auto drop-shadow-lg"/>
     </Link>
 </template>

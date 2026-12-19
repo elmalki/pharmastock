@@ -42,11 +42,7 @@ const submit = () => {
 
             <div class="relative z-10 flex flex-col justify-center items-center w-full px-12 text-white">
                 <!-- Pharmacy icon -->
-                <div class="mb-8 w-24 h-24 bg-white/15 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-14 h-14 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
-                </div>
+                <img src="/logo-lfarmacien.svg" alt="" class="mb-8 w-32 h-32 drop-shadow-2xl" />
 
                 <h1 class="text-4xl font-bold mb-3 text-center">Lfarmaçien</h1>
                 <p class="text-emerald-100 text-lg text-center max-w-md leading-relaxed">
@@ -88,11 +84,7 @@ const submit = () => {
             <div class="w-full max-w-md">
                 <!-- Mobile logo -->
                 <div class="lg:hidden flex justify-center mb-8">
-                    <div class="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center shadow-lg">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                        </svg>
-                    </div>
+                    <img src="/logo-lfarmacien.svg" alt="Lfarmaçien" class="w-20 h-20 drop-shadow-lg" />
                 </div>
 
                 <!-- Header -->

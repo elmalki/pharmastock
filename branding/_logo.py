@@ -76,6 +76,13 @@ def icone(variante, p='', arrondi=112, plein=False):
             f'</g></svg>')
 
 
+def icone_adaptative(variante='emeraude', p='a', k=0.6):
+    """Icône adaptative Android : fond plein + dessin réduit dans la zone sûre (cercle de 66/108)."""
+    svg = icone(variante, p=p, plein=True)
+    return svg.replace('<g transform="translate(34 4)">',
+                       f'<g transform="translate(256 256) scale({k}) translate(-264.5 -256)"><g transform="translate(34 4)">').replace('</g></svg>', '</g></g></svg>')
+
+
 # « ç » du nom : boîte 60 × 100, ligne de base y = 70. Croissant = « c », queue du serpent = cédille.
 def glyphe_c(col_c, col_queue, p=''):
     return (f'<svg viewBox="4 0 41 100" class="g" aria-hidden="true">'
@@ -92,6 +99,8 @@ def nom(col, col_c, col_queue):
 for v in VARIANTES:
     open(os.path.join(SORTIE, f'lfarmacien-icone-{v}.svg'), 'w', encoding='utf-8').write(icone(v, p=v[0]))
     open(os.path.join(SORTIE, f'lfarmacien-icone-{v}-carre.svg'), 'w', encoding='utf-8').write(icone(v, p=v[0], plein=True))
+
+open(os.path.join(SORTIE, 'lfarmacien-icone-emeraude-adaptative.svg'), 'w', encoding='utf-8').write(icone_adaptative())
 
 # Petites icônes neutres pour l'écran du téléphone (pas de vraies marques)
 APPS = [('#3B82F6', 'Messages', '<rect x="26" y="32" width="60" height="42" rx="12" fill="#fff"/><path d="M38 72 l-6 14 l18 -12" fill="#fff"/>'),
