@@ -1,0 +1,14 @@
+{
+  "appId": "com.kmtservice.lfarmacien",
+  "appName": "Lfarmaçien",
+  "webDir": "www",
+  "backgroundColor": "#ffffff",
+  "server": {
+    "url": "https://pharma.kmt-service.com",
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}

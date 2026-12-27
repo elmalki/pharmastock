@@ -1,0 +1,17 @@
+{
+  "name": "lfarmacien-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Coque Capacitor (iOS) de Lfarmaçien : charge https://pharma.kmt-service.com",
+  "scripts": {
+    "sync": "cap sync ios",
+    "open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2",
+    "@capacitor/ios": "8.6.2"
+  }
+}
