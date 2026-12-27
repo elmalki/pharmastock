@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\User;
 use App\Models\Vente;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
@@ -31,7 +32,7 @@ class Dwayno
     public function appel(string $methode, string $chemin, array $donnees = []): array
     {
         if (! $this->actif()) {
-            return [0, ['message' => 'Liaison Dwayno non configurée (DWAYNO_URL, DWAYNO_CLE).']];
+            return [0, ['message' => 'Lfarmaçien Patients non relié (DWAYNO_URL, DWAYNO_CLE).']];
         }
         try {
             /** @var Response $r */
@@ -41,7 +42,7 @@ class Dwayno
         } catch (ConnectionException $e) {
             Log::warning('Dwayno injoignable : '.$e->getMessage());
 
-            return [0, ['message' => 'Dwayno ne répond pas. La vente reste possible ; les points seront envoyés plus tard.']];
+            return [0, ['message' => 'Lfarmaçien Patients ne répond pas. La vente reste possible ; les points seront envoyés plus tard.']];
         }
     }
 
@@ -79,6 +80,30 @@ class Dwayno
         $vente->forceFill(['dwayno_erreur' => mb_substr(($code ?: 'injoignable').' : '.($json['message'] ?? ''), 0, 255)])->saveQuietly();
 
         return false;
+    }
+
+    /**
+     * Lien de connexion unique vers Lfarmaçien Patients (valable 60 s, utilisable une fois).
+     * Le compte est trouvé par email dans la pharmacie de la clé, ou créé la première fois.
+     * Renvoie [url ou null, message d'erreur].
+     */
+    public function lienConnexion(User $user, string $retour): array
+    {
+        [$code, $json] = $this->appel('post', 'connexion', [
+            'email' => $user->email,
+            'nom' => $user->name,
+            'role' => $user->hasRole('Administrateur') ? 'titulaire' : 'assistant',
+            'retour' => $retour,
+        ]);
+
+        if ($code === 200 && filled($json['url'] ?? null)) {
+            return [$json['url'], null];
+        }
+        if ($code === 0) {
+            return [null, 'Lfarmaçien Patients ne répond pas pour le moment. Réessayez dans un instant.'];
+        }
+
+        return [null, $json['message'] ?? 'Connexion impossible (erreur '.$code.').'];
     }
 
     /** Vente supprimée : elle sort du relevé (pharmacie) ou ses points sont repris (parapharmacie). */

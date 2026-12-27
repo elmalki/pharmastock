@@ -47,6 +47,8 @@ Route::middleware([
     Route::resource('ventes', \App\Http\Controllers\VenteController::class);
     // Parapharmacie : produits d'ordonnances mixtes envoyés par la pharmacie (via Dwayno), à préparer pour le client.
     Route::get('preparations', fn () => Inertia::render('Preparations/Index'))->name('preparations');
+    // Lfarmaçien Patients (suivi des patients, fidélité) : connexion unique, sans retaper le mot de passe.
+    Route::get('patients', \App\Http\Controllers\PatientsController::class)->name('patients');
     Route::resource('produits', \App\Http\Controllers\ProduitController::class);
     Route::resource('commandes', \App\Http\Controllers\CommandeController::class);
     Route::get('destockages/pdf', [\App\Http\Controllers\DestockageController::class, 'yearPdf'])->name('destockages.pdf');

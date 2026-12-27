@@ -28,7 +28,7 @@ async function chercher(e) {
         bon.value = null;
         code.value = '';
     } catch (err) {
-        erreur.value = err.response?.data?.message ?? 'Dwayno ne répond pas.';
+        erreur.value = err.response?.data?.message ?? 'Lfarmaçien Patients ne répond pas.';
     } finally {
         chargement.value = false;
     }
@@ -62,7 +62,7 @@ async function convertir() {
 <template>
     <div v-if="actif" class="rounded-xl border p-3 space-y-2" :class="client ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-200 bg-white'">
         <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Client Dwayno</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Client (Lfarmaçien Patients)</span>
             <button v-if="client" type="button" class="text-xs text-gray-500 underline" @click="retirer">Retirer</button>
         </div>
 

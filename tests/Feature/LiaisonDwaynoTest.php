@@ -91,3 +91,21 @@ it('relaie la recherche du client vers Dwayno', function () {
     auth()->guard('web')->logout();
     $this->getJson('/api/dwayno/client?code=0612345678')->assertUnauthorized();
 });
+
+it('ouvre Lfarmaçien Patients avec une connexion unique', function () {
+    Http::fake(['dwayno.test/api/caisse/v1/connexion' => Http::response(['url' => 'https://dwayno.test/sso/'.str_repeat('a', 48)])]);
+
+    $this->actingAs($this->user)->get(route('patients'))->assertRedirect('https://dwayno.test/sso/'.str_repeat('a', 48));
+    Http::assertSent(fn (Request $r) => $r->url() === 'https://dwayno.test/api/caisse/v1/connexion'
+        && $r['email'] === $this->user->email && $r['role'] === 'assistant' && $r['retour'] === route('dashboard'));
+});
+
+it("explique quand Lfarmaçien Patients refuse ou n'est pas relié", function () {
+    Http::fake(['dwayno.test/api/caisse/v1/connexion' => Http::response(['message' => 'Cet email est déjà utilisé'], 409)]);
+    $this->actingAs($this->user)->get(route('patients'))->assertOk()
+        ->assertInertia(fn ($p) => $p->component('Patients/Erreur')->where('message', 'Cet email est déjà utilisé'));
+
+    config(['officine.dwayno.cle' => null]);
+    $this->actingAs($this->user)->get(route('patients'))->assertOk()
+        ->assertInertia(fn ($p) => $p->component('Patients/Erreur'));
+});

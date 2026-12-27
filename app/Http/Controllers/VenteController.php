@@ -277,7 +277,7 @@ class VenteController extends Controller
             if ($bonCode) {
                 [$code, $json] = $dwayno->appel('post', 'bons/'.rawurlencode($bonCode).'/utiliser');
                 if ($code !== 200) {
-                    throw new \Exception('Bon refusé : '.($json['message'] ?? 'Dwayno ne répond pas, réessayez ou retirez le bon.'));
+                    throw new \Exception('Bon refusé : '.($json['message'] ?? 'Lfarmaçien Patients ne répond pas, réessayez ou retirez le bon.'));
                 }
             }
             DB::commit();

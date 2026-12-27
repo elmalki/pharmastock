@@ -206,6 +206,13 @@ onMounted(demarrerEnvoi);
                                     <span class="hidden xl:inline">Caisse</span>
                                 </Link>
 
+                                <!-- Lfarmaçien Patients (suivi des patients, fidélité) : lien normal, la page s'ouvre sur l'autre serveur -->
+                                <a :href="route('patients')"
+                                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 text-emerald-700 hover:text-emerald-900 hover:bg-emerald-50">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+                                    <span class="hidden xl:inline">Patients</span>
+                                </a>
+
                                 <Link v-if="!$page.props.officine?.para" :href="route('tiers-payant.index')"
                                       class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150"
                                       :class="isActive('tiers-payant.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'">
@@ -435,6 +442,7 @@ onMounted(demarrerEnvoi);
                             <ResponsiveNavLink :href="route('clients.index')" :active="route().current('clients.*')">Clients</ResponsiveNavLink>
 
                             <ResponsiveNavLink :href="route('ventes.index')" :active="route().current('ventes.*')">Ventes</ResponsiveNavLink>
+                            <a :href="route('patients')" class="block w-full min-h-10 ps-3 pe-4 py-2 border-l-4 border-transparent text-start text-base font-medium text-emerald-700 hover:bg-emerald-50 transition duration-150 ease-in-out">Patients (suivi et fidélité)</a>
                             <ResponsiveNavLink v-if="!$page.props.officine?.para" :href="route('tiers-payant.index')" :active="route().current('tiers-payant.*')">Tiers payant (AMO / mutuelles)</ResponsiveNavLink>
                             <ResponsiveNavLink v-if="$page.props.officine?.para && $page.props.officine?.dwayno" :href="route('preparations')" :active="route().current('preparations')">Préparations (ordonnances)</ResponsiveNavLink>
 

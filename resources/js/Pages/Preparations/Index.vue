@@ -15,7 +15,7 @@ async function charger() {
     try {
         liste.value = (await axios.get('/api/dwayno/preparations')).data.preparations ?? [];
     } catch (e) {
-        erreur.value = e.response?.data?.message ?? 'Dwayno ne répond pas.';
+        erreur.value = e.response?.data?.message ?? 'Lfarmaçien Patients ne répond pas.';
     } finally {
         chargement.value = false;
     }
