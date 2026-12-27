@@ -1,11 +1,11 @@
 # Lfarmaçien — app iPhone (coque Capacitor 8)
 
-L'app iOS est une coque qui charge l'app web en ligne : **https://pharma.kmt-service.com** (`server.url` dans `capacitor.config.json`).
+L'app iOS est une coque qui charge l'app web en ligne : **https://pharmastock.kmt-service.com** (`server.url` dans `capacitor.config.json`).
 Rien du Laravel n'est embarqué : une mise à jour du site est visible dans l'app sans nouveau build.
 
 - Nom : **Lfarmaçien** · bundle id : `com.kmtservice.lfarmacien` (à confirmer par l'utilisateur avant de créer la fiche App Store Connect).
 - Icône : `resources/icon-1024.png` (1024×1024, RGB, sans transparence).
-- Le dossier `ios/` n'est pas dans la branche : il se génère sur le Mac.
+- Le projet `ios/` est dans la branche (Capacitor SPM). Build actuel : 1.0 (2).
 
 ## Sur le Mac (Xcode 26.3)
 
