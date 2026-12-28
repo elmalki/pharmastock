@@ -3,6 +3,7 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 import Checkbox from '@/Components/Checkbox.vue';
 import InputError from '@/Components/InputError.vue';
 import { ref } from 'vue';
+import LogoAnime from '@/Components/LogoAnime.vue';
 
 defineProps({
     canResetPassword: Boolean,
@@ -16,6 +17,15 @@ const form = useForm({
 });
 
 const showPassword = ref(false);
+const annee = new Date().getFullYear();
+
+// Icônes Heroicons (outline), chemins SVG
+const atouts = [
+    { titre: 'Comptoir et caisse', texte: 'Vente au code-barres, ticket, crédit client', icone: 'M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z' },
+    { titre: 'Stock et péremption', texte: 'Lots, dates, alertes avant expiration', icone: 'm20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z' },
+    { titre: 'Tiers payant', texte: 'AMO, mutuelles et bordereaux', icone: 'M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z' },
+    { titre: 'Patients et fidélité', texte: 'Suivi des traitements, rappels, points', icone: 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z' },
+];
 
 const submit = () => {
     form.transform(data => ({
@@ -28,69 +38,53 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Connexion" />
+    <Head title="Connexion">
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet" />
+    </Head>
 
-    <div class="min-h-screen flex">
-        <!-- Left panel - Branding -->
-        <div class="hidden lg:flex lg:w-1/2 relative bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 overflow-hidden">
-            <!-- Decorative elements -->
-            <div class="absolute inset-0">
-                <div class="absolute top-0 left-0 w-72 h-72 bg-white/5 rounded-full -translate-x-1/3 -translate-y-1/3"></div>
-                <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full translate-x-1/4 translate-y-1/4"></div>
-                <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-            </div>
+    <div class="connexion min-h-screen bg-gray-50 lg:grid lg:grid-cols-2">
+        <!-- Panneau de marque : bandeau en haut sur téléphone, moitié gauche sur ordinateur -->
+        <aside class="relative overflow-hidden bg-[#033d22] text-white rounded-b-[2rem] lg:rounded-none">
+            <div class="motif absolute inset-0" />
+            <div class="halo absolute left-1/2 top-24 size-72 -translate-x-1/2 rounded-full bg-emerald-400/25 blur-3xl lg:top-1/3 lg:size-[26rem]" />
+            <div class="absolute -bottom-32 -right-24 size-80 rounded-full bg-amber-300/10 blur-3xl" />
 
-            <div class="relative z-10 flex flex-col justify-center items-center w-full px-12 text-white">
-                <!-- Pharmacy icon -->
-                <img src="/logo-lfarmacien.svg" alt="" class="mb-8 w-32 h-32 drop-shadow-2xl" />
+            <div class="relative flex flex-col items-center px-6 pb-10 pt-10 text-center lg:min-h-screen lg:justify-center lg:px-12">
+                <LogoAnime class="size-28 drop-shadow-2xl sm:size-32 lg:size-44 xl:size-52" />
 
-                <h1 class="text-4xl font-bold mb-3 text-center">Lfarmaçien</h1>
-                <p class="text-emerald-100 text-lg text-center max-w-md leading-relaxed">
-                    Le logiciel de votre officine : comptoir, tiers payant, stock
+                <h1 class="apparition mt-5 text-4xl font-bold tracking-tight lg:mt-8 lg:text-6xl" style="animation-delay: 2.9s">Lfarmaçien</h1>
+                <p class="apparition mt-2 max-w-md text-base text-emerald-100 lg:text-lg" style="animation-delay: 3.1s">
+                    Le logiciel de votre officine : comptoir, stock, tiers payant et patients
                 </p>
+                <p dir="rtl" class="arabe apparition mt-2 text-sm text-amber-200 lg:text-base" style="animation-delay: 3.2s">برنامج تسيير الصيدلية</p>
 
-                <!-- Feature highlights -->
-                <div class="mt-12 space-y-4 w-full max-w-sm">
-                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3.5">
-                        <div class="flex-shrink-0 w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                            </svg>
-                        </div>
-                        <span class="text-sm font-medium">Gestion des stocks en temps réel</span>
-                    </div>
-                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3.5">
-                        <div class="flex-shrink-0 w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                            </svg>
-                        </div>
-                        <span class="text-sm font-medium">Traçabilité et conformité</span>
-                    </div>
-                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-sm rounded-xl px-5 py-3.5">
-                        <div class="flex-shrink-0 w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <span class="text-sm font-medium">Alertes de péremption automatiques</span>
-                    </div>
-                </div>
+                <ul class="mt-8 hidden w-full max-w-sm gap-3 text-left lg:grid">
+                    <li v-for="(a, i) in atouts" :key="a.titre" class="apparition flex items-center gap-4 rounded-2xl bg-white/10 px-5 py-3.5 ring-1 ring-white/10" :style="{ animationDelay: `${3.3 + i * 0.12}s` }">
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-300/15 text-amber-200">
+                            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" :d="a.icone" /></svg>
+                        </span>
+                        <span>
+                            <span class="block text-sm font-semibold">{{ a.titre }}</span>
+                            <span class="block text-xs text-emerald-100/80">{{ a.texte }}</span>
+                        </span>
+                    </li>
+                </ul>
+
+                <p class="mt-8 hidden text-xs text-emerald-100/60 lg:block">
+                    © {{ annee }} KMT Services ·
+                    <a href="https://wa.me/212610603939" target="_blank" rel="noopener" class="underline-offset-2 hover:text-white hover:underline">WhatsApp +212 6 10 60 39 39</a>
+                </p>
             </div>
-        </div>
+        </aside>
 
-        <!-- Right panel - Login form -->
-        <div class="w-full lg:w-1/2 flex flex-col justify-center items-center bg-gray-50 px-6 py-12">
-            <div class="w-full max-w-md">
-                <!-- Mobile logo -->
-                <div class="lg:hidden flex justify-center mb-8">
-                    <img src="/logo-lfarmacien.svg" alt="Lfarmaçien" class="w-20 h-20 drop-shadow-lg" />
-                </div>
-
-                <!-- Header -->
-                <div class="mb-8">
+        <!-- Formulaire -->
+        <main class="flex flex-col items-center justify-center px-5 pb-10 lg:px-10 lg:py-12">
+            <div class="-mt-6 w-full max-w-md rounded-3xl bg-white p-6 shadow-xl shadow-emerald-900/10 ring-1 ring-gray-100 sm:p-8 lg:mt-0 lg:shadow-none lg:ring-0 lg:bg-transparent">
+                <div class="mb-7">
                     <h2 class="text-2xl font-bold text-gray-900">Bienvenue</h2>
-                    <p class="mt-2 text-sm text-gray-500">Connectez-vous pour accéder à votre espace</p>
+                    <p class="mt-1.5 text-sm text-gray-500">Connectez-vous pour accéder à votre espace</p>
                 </div>
 
                 <!-- Status message -->
@@ -207,11 +201,28 @@ const submit = () => {
                     </button>
                 </form>
 
-                <!-- Footer -->
-                <p class="mt-8 text-center text-xs text-gray-400">
-                    Lfarmaçien &copy; {{ new Date().getFullYear() }} — Tous droits réservés
+                <p class="mt-8 text-center text-xs text-gray-400 lg:hidden">
+                    © {{ annee }} KMT Services ·
+                    <a href="https://wa.me/212610603939" target="_blank" rel="noopener" class="text-emerald-700">WhatsApp +212 6 10 60 39 39</a>
                 </p>
             </div>
-        </div>
+        </main>
     </div>
 </template>
+
+<style scoped>
+.connexion { font-family: "Aptos Narrow", "Archivo Narrow", "Noto Kufi Arabic", sans-serif; }
+.arabe { font-family: "Noto Kufi Arabic", sans-serif; }
+/* Petites croix de pharmacie en filigrane */
+.motif {
+    opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M21 14h6v7h7v6h-7v7h-6v-7h-7v-6h7z' fill='%23fff'/%3E%3C/svg%3E");
+}
+.halo { animation: respire 6s 3s ease-in-out infinite; }
+.apparition { animation: monte .6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes monte { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes respire { 0%, 100% { opacity: .7; transform: translateX(-50%) scale(1); } 50% { opacity: 1; transform: translateX(-50%) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+    .apparition, .halo { animation: none !important; }
+}
+</style>
