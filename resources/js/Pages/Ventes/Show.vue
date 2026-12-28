@@ -73,25 +73,25 @@ function paiementSeverity(p) {
 
 <template>
     <AppLayout title="Détail Vente">
-        <div class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[
                 {name: 'Ventes', href: route('ventes.index'), current: false},
                 {name: vente.n_facture ?? 'Détail', href: route('ventes.show', vente.id), current: true}
             ]"/>
 
             <!-- Header -->
-            <div class="flex items-center justify-between mt-4 mb-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mt-1 sm:mt-4 mb-4 sm:mb-6">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">
                         Vente
                         <span v-if="vente.n_facture" class="font-mono">{{ vente.n_facture }}</span>
                     </h1>
-                    <p class="mt-1 text-sm text-gray-500">
+                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">
                         {{ formatDate(vente.date) }}
                         <span v-if="vente.user">&middot; par {{ vente.user.name }}</span>
                     </p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <a :href="route('ventes.pdf', vente.id)" target="_blank"
                        class="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-700 shadow-sm ring-1 ring-inset ring-amber-300 hover:bg-amber-100 transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

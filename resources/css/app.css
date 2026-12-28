@@ -4,11 +4,105 @@
 
 /* Toujours en clair : les textes gris des formulaires deviennent illisibles si le téléphone est en mode sombre. */
 :root { color-scheme: light; }
-body { background-color: #f3f4f6; }
+body { background-color: #f4f6f5; }
+
+/* Rien ne dépasse en largeur : la page reste à la taille de l'écran (iPhone compris). */
+html, body { overflow-x: clip; max-width: 100%; }
 
 [x-cloak] {
     display: none;
 }
 
-/* Arabe (rtl) : police Noto Kufi Arabic partout */
-html[dir="rtl"] body { font-family: "Noto Kufi Arabic", "Figtree", sans-serif; }
+/* Arabe (rtl) : le latin et les chiffres gardent Archivo Narrow, l'arabe prend Noto Kufi Arabic */
+html[dir="rtl"] body { font-family: "Aptos Narrow", "Archivo Narrow", "Noto Kufi Arabic", sans-serif; }
+
+/* Chiffres alignés dans les tableaux et les montants */
+.p-datatable, .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* ── Tableaux PrimeVue ── */
+.p-datatable .p-datatable-thead > tr > th {
+    background: #f8faf9;
+    color: #4b5563;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+.p-datatable .p-datatable-tbody > tr:hover > td { background: #f6faf8; }
+
+/*
+ * Téléphone : chaque ligne d'un tableau devient une carte.
+ * L'étiquette de chaque valeur vient de l'en-tête de sa colonne (data-label, posé par tableauxMobile.js).
+ * Un tableau peut garder sa forme avec la classe « garder-tableau ».
+ */
+@media (max-width: 639px) {
+    .p-datatable:not(.garder-tableau) .p-datatable-table-container { overflow: visible !important; }
+    .p-datatable:not(.garder-tableau) .p-datatable-table { min-width: 0 !important; width: 100% !important; border-collapse: separate; }
+    .p-datatable:not(.garder-tableau) .p-datatable-thead { display: none; }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody,
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr,
+    .p-datatable:not(.garder-tableau) .p-datatable-tfoot,
+    .p-datatable:not(.garder-tableau) .p-datatable-tfoot > tr { display: block; width: 100%; }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr {
+        margin: 0 0 .625rem;
+        padding: .5rem .875rem;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 1rem;
+        box-shadow: 0 1px 2px rgb(0 0 0 / .04);
+    }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: .45rem 0 !important;
+        border: 0 !important;
+        border-bottom: 1px dashed #eef0f2 !important;
+        text-align: end;
+        background: transparent !important;
+    }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td:last-child { border-bottom: 0 !important; }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        max-width: 45%;
+        text-align: start;
+        font-size: .75rem;
+        font-weight: 600;
+        color: #6b7280;
+    }
+    /* Première colonne = titre de la carte ; colonne sans titre (actions) = alignée au bout */
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td:first-child { justify-content: flex-start; text-align: start; font-size: 1rem; font-weight: 600; }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td:first-child::before,
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td[data-label=""]::before,
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td:not([data-label])::before { display: none; }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td[data-label=""] { justify-content: flex-end; }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr.p-datatable-empty-message > td { justify-content: center; text-align: center; font-weight: 400; }
+    .p-datatable:not(.garder-tableau) .p-datatable-tbody > tr > td button { min-width: 40px; min-height: 40px; }
+    .p-datatable:not(.garder-tableau) .p-datatable-header { padding-inline: 0; background: transparent; border: 0; }
+    .p-datatable:not(.garder-tableau) { background: transparent; }
+    .p-paginator { flex-wrap: wrap; justify-content: center; gap: .25rem; }
+}
+
+/* Téléphone : la carte blanche qui entoure un tableau s'efface, les lignes-cartes posent directement sur le fond. */
+@media (max-width: 639px) {
+    .bg-white:has(> .p-datatable:not(.garder-tableau)) {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        border-radius: 0 !important;
+    }
+    .bg-white:has(> .p-datatable:not(.garder-tableau)) > div:first-child:not(.p-datatable) {
+        padding-inline: 0;
+        background: transparent;
+        border: 0;
+    }
+}
+
+/* Barre d'action d'une page (téléphone) : posée juste au-dessus de la barre d'onglets */
+.au-dessus-onglets { bottom: calc(4rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .au-dessus-onglets { bottom: 0; } }

@@ -89,4 +89,18 @@ export default {
     'Solde:': 'الرصيد:',
     'Activité Récente': 'النشاط الأخير',
     'Aucune activité récente': 'لا يوجد نشاط حديث',
+
+    // Coquille (menu latéral, onglets du téléphone)
+    'Accueil': 'الرئيسية',
+    'Vendre': 'بيع',
+    'Plus': 'المزيد',
+    'Comptoir': 'المنضدة',
+    'Stock': 'المخزون',
+    'Achats': 'المشتريات',
+    'Mon compte': 'حسابي',
+    'Notifications': 'الإشعارات',
+    'Péremptions': 'انتهاء الصلاحية',
+    'Approvisionnements': 'التموينات',
+    'Nouvelle vente': 'بيع جديد',
+    'Officine': 'صيدلية',
 };

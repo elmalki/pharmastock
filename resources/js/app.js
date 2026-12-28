@@ -14,21 +14,22 @@ import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import i18n from './i18n';
 import LangueFlottante from './Components/LangueFlottante.vue';
+import { etiqueterTableaux } from './tableauxMobile';
 
 const MyPreset = definePreset(Aura, {
     semantic: {
         primary: {
-            50: '{indigo.50}',
-            100: '{indigo.100}',
-            200: '{indigo.200}',
-            300: '{indigo.300}',
-            400: '{indigo.400}',
-            500: '{indigo.500}',
-            600: '{indigo.600}',
-            700: '{indigo.700}',
-            800: '{indigo.800}',
-            900: '{indigo.900}',
-            950: '{indigo.950}'
+            50: '#eef8f2',
+            100: '#d5eedf',
+            200: '#addcc2',
+            300: '#7cc39f',
+            400: '#4aa57a',
+            500: '#2a8a5f',
+            600: '#0b6b3f',
+            700: '#095a35',
+            800: '#0a4a2d',
+            900: '#063d24',
+            950: '#033d22'
         }
     }
 });
@@ -165,6 +166,7 @@ createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
+        etiqueterTableaux();
         return createApp({ render: () => [h(App, props), h(LangueFlottante)] })
             .use(plugin)
             .use(i18n)
@@ -184,6 +186,6 @@ createInertiaApp({
             .mount(el);
     },
     progress: {
-        color: '#4B5563',
+        color: '#0b6b3f',
     },
 });

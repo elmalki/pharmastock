@@ -23,7 +23,7 @@ const submit = () => {
 
 <template>
     <AppLayout title="Nouveau Rôle">
-        <div class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[
                 {name: 'Rôles', href: route('roles.index'), current: false},
                 {name: 'Nouveau Rôle', href: route('roles.create'), current: true}

@@ -298,7 +298,7 @@ const TYPES = {amo: 'AMO', mutuelle: 'Mutuelle', assurance: 'Assurance', convent
 
             <!-- Barre du bordereau (sélection en cours) -->
             <div v-if="onglet === 'dossiers' && choisis.length"
-                 class="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+                 class="au-dessus-onglets fixed inset-x-0 z-30 border-t border-gray-200 bg-white px-3 py-2.5 lg:start-64 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
                 <div class="mx-auto flex max-w-5xl items-center gap-3">
                     <div class="min-w-0 flex-1 text-sm text-gray-900">
                         {{ choisis.length }} dossier(s) · <b class="tabular-nums">{{ fmt(montantChoisi) }}</b>

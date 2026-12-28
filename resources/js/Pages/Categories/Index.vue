@@ -122,14 +122,14 @@ function submitForm() {
 
 <template>
     <AppLayout title="Catégories">
-        <div class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[{name: 'Catégories', href: route('categories.index'), current: true}]"/>
 
             <!-- Header -->
-            <div class="flex items-center justify-between mt-4 mb-6">
+            <div class="flex items-center justify-between gap-3 mt-1 sm:mt-4 mb-4 sm:mb-6">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Catégories</h1>
-                    <p class="mt-1 text-sm text-gray-500">Organisez vos produits par catégorie</p>
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Catégories</h1>
+                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">Organisez vos produits par catégorie</p>
                 </div>
                 <button @click="openCreate"
                         class="inline-flex items-center rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-violet-500 transition-colors">
@@ -141,56 +141,56 @@ function submitForm() {
             </div>
 
             <!-- Stats Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div class="relative bg-white rounded-2xl p-5 shadow-sm border border-gray-200 overflow-hidden">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
+                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-violet-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
-                        <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg shadow-violet-500/25 mb-3">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg shadow-violet-500/25 mb-3">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 6h.008v.008H6V6z"/>
                             </svg>
                         </div>
-                        <p class="text-3xl font-bold text-gray-900">{{ totalCategories }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-gray-900">{{ totalCategories }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Total catégories</p>
                     </div>
                 </div>
 
-                <div class="relative bg-white rounded-2xl p-5 shadow-sm border border-gray-200 overflow-hidden">
+                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-indigo-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
-                        <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-500/25 mb-3">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-500/25 mb-3">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
                         </div>
-                        <p class="text-3xl font-bold text-indigo-700">{{ totalProduits }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-indigo-700">{{ totalProduits }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Total produits</p>
                     </div>
                 </div>
 
-                <div class="relative bg-white rounded-2xl p-5 shadow-sm border border-gray-200 overflow-hidden">
+                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-emerald-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
-                        <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25 mb-3">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25 mb-3">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
-                        <p class="text-3xl font-bold text-emerald-700">{{ withProduits }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-emerald-700">{{ withProduits }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Avec produits</p>
                     </div>
                 </div>
 
-                <div class="relative bg-white rounded-2xl p-5 shadow-sm border border-gray-200 overflow-hidden">
+                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
-                        <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/25 mb-3">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/25 mb-3">
                             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
                         </div>
-                        <p class="text-3xl font-bold text-amber-700">{{ emptyCategories }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-amber-700">{{ emptyCategories }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Vides</p>
                     </div>
                 </div>
@@ -198,18 +198,18 @@ function submitForm() {
 
             <!-- Table card -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50/80 flex items-center justify-between">
+                <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50/80 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-violet-100 text-violet-700 text-xs font-bold">
                             {{ items.length }}
                         </span>
                         <span class="text-sm text-gray-600 font-medium">catégorie{{ items.length > 1 ? 's' : '' }}</span>
                     </div>
-                    <div class="relative">
+                    <div class="relative w-full sm:w-auto">
                         <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                        <InputText v-model="filters['global'].value" placeholder="Rechercher..." class="pl-9 w-72 text-sm"/>
+                        <InputText v-model="filters['global'].value" placeholder="Rechercher..." class="pl-9 w-full sm:w-72 text-sm"/>
                     </div>
                 </div>
 
@@ -330,7 +330,7 @@ function submitForm() {
                                     <div class="relative px-6 py-5 text-white">
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center gap-3">
-                                                <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-white/20 backdrop-blur-sm">
+                                                <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/20 backdrop-blur-sm">
                                                     <svg v-if="!isEditing" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15"/>
                                                     </svg>

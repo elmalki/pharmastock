@@ -253,16 +253,16 @@ function formatCurrency(value) {
 
 <template>
     <AppLayout title="Produits">
-        <div class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[{name: 'Produits', href: route('produits.index'), current: true}]"/>
 
             <!-- Header -->
-            <div class="flex items-center justify-between mt-4 mb-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mt-1 sm:mt-4 mb-4 sm:mb-6">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Produits</h1>
-                    <p class="mt-1 text-sm text-gray-500">Gérez votre catalogue de produits pharmaceutiques</p>
+                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Produits</h1>
+                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">Gérez votre catalogue de produits pharmaceutiques</p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <button
                         class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-lg bg-white text-gray-700 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors"
                         :disabled="downloading"
@@ -299,20 +299,20 @@ function formatCurrency(value) {
             </div>
 
             <!-- Stats Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
                 <!-- Total Products -->
                 <button @click="clearFilters"
-                        class="group relative bg-white rounded-2xl p-5 shadow-sm border border-gray-200 hover:shadow-md hover:border-indigo-200 transition-all duration-200 text-left overflow-hidden">
+                        class="group relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 hover:shadow-md hover:border-indigo-200 transition-all duration-200 text-left overflow-hidden">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-indigo-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-500/25">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-500/25">
                                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-3xl font-bold text-gray-900">{{ stats.total }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-gray-900">{{ stats.total }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Total produits</p>
                     </div>
                 </button>
@@ -320,7 +320,7 @@ function formatCurrency(value) {
                 <!-- Disponible -->
                 <button @click="filterByStatus('disponible')"
                         :class="[
-                            'group relative rounded-2xl p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedStockStatus === 'disponible'
                                 ? 'bg-emerald-50 border-emerald-300 shadow-md ring-2 ring-emerald-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-emerald-200'
@@ -328,13 +328,13 @@ function formatCurrency(value) {
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-emerald-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25">
                                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-3xl font-bold text-emerald-700">{{ stats.disponible }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-emerald-700">{{ stats.disponible }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">En stock</p>
                     </div>
                 </button>
@@ -342,7 +342,7 @@ function formatCurrency(value) {
                 <!-- Critique -->
                 <button @click="filterByStatus('critique')"
                         :class="[
-                            'group relative rounded-2xl p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedStockStatus === 'critique'
                                 ? 'bg-amber-50 border-amber-300 shadow-md ring-2 ring-amber-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-amber-200'
@@ -350,13 +350,13 @@ function formatCurrency(value) {
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/25">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/25">
                                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-3xl font-bold text-amber-700">{{ stats.critique }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-amber-700">{{ stats.critique }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Stock critique</p>
                     </div>
                 </button>
@@ -364,7 +364,7 @@ function formatCurrency(value) {
                 <!-- Rupture -->
                 <button @click="filterByStatus('rupture')"
                         :class="[
-                            'group relative rounded-2xl p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedStockStatus === 'rupture'
                                 ? 'bg-red-50 border-red-300 shadow-md ring-2 ring-red-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-red-200'
@@ -372,20 +372,20 @@ function formatCurrency(value) {
                     <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-red-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 shadow-lg shadow-red-500/25">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 shadow-lg shadow-red-500/25">
                                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-3xl font-bold text-red-700">{{ stats.rupture }}</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-red-700">{{ stats.rupture }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">En rupture</p>
                     </div>
                 </button>
             </div>
 
             <!-- Valeur totale du stock -->
-            <div class="mb-6 bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-5 shadow-lg text-white overflow-hidden relative">
+            <div class="mb-6 bg-gradient-to-r from-marque-950 to-marque-800 rounded-2xl p-4 sm:p-5 shadow-lg text-white overflow-hidden relative">
                 <div class="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -mr-10 -mt-10"></div>
                 <div class="absolute bottom-0 left-1/2 w-32 h-32 bg-white/5 rounded-full -mb-16"></div>
                 <div class="relative flex items-center justify-between">
@@ -526,7 +526,7 @@ function formatCurrency(value) {
             <!-- Table card -->
             <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                 <!-- Search bar -->
-                <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50/80 flex items-center justify-between">
+                <div class="px-5 py-3.5 border-b border-gray-200 bg-gray-50/80 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold">
                             {{ items.total }}
@@ -540,7 +540,7 @@ function formatCurrency(value) {
                         <svg v-if="!searchTerm" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                        <InputText v-model="searchTerm" @input="onSearchInput" class="pl-9 w-72 text-sm"/>
+                        <InputText v-model="searchTerm" @input="onSearchInput" class="pl-9 w-full sm:w-72 text-sm"/>
                     </div>
                 </div>
 

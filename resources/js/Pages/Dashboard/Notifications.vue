@@ -20,7 +20,7 @@ function deleteAll() {
 
 <template>
     <AppLayout title="Notifications">
-        <div class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[{name: 'Notifications', href: '#', current: true}]"/>
 
             <div class="flex items-center justify-between mt-4 mb-6">

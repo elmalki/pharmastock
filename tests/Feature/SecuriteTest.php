@@ -117,3 +117,14 @@ it('n\'envoie jamais le nom du patient dans la notification du chef', function (
 
     expect(DB::table('chef_alertes')->value('corps'))->not->toContain('Fatima');
 });
+
+it('ne fait pas tomber les ventes quand un champ chiffré est vide ou resté en clair', function () {
+    $id = DB::table('clients')->insertGetId(['nom' => 'Client comptoir', 'tel' => '', 'cin' => 'EN-CLAIR', 'created_at' => now(), 'updated_at' => now()]);
+    $c = Client::find($id);
+
+    expect($c->tel)->toBeNull()->and($c->cin)->toBe('EN-CLAIR')->and($c->toArray())->toBeArray();
+
+    $migration = include database_path('migrations/2026_12_28_100000_champs_chiffres_vides.php');
+    $migration->up();
+    expect(DB::table('clients')->find($id)->tel)->toBeNull();
+});

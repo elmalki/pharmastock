@@ -18,7 +18,7 @@ function choisir(code) {
     <div class="langue-flottante">
         <button
             type="button"
-            class="fixed bottom-20 left-3 z-[90] flex size-11 items-center justify-center rounded-full bg-[#033d22] text-sm font-bold text-white shadow-lg ring-2 ring-white transition hover:scale-105 lg:bottom-5 lg:left-5"
+            class="bouton-langue fixed left-3 z-[90] flex size-11 items-center justify-center rounded-full bg-[#033d22] text-sm font-bold text-white shadow-lg ring-2 ring-white transition hover:scale-105 lg:left-5 ltr:lg:left-auto ltr:lg:right-5"
             :aria-label="$t('Langue')"
             :aria-expanded="ouvert"
             @click="ouvert = !ouvert"
@@ -60,6 +60,8 @@ function choisir(code) {
 
 <style scoped>
 .arabe { font-family: "Noto Kufi Arabic", sans-serif; }
+.bouton-langue { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .bouton-langue { bottom: 1.25rem; } }
 .fond-enter-active, .fond-leave-active { transition: opacity .2s; }
 .fond-enter-from, .fond-leave-to { opacity: 0; }
 .panneau-enter-active, .panneau-leave-active { transition: transform .25s cubic-bezier(.2, .8, .2, 1), opacity .2s; }

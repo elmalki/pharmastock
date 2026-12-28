@@ -88,4 +88,18 @@ export default {
     'Solde:': 'Balance:',
     'Activité Récente': 'Recent activity',
     'Aucune activité récente': 'No recent activity',
+
+    // Coquille (menu latéral, onglets du téléphone)
+    'Accueil': 'Home',
+    'Vendre': 'Sell',
+    'Plus': 'More',
+    'Comptoir': 'Counter',
+    'Stock': 'Stock',
+    'Achats': 'Purchasing',
+    'Mon compte': 'My account',
+    'Notifications': 'Notifications',
+    'Péremptions': 'Expiry dates',
+    'Approvisionnements': 'Purchase orders',
+    'Nouvelle vente': 'New sale',
+    'Officine': 'Pharmacy',
 };

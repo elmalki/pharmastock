@@ -465,7 +465,7 @@ function resetForm() {
                 </div>
             </div>
             <!-- Téléphone : total et validation toujours visibles -->
-            <div class="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+            <div class="lg:hidden au-dessus-onglets fixed inset-x-0 z-30 border-t border-gray-200 bg-white px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
                 <div class="mx-auto flex max-w-[1400px] items-center gap-3">
                     <div class="min-w-0 flex-1">
                         <p class="text-xs text-gray-500">{{ totalArticles }} article{{ totalArticles > 1 ? 's' : '' }} &middot; {{ totalUnites }} unité{{ totalUnites > 1 ? 's' : '' }}</p>

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\Chiffre;
 use Illuminate\Database\Eloquent\Model;
 
 /** Part d'une vente prise en charge par un organisme (tiers payant ou feuille de soins du patient). */
@@ -15,7 +16,7 @@ class PriseEnCharge extends Model
         'lignes' => 'array', 'date_ordonnance' => 'date:Y-m-d', 'taux' => 'float',
         'montant_total' => 'float', 'montant_remboursable' => 'float', 'part_organisme' => 'float', 'part_patient' => 'float',
         // Chiffrés en base (clé APP_KEY) : voir la migration chiffrement_donnees_patients.
-        'patient_nom' => 'encrypted', 'immatriculation' => 'encrypted', 'cin' => 'encrypted', 'code_fse' => 'encrypted',
+        'patient_nom' => Chiffre::class, 'immatriculation' => Chiffre::class, 'cin' => Chiffre::class, 'code_fse' => Chiffre::class,
     ];
 
     public function vente()

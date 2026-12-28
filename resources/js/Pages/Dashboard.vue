@@ -170,12 +170,12 @@ onMounted(() => nextTick(() => initCharts()))
 
 <template>
     <AppLayout :title="$t('Tableau de bord')">
-        <div class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-5 lg:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
 
             <!-- Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5 lg:mb-8">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">{{ $t("Dashboard") }}</h1>
+                    <h1 class="hidden lg:block text-2xl font-bold text-gray-900">{{ $t("Tableau de bord") }}</h1>
                     <p class="text-sm text-gray-500 mt-1">{{ $t("Vue d'ensemble de votre activité") }}</p>
                 </div>
                 <Select v-model="selectedPeriod" :options="periods" optionLabel="label" optionValue="value"
@@ -183,42 +183,42 @@ onMounted(() => nextTick(() => initCharts()))
             </div>
 
             <!-- ═══ Inventory quick stats ═══ -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 px-5 py-4 flex items-center gap-4">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-3 sm:mb-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:px-5 sm:py-4 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
                     <div class="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0">
                         <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $t("Produits") }}</p>
-                        <p class="text-2xl font-bold text-gray-900 tabular-nums">{{ total }}</p>
+                        <p class="text-[11px] sm:text-xs font-medium text-gray-500 uppercase tracking-wider leading-tight">{{ $t("Produits") }}</p>
+                        <p class="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums">{{ total }}</p>
                     </div>
                 </div>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 px-5 py-4 flex items-center gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:px-5 sm:py-4 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
                     <div class="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center flex-shrink-0">
                         <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $t("En rupture") }}</p>
-                        <p class="text-2xl font-bold tabular-nums" :class="en_rupture > 0 ? 'text-red-600' : 'text-gray-900'">{{ en_rupture }}</p>
+                        <p class="text-[11px] sm:text-xs font-medium text-gray-500 uppercase tracking-wider leading-tight">{{ $t("En rupture") }}</p>
+                        <p class="text-xl sm:text-2xl font-bold tabular-nums" :class="en_rupture > 0 ? 'text-red-600' : 'text-gray-900'">{{ en_rupture }}</p>
                     </div>
                 </div>
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 px-5 py-4 flex items-center gap-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:px-5 sm:py-4 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
                     <div class="w-10 h-10 rounded-lg bg-yellow-100 flex items-center justify-center flex-shrink-0">
                         <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $t("Lots périmés") }}</p>
-                        <p class="text-2xl font-bold tabular-nums" :class="perimes > 0 ? 'text-yellow-600' : 'text-gray-900'">{{ perimes }}</p>
+                        <p class="text-[11px] sm:text-xs font-medium text-gray-500 uppercase tracking-wider leading-tight">{{ $t("Lots périmés") }}</p>
+                        <p class="text-xl sm:text-2xl font-bold tabular-nums" :class="perimes > 0 ? 'text-yellow-600' : 'text-gray-900'">{{ perimes }}</p>
                     </div>
                 </div>
             </div>
 
             <!-- ═══ Financial KPIs ═══ -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-6 lg:mb-8">
                 <!-- Ventes du jour -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3.5 sm:p-5">
                     <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-marque-500 to-marque-700 rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
                         </div>
                         <span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full"
@@ -227,15 +227,15 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.ventesGrowth >= 0 ? '+' : '' }}{{ stats.ventesGrowth }}%
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Ventes du jour") }}</p>
-                    <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ stats.ventesToday }}</p>
+                    <p class="text-[11px] sm:text-xs text-gray-500 uppercase tracking-wider leading-tight">{{ $t("Ventes du jour") }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ stats.ventesToday }}</p>
                     <p class="text-xs text-gray-400 mt-1">
                         <span :class="stats.ventesIncrease >= 0 ? 'text-green-600' : 'text-red-600'">{{ stats.ventesIncrease >= 0 ? '+' : '' }}{{ stats.ventesIncrease }}</span> vs hier
                     </p>
                 </div>
 
                 <!-- Chiffre d'affaires -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3.5 sm:p-5">
                     <div class="flex items-center justify-between mb-3">
                         <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-red-500 rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -246,13 +246,13 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.caGrowth >= 0 ? '+' : '' }}{{ stats.caGrowth }}%
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Chiffre d'affaires") }}</p>
-                    <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.ca) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
+                    <p class="text-[11px] sm:text-xs text-gray-500 uppercase tracking-wider leading-tight">{{ $t("Chiffre d'affaires") }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.ca) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
                     <p class="text-xs text-gray-400 mt-1">Ce mois: {{ fmt(stats.caMonth) }}</p>
                 </div>
 
                 <!-- Bénéfice -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3.5 sm:p-5">
                     <div class="flex items-center justify-between mb-3">
                         <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-400 rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
@@ -263,13 +263,13 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.beneficeGrowth >= 0 ? '+' : '' }}{{ stats.beneficeGrowth }}%
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Bénéfice") }}</p>
-                    <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.benefice) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
+                    <p class="text-[11px] sm:text-xs text-gray-500 uppercase tracking-wider leading-tight">{{ $t("Bénéfice") }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.benefice) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
                     <p class="text-xs text-gray-400 mt-1">Marge: {{ stats.marge }}%</p>
                 </div>
 
                 <!-- Créances -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3.5 sm:p-5">
                     <div class="flex items-center justify-between mb-3">
                         <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-500 rounded-lg flex items-center justify-center">
                             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -278,8 +278,8 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.facturesEnAttente }} en attente
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Créances clients") }}</p>
-                    <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.creances) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
+                    <p class="text-[11px] sm:text-xs text-gray-500 uppercase tracking-wider leading-tight">{{ $t("Créances clients") }}</p>
+                    <p class="text-xl sm:text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.creances) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
                     <p class="text-xs text-gray-400 mt-1">{{ stats.facturesEnAttente }} factures en attente</p>
                 </div>
             </div>
@@ -287,7 +287,7 @@ onMounted(() => nextTick(() => initCharts()))
             <!-- ═══ Charts row ═══ -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                 <!-- Sales evolution -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-gray-900">{{ $t("Évolution des ventes") }}</h3>
                         <div class="flex rounded-lg border border-gray-200 overflow-hidden">
@@ -304,7 +304,7 @@ onMounted(() => nextTick(() => initCharts()))
                 </div>
 
                 <!-- Category pie -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200">
                         <h3 class="text-sm font-semibold text-gray-900">{{ $t("Ventes par catégorie") }}</h3>
                     </div>
@@ -317,7 +317,7 @@ onMounted(() => nextTick(() => initCharts()))
             <!-- ═══ Detail cards: Top products / Créances / Dettes ═══ -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
                 <!-- Top products -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200">
                         <h3 class="text-sm font-semibold text-gray-900">{{ $t("Top 5 Produits") }}</h3>
                     </div>
@@ -340,7 +340,7 @@ onMounted(() => nextTick(() => initCharts()))
                 </div>
 
                 <!-- Créances clients -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-gray-900">{{ $t("Créances Clients") }}</h3>
                         <span v-if="totalCreances > 0" class="text-xs font-bold text-red-600 tabular-nums">{{ fmt(totalCreances) }}</span>
@@ -359,7 +359,7 @@ onMounted(() => nextTick(() => initCharts()))
                 </div>
 
                 <!-- Dettes fournisseurs -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-gray-900">{{ $t("Dettes Fournisseurs") }}</h3>
                         <span v-if="totalDettes > 0" class="text-xs font-bold text-orange-600 tabular-nums">{{ fmt(totalDettes) }}</span>
@@ -381,7 +381,7 @@ onMounted(() => nextTick(() => initCharts()))
             <!-- ═══ Alerts & Activity ═══ -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                 <!-- Alertes stock -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.168 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
@@ -405,7 +405,7 @@ onMounted(() => nextTick(() => initCharts()))
                 </div>
 
                 <!-- Activité récente -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200">
                         <h3 class="text-sm font-semibold text-gray-900">{{ $t("Activité Récente") }}</h3>
                     </div>
@@ -424,7 +424,7 @@ onMounted(() => nextTick(() => initCharts()))
             </div>
 
             <!-- ═══ Cash flow ═══ -->
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                 <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
                     <h3 class="text-sm font-semibold text-gray-900">{{ $t("Trésorerie") }}</h3>
                     <div class="flex items-center gap-2">

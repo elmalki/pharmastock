@@ -46,7 +46,7 @@ const submit = () => {
 
     <div class="connexion min-h-screen bg-gray-50 lg:grid lg:grid-cols-2">
         <!-- Panneau de marque : bandeau en haut sur téléphone, moitié gauche sur ordinateur -->
-        <aside class="relative overflow-hidden bg-[#033d22] text-white rounded-b-[2rem] lg:rounded-none">
+        <aside class="relative isolate overflow-hidden [contain:paint] bg-[#033d22] text-white rounded-b-[2rem] lg:rounded-none">
             <div class="motif absolute inset-0" />
             <div class="halo absolute left-1/2 top-24 size-72 -translate-x-1/2 rounded-full bg-emerald-400/25 blur-3xl lg:top-1/3 lg:size-[26rem]" />
             <div class="absolute -bottom-32 -right-24 size-80 rounded-full bg-amber-300/10 blur-3xl" />
