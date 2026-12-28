@@ -28,4 +28,5 @@ Notes : `~/.claude/notes/ios-app-store.md`.
 ## À savoir
 
 - Test interne TestFlight : sans examen Apple. Test externe et App Store : examen ; une coque web seule risque un refus (règle 4.2).
+- Android : `bash scripts/build-apk.sh` (JDK 21, SDK du PC) → `dist-apk/Lfarmacien.apk`, signé debug, à installer directement. Même coque et même config que l’iPhone.
 - Les liens vers d'autres domaines (wa.me…) s'ouvrent dans Safari.

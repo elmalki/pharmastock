@@ -8,6 +8,7 @@
     "open": "cap open ios"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.2",
     "@capacitor/core": "8.6.2"
   },
   "devDependencies": {

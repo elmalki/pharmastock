@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lfarmaçien</string>
+    <string name="title_activity_main">Lfarmaçien</string>
+    <string name="package_name">com.kmtservice.lfarmacien</string>
+    <string name="custom_url_scheme">com.kmtservice.lfarmacien</string>
+</resources>
