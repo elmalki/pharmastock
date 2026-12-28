@@ -133,17 +133,17 @@ function downloadPDF() {
 
 <template>
     <AppLayout title="Produits Périmés">
-        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[
                 {name: 'Produits', href: route('produits.index'), current: false},
                 {name: 'Produits Périmés', href: route('produits.perimes'), current: true}
             ]"/>
 
             <!-- Header -->
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mt-1 sm:mt-4 mb-4 sm:mb-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-3 sm:mb-4">
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Produits Périmés</h1>
-                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">Suivi et gestion des lots ayant dépassé leur date de péremption</p>
+                    <h1 class="sr-only">Produits Périmés</h1>
+                    <p class="hidden">Suivi et gestion des lots ayant dépassé leur date de péremption</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button @click="downloadPDF()"
@@ -164,20 +164,19 @@ function downloadPDF() {
             </div>
 
             <!-- Stats Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
                 <!-- Total lots périmés -->
                 <button @click="clearFilters"
-                        class="group relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 hover:shadow-md hover:border-red-200 transition-all duration-200 text-left overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-red-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                        class="group relative bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-gray-200 hover:shadow-md hover:border-red-200 transition-all duration-200 text-left overflow-hidden">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 shadow-lg shadow-red-500/25">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-red-500 to-rose-600">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-gray-900">{{ totalLots }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-gray-900">{{ totalLots }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Lots périmés</p>
                     </div>
                 </button>
@@ -185,21 +184,20 @@ function downloadPDF() {
                 <!-- Périmés < 30j -->
                 <button @click="filterByExpiry(30)"
                         :class="[
-                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-xl p-3 sm:p-4 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedExpiry === 30
                                 ? 'bg-amber-50 border-amber-300 shadow-md ring-2 ring-amber-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-amber-200'
                         ]">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/25">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-amber-700">{{ criticalCount }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-amber-700">{{ criticalCount }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">&lt; 30 jours</p>
                     </div>
                 </button>
@@ -207,21 +205,20 @@ function downloadPDF() {
                 <!-- Périmés 30-90j -->
                 <button @click="filterByExpiry(90)"
                         :class="[
-                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-xl p-3 sm:p-4 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedExpiry === 90
                                 ? 'bg-orange-50 border-orange-300 shadow-md ring-2 ring-orange-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-orange-200'
                         ]">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-orange-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 shadow-lg shadow-orange-500/25">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-500">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-orange-700">{{ recentCount }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-orange-700">{{ recentCount }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">30 - 90 jours</p>
                     </div>
                 </button>
@@ -229,13 +226,12 @@ function downloadPDF() {
                 <!-- Périmés > 90j -->
                 <button @click="filterByExpiry(999)"
                         :class="[
-                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-xl p-3 sm:p-4 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedExpiry === 999
                                 ? 'bg-rose-50 border-rose-300 shadow-md ring-2 ring-rose-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-rose-200'
                         ]">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-rose-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-rose-600 to-red-700 shadow-lg shadow-rose-600/25">
                                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -243,7 +239,7 @@ function downloadPDF() {
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-rose-700">{{ oldCount }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-rose-700">{{ oldCount }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">&gt; 90 jours</p>
                     </div>
                 </button>

@@ -149,14 +149,14 @@ function statutLabel(statut) {
 
 <template>
     <AppLayout title="Ventes">
-        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[{name: 'Ventes', href: route('ventes.index'), current: true}]"/>
 
             <!-- Header -->
-            <div class="flex items-center justify-between gap-3 mt-1 sm:mt-4 mb-4 sm:mb-6">
+            <div class="flex items-center justify-between gap-3 mb-3 sm:mb-4">
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Ventes</h1>
-                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">Historique et suivi de vos ventes</p>
+                    <h1 class="sr-only">Ventes</h1>
+                    <p class="hidden">Historique et suivi de vos ventes</p>
                 </div>
                 <Link :href="route('ventes.create')"
                       class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors">
@@ -168,20 +168,19 @@ function statutLabel(statut) {
             </div>
 
             <!-- Stats Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
                 <!-- Total ventes -->
                 <button @click="clearFilters"
-                        class="group relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 hover:shadow-md hover:border-indigo-200 transition-all duration-200 text-left overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-indigo-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                        class="group relative bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-gray-200 hover:shadow-md hover:border-indigo-200 transition-all duration-200 text-left overflow-hidden">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 shadow-lg shadow-indigo-500/25">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-gray-900">{{ stats.total }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-gray-900">{{ stats.total }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Total ventes</p>
                     </div>
                 </button>
@@ -189,21 +188,20 @@ function statutLabel(statut) {
                 <!-- Payées -->
                 <button @click="filterByStatut('payé')"
                         :class="[
-                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-xl p-3 sm:p-4 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedStatut === 'payé'
                                 ? 'bg-emerald-50 border-emerald-300 shadow-md ring-2 ring-emerald-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-emerald-200'
                         ]">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-emerald-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-emerald-700">{{ stats.payes }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-emerald-700">{{ stats.payes }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Payées</p>
                     </div>
                 </button>
@@ -211,21 +209,20 @@ function statutLabel(statut) {
                 <!-- Impayées -->
                 <button @click="filterByStatut('partiel')"
                         :class="[
-                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-xl p-3 sm:p-4 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedStatut === 'partiel'
                                 ? 'bg-amber-50 border-amber-300 shadow-md ring-2 ring-amber-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-amber-200'
                         ]">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/25">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-amber-700">{{ stats.impayes }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-amber-700">{{ stats.impayes }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Partielles</p>
                     </div>
                 </button>
@@ -233,21 +230,20 @@ function statutLabel(statut) {
                 <!-- Annulées -->
                 <button @click="filterByStatut('annulé')"
                         :class="[
-                            'group relative rounded-2xl p-3.5 sm:p-5 shadow-sm border transition-all duration-200 text-left overflow-hidden',
+                            'group relative rounded-xl p-3 sm:p-4 shadow-sm border transition-all duration-200 text-left overflow-hidden',
                             selectedStatut === 'annulé'
                                 ? 'bg-red-50 border-red-300 shadow-md ring-2 ring-red-500/20'
                                 : 'bg-white border-gray-200 hover:shadow-md hover:border-red-200'
                         ]">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-red-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
+                    <div class="relative carte-chiffre">
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-red-500 to-rose-600 shadow-lg shadow-red-500/25">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-red-500 to-rose-600">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
                                 </svg>
                             </div>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-red-700">
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-red-700">
                             {{ stats.total - stats.payes - stats.impayes }}
                         </p>
                         <p class="text-sm text-gray-500 mt-0.5">Annulées</p>

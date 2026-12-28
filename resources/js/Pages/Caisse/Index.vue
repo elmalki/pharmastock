@@ -98,13 +98,13 @@ function setPartial(ratio) {
 
 <template>
     <AppLayout title="Caisse">
-        <div class="py-6 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
+        <div class="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-[1400px] mx-auto">
             <Breadcrumbs :pages="[{name: 'Caisse', href: route('caisse.index'), current: true}]"/>
 
-            <div class="mt-4 flex items-start justify-between gap-4 flex-wrap">
+            <div class="flex items-start justify-between gap-4 flex-wrap">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Caisse</h1>
-                    <p class="text-sm text-gray-500 mt-0.5">Suivi des paiements en espèce et des retraits</p>
+                    <h1 class="sr-only">Caisse</h1>
+                    <p class="hidden">Suivi des paiements en espèce et des retraits</p>
                 </div>
                 <button @click="openModal" :disabled="kpis.solde <= 0"
                         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-amber-600 hover:bg-amber-700 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
@@ -116,10 +116,9 @@ function setPartial(ratio) {
             </div>
 
             <!-- KPI cards -->
-            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="mt-3 grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
                 <!-- Solde (big) -->
-                <div class="md:col-span-2 lg:col-span-1 row-span-2 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 p-6 shadow-sm text-white relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-12 -mt-12"></div>
+                <div class="col-span-2 lg:col-span-1 rounded-xl bg-gradient-to-br from-marque-700 to-marque-900 p-4 shadow-sm text-white relative overflow-hidden">
                     <div class="relative">
                         <div class="flex items-center gap-2 text-emerald-100 mb-3">
                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -127,11 +126,11 @@ function setPartial(ratio) {
                             </svg>
                             <span class="text-xs font-semibold uppercase tracking-wider">Solde en caisse</span>
                         </div>
-                        <div class="text-4xl font-bold tabular-nums">{{ fmt(kpis.solde) }}</div>
-                        <div class="text-xs text-emerald-100 mt-2">Disponible pour retrait</div>
+                        <div class="text-2xl font-bold tabular-nums leading-tight">{{ fmt(kpis.solde) }}</div>
+                        <div class="text-xs text-emerald-100 mt-1">Disponible pour retrait</div>
                     </div>
                 </div>
-                <div class="rounded-xl border border-gray-200 bg-white p-5">
+                <div class="rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
                     <div class="flex items-center gap-2 text-emerald-600 mb-2">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/>
@@ -140,7 +139,7 @@ function setPartial(ratio) {
                     </div>
                     <div class="text-xl font-bold text-gray-900 tabular-nums">{{ fmt(kpis.entrees_jour) }}</div>
                 </div>
-                <div class="rounded-xl border border-gray-200 bg-white p-5">
+                <div class="rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
                     <div class="flex items-center gap-2 text-rose-600 mb-2">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
@@ -149,7 +148,7 @@ function setPartial(ratio) {
                     </div>
                     <div class="text-xl font-bold text-gray-900 tabular-nums">{{ fmt(kpis.sorties_jour) }}</div>
                 </div>
-                <div class="rounded-xl border border-gray-200 bg-white p-5">
+                <div class="rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
                     <div class="flex items-center gap-2 text-indigo-600 mb-2">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
@@ -158,7 +157,7 @@ function setPartial(ratio) {
                     </div>
                     <div class="text-xl font-bold text-gray-900 tabular-nums">{{ fmt(kpis.entrees_mois) }}</div>
                 </div>
-                <div class="rounded-xl border border-gray-200 bg-white p-5">
+                <div class="rounded-xl border border-gray-200 bg-white p-3 sm:p-4">
                     <div class="flex items-center gap-2 text-amber-600 mb-2">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25"/>

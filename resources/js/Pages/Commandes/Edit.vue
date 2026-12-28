@@ -39,20 +39,18 @@ function selectedItems(items) {
             ]"/>
 
             <!-- Hero Header -->
-            <div class="mt-4 mb-8 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 p-6 sm:p-8 shadow-lg relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white/10 rounded-full"></div>
-                <div class="absolute bottom-0 right-20 -mb-6 w-24 h-24 bg-white/5 rounded-full"></div>
+            <div class="mb-4 rounded-xl bg-gradient-to-r from-marque-950 to-marque-800 px-4 py-3 sm:px-5 sm:py-4 shadow-sm relative overflow-hidden">
 
                 <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-white/15 backdrop-blur-sm">
                             <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/>
                             </svg>
                         </div>
                         <div>
-                            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Modifier l'approvisionnement</h1>
-                            <p class="text-amber-100 text-sm mt-0.5">
+                            <h1 class="text-lg sm:text-xl font-bold leading-tight text-white tracking-tight">Modifier l'approvisionnement</h1>
+                            <p class="text-white/70 text-sm mt-0.5">
                                 {{ commande.n_bon || commande.n_facture }}
                                 <span v-if="commande.fournisseur?.societe" class="mx-1.5 text-amber-200/50">|</span>
                                 <span v-if="commande.fournisseur?.societe">{{ commande.fournisseur.societe }}</span>

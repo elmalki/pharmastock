@@ -270,7 +270,7 @@ const cartes = computed(() => [
             <Breadcrumbs class="hidden sm:flex" :pages="[{name: 'Inventaire initial', href: route('inventaire.index'), current: true}]"/>
 
             <div class="mt-2 sm:mt-4">
-                <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Inventaire initial</h1>
+                <h1 class="sr-only">Inventaire initial</h1>
                 <p class="text-sm text-gray-500 mt-0.5">Comptez le stock déjà présent : scannez chaque boîte, ou importez un fichier Excel.</p>
             </div>
 

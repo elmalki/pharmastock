@@ -106,3 +106,9 @@ html[dir="rtl"] body { font-family: "Aptos Narrow", "Archivo Narrow", "Noto Kufi
 /* Barre d'action d'une page (téléphone) : posée juste au-dessus de la barre d'onglets */
 .au-dessus-onglets { bottom: calc(4rem + env(safe-area-inset-bottom)); }
 @media (min-width: 1024px) { .au-dessus-onglets { bottom: 0; } }
+
+/* Cartes de chiffres : icône à gauche, valeur et libellé à droite (moins d'espace vide) */
+.carte-chiffre { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; align-items: center; }
+.carte-chiffre > div:first-child { grid-row: span 2; margin: 0 !important; }
+.carte-chiffre > p { margin: 0 !important; }
+.carte-chiffre > p:last-child { font-size: .8rem; line-height: 1.2; }

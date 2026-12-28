@@ -127,21 +127,18 @@ const fetchCommandes = (start, end) => {
             ]"/>
 
             <!-- Hero Header -->
-            <div class="mt-4 mb-8 rounded-2xl bg-gradient-to-r from-rose-600 via-red-500 to-orange-500 p-6 sm:p-8 shadow-lg relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white/10 rounded-full"></div>
-                <div class="absolute bottom-0 right-20 -mb-6 w-24 h-24 bg-white/5 rounded-full"></div>
-                <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-white/5 rounded-full"></div>
+            <div class="mb-4 rounded-xl bg-gradient-to-r from-marque-950 to-marque-800 px-4 py-3 sm:px-5 sm:py-4 shadow-sm relative overflow-hidden">
 
                 <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-white/15 backdrop-blur-sm">
                             <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
                             </svg>
                         </div>
                         <div>
-                            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Calendrier de Péremptions</h1>
-                            <p class="text-rose-200 text-sm mt-0.5">Visualisez les dates d'expiration de vos produits</p>
+                            <h1 class="text-lg sm:text-xl font-bold leading-tight text-white tracking-tight">Calendrier de Péremptions</h1>
+                            <p class="text-white/70 text-sm mt-0.5">Visualisez les dates d'expiration de vos produits</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -164,9 +161,9 @@ const fetchCommandes = (start, end) => {
             </div>
 
             <!-- Stats cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
                 <!-- Total events -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-violet-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -177,13 +174,13 @@ const fetchCommandes = (start, end) => {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Total lots</p>
-                        <p class="mt-1 text-3xl font-bold text-violet-700">{{ eventsLoaded }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold text-violet-700">{{ eventsLoaded }}</p>
                         <p class="mt-1 text-xs text-gray-400">Lots avec date péremption</p>
                     </div>
                 </div>
 
                 <!-- Expired -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-red-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -198,13 +195,13 @@ const fetchCommandes = (start, end) => {
                             </span>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Périmés</p>
-                        <p class="mt-1 text-3xl font-bold" :class="expiredCount > 0 ? 'text-red-600' : 'text-gray-400'">{{ expiredCount }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold" :class="expiredCount > 0 ? 'text-red-600' : 'text-gray-400'">{{ expiredCount }}</p>
                         <p class="mt-1 text-xs" :class="expiredCount > 0 ? 'text-red-400' : 'text-gray-400'">{{ expiredCount > 0 ? 'Action requise' : 'Aucun périmé' }}</p>
                     </div>
                 </div>
 
                 <!-- Expiring soon -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-amber-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -215,13 +212,13 @@ const fetchCommandes = (start, end) => {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Expire bientôt</p>
-                        <p class="mt-1 text-3xl font-bold" :class="soonCount > 0 ? 'text-amber-600' : 'text-gray-400'">{{ soonCount }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold" :class="soonCount > 0 ? 'text-amber-600' : 'text-gray-400'">{{ soonCount }}</p>
                         <p class="mt-1 text-xs text-gray-400">Moins de 30 jours</p>
                     </div>
                 </div>
 
                 <!-- OK -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -232,7 +229,7 @@ const fetchCommandes = (start, end) => {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">En règle</p>
-                        <p class="mt-1 text-3xl font-bold text-emerald-700">{{ okCount }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold text-emerald-700">{{ okCount }}</p>
                         <p class="mt-1 text-xs text-gray-400">Plus de 30 jours</p>
                     </div>
                 </div>

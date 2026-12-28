@@ -24,7 +24,7 @@ const submit = () => {
 
 <template>
     <AppLayout title="Modifier Utilisateur">
-        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[
                 {name: 'Utilisateurs', href: route('users.index'), current: false},
                 {name: 'Modifier', href: route('users.edit', {user: user.id}), current: true}

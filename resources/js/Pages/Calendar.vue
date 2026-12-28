@@ -160,21 +160,18 @@ const fetchCommandes = (start, end) => {
             ]"/>
 
             <!-- Hero Header -->
-            <div class="mt-4 mb-8 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 p-6 sm:p-8 shadow-lg relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white/10 rounded-full"></div>
-                <div class="absolute bottom-0 right-20 -mb-6 w-24 h-24 bg-white/5 rounded-full"></div>
-                <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-white/5 rounded-full"></div>
+            <div class="mb-4 rounded-xl bg-gradient-to-r from-marque-950 to-marque-800 px-4 py-3 sm:px-5 sm:py-4 shadow-sm relative overflow-hidden">
 
                 <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-white/15 backdrop-blur-sm">
                             <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
                             </svg>
                         </div>
                         <div>
-                            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Échéances de paiement</h1>
-                            <p class="text-indigo-200 text-sm mt-0.5">Suivez les dates d'échéance de vos commandes fournisseurs</p>
+                            <h1 class="text-lg sm:text-xl font-bold leading-tight text-white tracking-tight">Échéances de paiement</h1>
+                            <p class="text-white/70 text-sm mt-0.5">Suivez les dates d'échéance de vos commandes fournisseurs</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -197,9 +194,9 @@ const fetchCommandes = (start, end) => {
             </div>
 
             <!-- Stats cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
                 <!-- Total -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-indigo-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -210,13 +207,13 @@ const fetchCommandes = (start, end) => {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Total échéances</p>
-                        <p class="mt-1 text-3xl font-bold text-indigo-700">{{ eventsLoaded }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold text-indigo-700">{{ eventsLoaded }}</p>
                         <p class="mt-1 text-xs text-gray-400">Chargées sur la période</p>
                     </div>
                 </div>
 
                 <!-- Overdue -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-red-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -231,13 +228,13 @@ const fetchCommandes = (start, end) => {
                             </span>
                         </div>
                         <p class="text-sm font-medium text-gray-500">En retard</p>
-                        <p class="mt-1 text-3xl font-bold" :class="overdueCount > 0 ? 'text-red-600' : 'text-gray-400'">{{ overdueCount }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold" :class="overdueCount > 0 ? 'text-red-600' : 'text-gray-400'">{{ overdueCount }}</p>
                         <p class="mt-1 text-xs" :class="overdueCount > 0 ? 'text-red-400' : 'text-gray-400'">{{ overdueCount > 0 ? 'Paiement en retard' : 'Aucun retard' }}</p>
                     </div>
                 </div>
 
                 <!-- This week -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-amber-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -248,13 +245,13 @@ const fetchCommandes = (start, end) => {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Cette semaine</p>
-                        <p class="mt-1 text-3xl font-bold" :class="dueThisWeek > 0 ? 'text-amber-600' : 'text-gray-400'">{{ dueThisWeek }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold" :class="dueThisWeek > 0 ? 'text-amber-600' : 'text-gray-400'">{{ dueThisWeek }}</p>
                         <p class="mt-1 text-xs text-gray-400">À régler sous 7 jours</p>
                     </div>
                 </div>
 
                 <!-- Upcoming -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -265,7 +262,7 @@ const fetchCommandes = (start, end) => {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">À venir</p>
-                        <p class="mt-1 text-3xl font-bold text-emerald-700">{{ upcomingCount }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold text-emerald-700">{{ upcomingCount }}</p>
                         <p class="mt-1 text-xs text-gray-400">Plus de 7 jours</p>
                     </div>
                 </div>

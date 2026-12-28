@@ -89,14 +89,14 @@ function deleteClient() {
 
 <template>
     <AppLayout title="Clients">
-        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[{name: 'Clients', href: route('clients.index'), current: true}]"/>
 
             <!-- Header -->
-            <div class="flex items-center justify-between gap-3 mt-1 sm:mt-4 mb-4 sm:mb-6">
+            <div class="flex items-center justify-between gap-3 mb-3 sm:mb-4">
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-gray-900">Clients</h1>
-                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">Gérez votre portefeuille clients</p>
+                    <h1 class="sr-only">Clients</h1>
+                    <p class="hidden">Gérez votre portefeuille clients</p>
                 </div>
                 <button @click="openCreate"
                         class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors">
@@ -108,55 +108,51 @@ function deleteClient() {
             </div>
 
             <!-- Stats Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-4 sm:mb-6">
-                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-blue-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-lg shadow-blue-500/25 mb-3">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
+                <div class="relative bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="relative carte-chiffre">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 mb-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/>
                             </svg>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-gray-900">{{ totalClients }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-gray-900">{{ totalClients }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Total clients</p>
                     </div>
                 </div>
 
-                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-emerald-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/25 mb-3">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="relative bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="relative carte-chiffre">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 mb-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-emerald-700">{{ withVentes }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-emerald-700">{{ withVentes }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Clients actifs</p>
                     </div>
                 </div>
 
-                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-amber-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/25 mb-3">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="relative bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="relative carte-chiffre">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 mb-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                             </svg>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-amber-700">{{ withoutVentes }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-amber-700">{{ withoutVentes }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Sans achat</p>
                     </div>
                 </div>
 
-                <div class="relative bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-violet-50 to-transparent rounded-bl-[4rem] -mr-2 -mt-2"></div>
-                    <div class="relative">
-                        <div class="flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg shadow-violet-500/25 mb-3">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="relative bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="relative carte-chiffre">
+                        <div class="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 mb-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
                             </svg>
                         </div>
-                        <p class="text-2xl sm:text-3xl font-bold text-violet-700">{{ totalVentes }}</p>
+                        <p class="text-xl sm:text-2xl font-bold leading-tight text-violet-700">{{ totalVentes }}</p>
                         <p class="text-sm text-gray-500 mt-0.5">Total ventes</p>
                     </div>
                 </div>

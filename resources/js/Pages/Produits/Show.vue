@@ -148,22 +148,20 @@ function goToStep(step) {
             ]"/>
 
             <!-- Hero Header -->
-            <div class="mt-4 mb-8 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 p-6 sm:p-8 shadow-lg relative overflow-hidden">
+            <div class="mb-4 rounded-xl bg-gradient-to-r from-marque-950 to-marque-800 px-4 py-3 sm:px-5 sm:py-4 shadow-sm relative overflow-hidden">
                 <!-- Decorative circles -->
-                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white/10 rounded-full"></div>
-                <div class="absolute bottom-0 right-20 -mb-6 w-24 h-24 bg-white/5 rounded-full"></div>
 
                 <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
                         <div class="flex items-center gap-3 mb-2">
-                            <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm">
+                            <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-white/15 backdrop-blur-sm">
                                 <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
                                 </svg>
                             </div>
                             <div>
-                                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">{{ produit.label }}</h1>
-                                <p class="text-indigo-200 text-sm mt-0.5">
+                                <h1 class="text-lg sm:text-xl font-bold leading-tight text-white tracking-tight">{{ produit.label }}</h1>
+                                <p class="text-white/70 text-sm mt-0.5">
                                     {{ produit.categorie?.label ?? 'Sans catégorie' }}
                                     <span v-if="produit.dci" class="ml-2 text-indigo-300">| {{ produit.dci }}</span>
                                 </p>
@@ -210,9 +208,9 @@ function goToStep(step) {
             </div>
 
             <!-- Stats cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
                 <!-- Stock total -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-emerald-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -227,7 +225,7 @@ function goToStep(step) {
                             </span>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Stock total</p>
-                        <p class="mt-1 text-3xl font-bold" :class="isLowStock ? 'text-red-600' : 'text-emerald-700'">
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold" :class="isLowStock ? 'text-red-600' : 'text-emerald-700'">
                             {{ totalStock }}
                         </p>
                         <p v-if="isLowStock" class="mt-1 text-xs text-red-500 font-medium">Sous le seuil ({{ produit.limit_command }})</p>
@@ -236,7 +234,7 @@ function goToStep(step) {
                 </div>
 
                 <!-- Lots -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-blue-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -247,13 +245,13 @@ function goToStep(step) {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Lots actifs</p>
-                        <p class="mt-1 text-3xl font-bold text-blue-700">{{ lots.length }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold text-blue-700">{{ lots.length }}</p>
                         <p class="mt-1 text-xs text-gray-400">Lots en stock</p>
                     </div>
                 </div>
 
                 <!-- Expired -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-rose-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -264,7 +262,7 @@ function goToStep(step) {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Qté périmée</p>
-                        <p class="mt-1 text-3xl font-bold" :class="totalExpired > 0 ? 'text-rose-600' : 'text-gray-400'">
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold" :class="totalExpired > 0 ? 'text-rose-600' : 'text-gray-400'">
                             {{ totalExpired }}
                         </p>
                         <p class="mt-1 text-xs" :class="totalExpired > 0 ? 'text-rose-400' : 'text-gray-400'">
@@ -274,7 +272,7 @@ function goToStep(step) {
                 </div>
 
                 <!-- Value -->
-                <div class="group relative bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow overflow-hidden">
+                <div class="group relative bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4 hover:shadow-md transition-shadow overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-br from-violet-50 to-transparent opacity-60"></div>
                     <div class="relative">
                         <div class="flex items-center justify-between mb-3">
@@ -285,7 +283,7 @@ function goToStep(step) {
                             </div>
                         </div>
                         <p class="text-sm font-medium text-gray-500">Valeur en stock</p>
-                        <p class="mt-1 text-3xl font-bold text-violet-700">{{ formatPrice(totalValue) }}</p>
+                        <p class="mt-0.5 text-xl sm:text-2xl font-bold text-violet-700">{{ formatPrice(totalValue) }}</p>
                         <p class="mt-1 text-xs text-gray-400">Marge moy. {{ margin }}%</p>
                     </div>
                 </div>

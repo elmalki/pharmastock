@@ -73,7 +73,7 @@ function paiementSeverity(p) {
 
 <template>
     <AppLayout title="Détail Vente">
-        <div class="py-4 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="py-4 sm:py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
             <Breadcrumbs :pages="[
                 {name: 'Ventes', href: route('ventes.index'), current: false},
                 {name: vente.n_facture ?? 'Détail', href: route('ventes.show', vente.id), current: true}

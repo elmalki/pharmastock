@@ -66,21 +66,18 @@ function fmt(v) {
             ]"/>
 
             <!-- Hero Header -->
-            <div class="mt-4 mb-8 rounded-2xl bg-gradient-to-r from-sky-600 via-cyan-600 to-teal-600 p-6 sm:p-8 shadow-lg relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white/10 rounded-full"></div>
-                <div class="absolute bottom-0 right-20 -mb-6 w-24 h-24 bg-white/5 rounded-full"></div>
-                <div class="absolute top-1/2 left-1/3 w-16 h-16 bg-white/5 rounded-full"></div>
+            <div class="mb-4 rounded-xl bg-gradient-to-r from-marque-950 to-marque-800 px-4 py-3 sm:px-5 sm:py-4 shadow-sm relative overflow-hidden">
 
                 <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-white/15 backdrop-blur-sm">
                             <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
                             </svg>
                         </div>
                         <div>
-                            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Recherche avancée</h1>
-                            <p class="text-sky-200 text-sm mt-0.5">Recherchez dans vos commandes d'approvisionnement</p>
+                            <h1 class="text-lg sm:text-xl font-bold leading-tight text-white tracking-tight">Recherche avancée</h1>
+                            <p class="text-white/70 text-sm mt-0.5">Recherchez dans vos commandes d'approvisionnement</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
