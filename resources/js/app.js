@@ -12,6 +12,8 @@ import * as directives from 'vuetify/directives'
 import PrimeVue from 'primevue/config';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
+import i18n from './i18n';
+import LangueFlottante from './Components/LangueFlottante.vue';
 
 const MyPreset = definePreset(Aura, {
     semantic: {
@@ -163,8 +165,9 @@ createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
-        return createApp({ render: () => h(App, props) })
+        return createApp({ render: () => [h(App, props), h(LangueFlottante)] })
             .use(plugin)
+            .use(i18n)
             .use(ZiggyVue)
             .use(PrimeVue, {
                 locale: local_fr,

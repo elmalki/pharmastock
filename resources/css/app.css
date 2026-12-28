@@ -9,3 +9,6 @@ body { background-color: #f3f4f6; }
 [x-cloak] {
     display: none;
 }
+
+/* Arabe (rtl) : police Noto Kufi Arabic partout */
+html[dir="rtl"] body { font-family: "Noto Kufi Arabic", "Figtree", sans-serif; }

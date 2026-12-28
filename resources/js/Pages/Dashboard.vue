@@ -169,14 +169,14 @@ onMounted(() => nextTick(() => initCharts()))
 </script>
 
 <template>
-    <AppLayout title="Dashboard">
+    <AppLayout :title="$t('Tableau de bord')">
         <div class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
 
             <!-- Header -->
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
-                    <p class="text-sm text-gray-500 mt-1">Vue d'ensemble de votre activité</p>
+                    <h1 class="text-2xl font-bold text-gray-900">{{ $t("Dashboard") }}</h1>
+                    <p class="text-sm text-gray-500 mt-1">{{ $t("Vue d'ensemble de votre activité") }}</p>
                 </div>
                 <Select v-model="selectedPeriod" :options="periods" optionLabel="label" optionValue="value"
                         class="w-48" @change="loadDashboardData"/>
@@ -189,7 +189,7 @@ onMounted(() => nextTick(() => initCharts()))
                         <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Produits</p>
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $t("Produits") }}</p>
                         <p class="text-2xl font-bold text-gray-900 tabular-nums">{{ total }}</p>
                     </div>
                 </div>
@@ -198,7 +198,7 @@ onMounted(() => nextTick(() => initCharts()))
                         <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">En rupture</p>
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $t("En rupture") }}</p>
                         <p class="text-2xl font-bold tabular-nums" :class="en_rupture > 0 ? 'text-red-600' : 'text-gray-900'">{{ en_rupture }}</p>
                     </div>
                 </div>
@@ -207,7 +207,7 @@ onMounted(() => nextTick(() => initCharts()))
                         <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                     </div>
                     <div>
-                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Lots périmés</p>
+                        <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{ $t("Lots périmés") }}</p>
                         <p class="text-2xl font-bold tabular-nums" :class="perimes > 0 ? 'text-yellow-600' : 'text-gray-900'">{{ perimes }}</p>
                     </div>
                 </div>
@@ -227,7 +227,7 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.ventesGrowth >= 0 ? '+' : '' }}{{ stats.ventesGrowth }}%
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">Ventes du jour</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Ventes du jour") }}</p>
                     <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ stats.ventesToday }}</p>
                     <p class="text-xs text-gray-400 mt-1">
                         <span :class="stats.ventesIncrease >= 0 ? 'text-green-600' : 'text-red-600'">{{ stats.ventesIncrease >= 0 ? '+' : '' }}{{ stats.ventesIncrease }}</span> vs hier
@@ -246,7 +246,7 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.caGrowth >= 0 ? '+' : '' }}{{ stats.caGrowth }}%
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">Chiffre d'affaires</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Chiffre d'affaires") }}</p>
                     <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.ca) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
                     <p class="text-xs text-gray-400 mt-1">Ce mois: {{ fmt(stats.caMonth) }}</p>
                 </div>
@@ -263,7 +263,7 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.beneficeGrowth >= 0 ? '+' : '' }}{{ stats.beneficeGrowth }}%
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">Bénéfice</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Bénéfice") }}</p>
                     <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.benefice) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
                     <p class="text-xs text-gray-400 mt-1">Marge: {{ stats.marge }}%</p>
                 </div>
@@ -278,7 +278,7 @@ onMounted(() => nextTick(() => initCharts()))
                             {{ stats.facturesEnAttente }} en attente
                         </span>
                     </div>
-                    <p class="text-xs text-gray-500 uppercase tracking-wider">Créances clients</p>
+                    <p class="text-xs text-gray-500 uppercase tracking-wider">{{ $t("Créances clients") }}</p>
                     <p class="text-2xl font-bold text-gray-900 mt-1 tabular-nums">{{ fmtCompact(stats.creances) }} <span class="text-sm font-normal text-gray-400">MAD</span></p>
                     <p class="text-xs text-gray-400 mt-1">{{ stats.facturesEnAttente }} factures en attente</p>
                 </div>
@@ -289,7 +289,7 @@ onMounted(() => nextTick(() => initCharts()))
                 <!-- Sales evolution -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-                        <h3 class="text-sm font-semibold text-gray-900">Évolution des ventes</h3>
+                        <h3 class="text-sm font-semibold text-gray-900">{{ $t("Évolution des ventes") }}</h3>
                         <div class="flex rounded-lg border border-gray-200 overflow-hidden">
                             <button v-for="p in [{l:'Jour',v:'day'},{l:'Semaine',v:'week'},{l:'Mois',v:'month'}]" :key="p.v"
                                     @click="chartPeriod = p.v; updateSalesChart()"
@@ -306,7 +306,7 @@ onMounted(() => nextTick(() => initCharts()))
                 <!-- Category pie -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200">
-                        <h3 class="text-sm font-semibold text-gray-900">Ventes par catégorie</h3>
+                        <h3 class="text-sm font-semibold text-gray-900">{{ $t("Ventes par catégorie") }}</h3>
                     </div>
                     <div class="p-4">
                         <div id="categoryChart" style="height: 300px;"></div>
@@ -319,7 +319,7 @@ onMounted(() => nextTick(() => initCharts()))
                 <!-- Top products -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200">
-                        <h3 class="text-sm font-semibold text-gray-900">Top 5 Produits</h3>
+                        <h3 class="text-sm font-semibold text-gray-900">{{ $t("Top 5 Produits") }}</h3>
                     </div>
                     <div v-if="topProducts?.length" class="divide-y divide-gray-100">
                         <div v-for="(p, i) in topProducts" :key="p.id" class="flex items-center justify-between px-5 py-3">
@@ -333,16 +333,16 @@ onMounted(() => nextTick(() => initCharts()))
                                     <p class="text-xs text-gray-400">{{ p.quantite }} unités</p>
                                 </div>
                             </div>
-                            <span class="text-sm font-semibold text-emerald-600 tabular-nums flex-shrink-0 ml-3">{{ fmt(p.montant) }}</span>
+                            <span class="text-sm font-semibold text-emerald-600 tabular-nums flex-shrink-0 ms-3">{{ fmt(p.montant) }}</span>
                         </div>
                     </div>
-                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">Aucune vente sur cette période</div>
+                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">{{ $t("Aucune vente sur cette période") }}</div>
                 </div>
 
                 <!-- Créances clients -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-                        <h3 class="text-sm font-semibold text-gray-900">Créances Clients</h3>
+                        <h3 class="text-sm font-semibold text-gray-900">{{ $t("Créances Clients") }}</h3>
                         <span v-if="totalCreances > 0" class="text-xs font-bold text-red-600 tabular-nums">{{ fmt(totalCreances) }}</span>
                     </div>
                     <div v-if="creancesClients?.length" class="divide-y divide-gray-100">
@@ -355,13 +355,13 @@ onMounted(() => nextTick(() => initCharts()))
                             <p class="text-xs mt-0.5" :class="client.joursRetard > 0 ? 'text-red-500' : 'text-gray-400'">{{ getEcheanceText(client) }}</p>
                         </div>
                     </div>
-                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">Aucune créance</div>
+                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">{{ $t("Aucune créance") }}</div>
                 </div>
 
                 <!-- Dettes fournisseurs -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-                        <h3 class="text-sm font-semibold text-gray-900">Dettes Fournisseurs</h3>
+                        <h3 class="text-sm font-semibold text-gray-900">{{ $t("Dettes Fournisseurs") }}</h3>
                         <span v-if="totalDettes > 0" class="text-xs font-bold text-orange-600 tabular-nums">{{ fmt(totalDettes) }}</span>
                     </div>
                     <div v-if="dettesFournisseurs?.length" class="divide-y divide-gray-100">
@@ -374,7 +374,7 @@ onMounted(() => nextTick(() => initCharts()))
                             <p class="text-xs mt-0.5" :class="f.joursRestants < 0 ? 'text-red-500' : 'text-gray-400'">{{ getEcheanceTextFournisseur(f) }}</p>
                         </div>
                     </div>
-                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">Aucune dette</div>
+                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">{{ $t("Aucune dette") }}</div>
                 </div>
             </div>
 
@@ -385,7 +385,7 @@ onMounted(() => nextTick(() => initCharts()))
                     <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.168 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
-                            <h3 class="text-sm font-semibold text-gray-900">Alertes Stock</h3>
+                            <h3 class="text-sm font-semibold text-gray-900">{{ $t("Alertes Stock") }}</h3>
                         </div>
                         <span v-if="alertes?.length" class="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">{{ alertes.length }}</span>
                     </div>
@@ -401,13 +401,13 @@ onMounted(() => nextTick(() => initCharts()))
                             </div>
                         </div>
                     </div>
-                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">Aucune alerte</div>
+                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">{{ $t("Aucune alerte") }}</div>
                 </div>
 
                 <!-- Activité récente -->
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="px-5 py-4 border-b border-gray-200">
-                        <h3 class="text-sm font-semibold text-gray-900">Activité Récente</h3>
+                        <h3 class="text-sm font-semibold text-gray-900">{{ $t("Activité Récente") }}</h3>
                     </div>
                     <div v-if="activites?.length" class="divide-y divide-gray-100">
                         <div v-for="(act, i) in activites" :key="i" class="flex items-start gap-3 px-5 py-3">
@@ -419,16 +419,16 @@ onMounted(() => nextTick(() => initCharts()))
                             </div>
                         </div>
                     </div>
-                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">Aucune activité récente</div>
+                    <div v-else class="px-5 py-10 text-center text-gray-400 text-sm">{{ $t("Aucune activité récente") }}</div>
                 </div>
             </div>
 
             <!-- ═══ Cash flow ═══ -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                 <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-                    <h3 class="text-sm font-semibold text-gray-900">Trésorerie</h3>
+                    <h3 class="text-sm font-semibold text-gray-900">{{ $t("Trésorerie") }}</h3>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-gray-500">Solde:</span>
+                        <span class="text-xs text-gray-500">{{ $t("Solde:") }}</span>
                         <span class="text-lg font-bold tabular-nums" :class="stats.solde >= 0 ? 'text-emerald-600' : 'text-red-600'">{{ fmt(stats.solde) }}</span>
                     </div>
                 </div>

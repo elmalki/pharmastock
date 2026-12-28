@@ -38,7 +38,7 @@ const submit = () => {
 </script>
 
 <template>
-    <Head title="Connexion">
+    <Head :title="$t('Connexion')">
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet" />
@@ -56,18 +56,18 @@ const submit = () => {
 
                 <h1 class="apparition mt-5 text-4xl font-bold tracking-tight lg:mt-8 lg:text-6xl" style="animation-delay: 2.9s">Lfarmaçien</h1>
                 <p class="apparition mt-2 max-w-md text-base text-emerald-100 lg:text-lg" style="animation-delay: 3.1s">
-                    Le logiciel de votre officine : comptoir, stock, tiers payant et patients
+                    {{ $t("Le logiciel de votre officine : comptoir, stock, tiers payant et patients") }}
                 </p>
                 <p dir="rtl" class="arabe apparition mt-2 text-sm text-amber-200 lg:text-base" style="animation-delay: 3.2s">برنامج تسيير الصيدلية</p>
 
-                <ul class="mt-8 hidden w-full max-w-sm gap-3 text-left lg:grid">
+                <ul class="mt-8 hidden w-full max-w-sm gap-3 text-start lg:grid">
                     <li v-for="(a, i) in atouts" :key="a.titre" class="apparition flex items-center gap-4 rounded-2xl bg-white/10 px-5 py-3.5 ring-1 ring-white/10" :style="{ animationDelay: `${3.3 + i * 0.12}s` }">
                         <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-300/15 text-amber-200">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" :d="a.icone" /></svg>
                         </span>
                         <span>
-                            <span class="block text-sm font-semibold">{{ a.titre }}</span>
-                            <span class="block text-xs text-emerald-100/80">{{ a.texte }}</span>
+                            <span class="block text-sm font-semibold">{{ $t(a.titre) }}</span>
+                            <span class="block text-xs text-emerald-100/80">{{ $t(a.texte) }}</span>
                         </span>
                     </li>
                 </ul>
@@ -83,8 +83,8 @@ const submit = () => {
         <main class="flex flex-col items-center justify-center px-5 pb-10 lg:px-10 lg:py-12">
             <div class="-mt-6 w-full max-w-md rounded-3xl bg-white p-6 shadow-xl shadow-emerald-900/10 ring-1 ring-gray-100 sm:p-8 lg:mt-0 lg:shadow-none lg:ring-0 lg:bg-transparent">
                 <div class="mb-7">
-                    <h2 class="text-2xl font-bold text-gray-900">Bienvenue</h2>
-                    <p class="mt-1.5 text-sm text-gray-500">Connectez-vous pour accéder à votre espace</p>
+                    <h2 class="text-2xl font-bold text-gray-900">{{ $t("Bienvenue") }}</h2>
+                    <p class="mt-1.5 text-sm text-gray-500">{{ $t("Connectez-vous pour accéder à votre espace") }}</p>
                 </div>
 
                 <!-- Status message -->
@@ -100,10 +100,10 @@ const submit = () => {
                     <!-- Email -->
                     <div>
                         <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">
-                            Adresse email
+                            {{ $t("Adresse email") }}
                         </label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <div class="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
                                 </svg>
@@ -116,7 +116,7 @@ const submit = () => {
                                 autofocus
                                 autocomplete="username"
                                 placeholder="nom@pharmacie.com"
-                                class="block w-full pl-11 pr-4 py-3 bg-white border border-gray-300 rounded-xl text-sm text-gray-900 placeholder-gray-400 transition duration-200
+                                class="block w-full ps-11 pe-4 py-3 bg-white border border-gray-300 rounded-xl text-sm text-gray-900 placeholder-gray-400 transition duration-200
                                        focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500
                                        hover:border-gray-400"
                                 :class="{ 'border-red-400 focus:ring-red-500/20 focus:border-red-500': form.errors.email }"
@@ -128,10 +128,10 @@ const submit = () => {
                     <!-- Password -->
                     <div>
                         <label for="password" class="block text-sm font-medium text-gray-700 mb-1.5">
-                            Mot de passe
+                            {{ $t("Mot de passe") }}
                         </label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <div class="absolute inset-y-0 start-0 ps-3.5 flex items-center pointer-events-none">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                                 </svg>
@@ -142,8 +142,8 @@ const submit = () => {
                                 :type="showPassword ? 'text' : 'password'"
                                 required
                                 autocomplete="current-password"
-                                placeholder="Entrez votre mot de passe"
-                                class="block w-full pl-11 pr-12 py-3 bg-white border border-gray-300 rounded-xl text-sm text-gray-900 placeholder-gray-400 transition duration-200
+                                :placeholder="$t('Entrez votre mot de passe')"
+                                class="block w-full ps-11 pe-12 py-3 bg-white border border-gray-300 rounded-xl text-sm text-gray-900 placeholder-gray-400 transition duration-200
                                        focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500
                                        hover:border-gray-400"
                                 :class="{ 'border-red-400 focus:ring-red-500/20 focus:border-red-500': form.errors.password }"
@@ -151,7 +151,7 @@ const submit = () => {
                             <button
                                 type="button"
                                 @click="showPassword = !showPassword"
-                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
+                                class="absolute inset-y-0 end-0 pe-3.5 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
                             >
                                 <svg v-if="!showPassword" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
@@ -169,8 +169,8 @@ const submit = () => {
                     <div class="flex items-center justify-between">
                         <label class="flex items-center cursor-pointer group">
                             <Checkbox v-model:checked="form.remember" name="remember" />
-                            <span class="ml-2 text-sm text-gray-600 group-hover:text-gray-800 transition-colors select-none">
-                                Rester connecté
+                            <span class="ms-2 text-sm text-gray-600 group-hover:text-gray-800 transition-colors select-none">
+                                {{ $t("Rester connecté") }}
                             </span>
                         </label>
 
@@ -179,7 +179,7 @@ const submit = () => {
                             :href="route('password.request')"
                             class="text-sm text-emerald-600 hover:text-emerald-700 font-medium transition-colors"
                         >
-                            Mot de passe oublié ?
+                            {{ $t("Mot de passe oublié ?") }}
                         </Link>
                     </div>
 
@@ -196,8 +196,8 @@ const submit = () => {
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        <span v-if="!form.processing">Se connecter</span>
-                        <span v-else>Connexion en cours...</span>
+                        <span v-if="!form.processing">{{ $t("Se connecter") }}</span>
+                        <span v-else>{{ $t("Connexion en cours...") }}</span>
                     </button>
                 </form>
 
