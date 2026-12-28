@@ -5,7 +5,10 @@
   "backgroundColor": "#ffffff",
   "server": {
     "url": "https://pharmastock.kmt-service.com",
-    "cleartext": false
+    "cleartext": false,
+    "allowNavigation": [
+      "pharma.kmt-service.com"
+    ]
   },
   "ios": {
     "contentInset": "never",
