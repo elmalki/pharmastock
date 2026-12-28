@@ -1,6 +1,7 @@
 <script setup>
 // Logo Lfarmaçien animé : le croissant se trace, la coupe d'Hygie monte, puis le serpent grimpe
-// autour du pied de la coupe jusqu'en haut ; sa langue vibre de temps en temps.
+// autour du pied de la coupe jusqu'en haut. Ensuite il reste vivant en boucle : il se balance,
+// un reflet remonte son corps, sa langue vibre et un éclat traverse le logo de temps en temps.
 // Même dessin que public/logo-lfarmacien.svg. Sans animation si l'appareil demande moins de mouvement.
 defineProps({
     fond: { type: Boolean, default: true }, // carré émeraude derrière le dessin
@@ -53,16 +54,21 @@ const id = `lf${Math.random().toString(36).slice(2, 8)}`;
             </g>
 
             <!-- Serpent : il grimpe de la queue (en bas) jusqu'à la tête -->
+            <g class="la-vivant">
             <path class="la-serpent" pathLength="1" d="M20 118 C6 124 -22 114 -20 104 C-18 94 24 98 22 86 C20 74 -22 80 -20 64 C-18 46 30 44 28 18 C26 -8 -36 -18 -36 -54 C-36 -90 -2 -112 24 -100 C36 -94 42 -84 41 -74"
                   fill="none" stroke="#05502C" stroke-width="21" stroke-linecap="round" stroke-linejoin="round" />
             <path class="la-serpent" pathLength="1" d="M20 118 C6 124 -22 114 -20 104 C-18 94 24 98 22 86 C20 74 -22 80 -20 64 C-18 46 30 44 28 18 C26 -8 -36 -18 -36 -54 C-36 -90 -2 -112 24 -100 C36 -94 42 -84 41 -74"
                   fill="none" :stroke="`url(#${id}-or)`" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
 
+            <!-- Reflet qui remonte le long du corps, en boucle : le serpent a l'air de bouger -->
+            <path class="la-reflet" pathLength="1" d="M20 118 C6 124 -22 114 -20 104 C-18 94 24 98 22 86 C20 74 -22 80 -20 64 C-18 46 30 44 28 18 C26 -8 -36 -18 -36 -54 C-36 -90 -2 -112 24 -100 C36 -94 42 -84 41 -74"
+                  fill="none" stroke="#FFF6DA" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
             <g class="la-tete">
                 <path d="M42 -82 C54 -82 58 -66 52 -56 C48 -49 36 -49 32 -56 C26 -66 30 -82 42 -82 Z" fill="#05502C" transform="translate(42 -66) scale(1.26) translate(-42 66)" />
                 <path d="M42 -82 C54 -82 58 -66 52 -56 C48 -49 36 -49 32 -56 C26 -66 30 -82 42 -82 Z" :fill="`url(#${id}-or)`" />
                 <circle cx="47" cy="-66" r="3.4" fill="#FFFFFF" />
                 <path class="la-langue" d="M42 -50 l-3 12 m3 -12 l4 11" stroke="#E5484D" stroke-width="2.6" stroke-linecap="round" fill="none" />
+            </g>
             </g>
         </g>
 
@@ -80,9 +86,13 @@ const id = `lf${Math.random().toString(36).slice(2, 8)}`;
 .la-croissant { transform-origin: 30% 50%; animation: la-croissant 1s .2s cubic-bezier(.2, .8, .2, 1) both; }
 .la-coupe { transform-origin: 50% 100%; animation: la-monte .7s .7s cubic-bezier(.2, .8, .2, 1.15) both; }
 .la-serpent { stroke-dasharray: 1; stroke-dashoffset: 1; animation: la-grimpe 1.6s 1.2s cubic-bezier(.45, .05, .35, 1) forwards; }
-.la-tete { transform-origin: 40% 60%; animation: la-tete .45s 2.65s cubic-bezier(.2, .8, .2, 1.4) both; }
-.la-langue { transform-origin: 50% 0; animation: la-langue 4s 3.2s ease-in-out infinite; }
-.la-eclat { animation: la-eclat 1.1s 3s ease-in-out both; }
+.la-tete { transform-origin: 40% 60%; }
+.la-langue { transform-origin: 50% 0; animation: la-langue 2.6s 3.2s ease-in-out infinite; }
+.la-eclat { animation: la-eclat 8s 3s ease-in-out infinite both; }
+/* En boucle après l'arrivée : balancement du serpent, reflet qui grimpe, tête qui hoche */
+.la-vivant { transform-origin: 50% 100%; animation: la-balance 3.2s 3.1s ease-in-out infinite; }
+.la-reflet { stroke-dasharray: .16 2; stroke-dashoffset: .16; animation: la-reflet 3.2s 3.1s cubic-bezier(.45, .05, .35, 1) infinite; }
+.la-tete { animation: la-tete .45s 2.65s cubic-bezier(.2, .8, .2, 1.4) both, la-hoche 3.2s 3.1s ease-in-out infinite; }
 
 @keyframes la-apparait { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes la-croissant { from { opacity: 0; transform: rotate(-70deg) scale(.8); } to { opacity: 1; transform: none; } }
@@ -95,10 +105,18 @@ const id = `lf${Math.random().toString(36).slice(2, 8)}`;
     90% { transform: scaleY(1.25); }
     94% { transform: scaleY(.3); }
 }
-@keyframes la-eclat { from { transform: translateX(0) rotate(20deg); opacity: 0; } 20% { opacity: 1; } to { transform: translateX(820px) rotate(20deg); opacity: 0; } }
+@keyframes la-eclat {
+    0% { transform: translateX(0) rotate(20deg); opacity: 0; }
+    3% { opacity: 1; }
+    14%, 100% { transform: translateX(820px) rotate(20deg); opacity: 0; }
+}
+@keyframes la-balance { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }
+@keyframes la-reflet { 0% { stroke-dashoffset: .16; } 55%, 100% { stroke-dashoffset: -1; } }
+@keyframes la-hoche { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg) translateY(-2px); } 60% { transform: rotate(7deg); } }
 
 @media (prefers-reduced-motion: reduce) {
     .logo-anime * { animation: none !important; stroke-dashoffset: 0 !important; }
+    .la-reflet { display: none; }
     .la-eclat { display: none; }
 }
 </style>
