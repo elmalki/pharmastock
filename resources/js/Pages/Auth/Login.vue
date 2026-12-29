@@ -2,7 +2,7 @@
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import Checkbox from '@/Components/Checkbox.vue';
 import InputError from '@/Components/InputError.vue';
-import { ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import LogoAnime from '@/Components/LogoAnime.vue';
 
 defineProps({
@@ -17,6 +17,10 @@ const form = useForm({
 });
 
 const showPassword = ref(false);
+
+// Sur téléphone, le sélecteur de langue passe en haut de l'écran pour ne pas couvrir le bouton « Se connecter »
+onMounted(() => document.documentElement.classList.add('page-connexion'));
+onUnmounted(() => document.documentElement.classList.remove('page-connexion'));
 const annee = new Date().getFullYear();
 
 // Icônes Heroicons (outline), chemins SVG
@@ -44,21 +48,21 @@ const submit = () => {
         <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet" />
     </Head>
 
-    <div class="connexion min-h-screen bg-gray-50 lg:grid lg:grid-cols-2">
+    <div class="connexion min-h-dvh w-full max-w-full overflow-x-hidden bg-gray-50 lg:grid lg:grid-cols-2">
         <!-- Panneau de marque : bandeau en haut sur téléphone, moitié gauche sur ordinateur -->
         <aside class="relative isolate overflow-hidden [contain:paint] bg-[#033d22] text-white rounded-b-[2rem] lg:rounded-none">
             <div class="motif absolute inset-0" />
             <div class="halo absolute left-1/2 top-24 size-72 -translate-x-1/2 rounded-full bg-emerald-400/25 blur-3xl lg:top-1/3 lg:size-[26rem]" />
             <div class="absolute -bottom-32 -right-24 size-80 rounded-full bg-amber-300/10 blur-3xl" />
 
-            <div class="relative flex flex-col items-center px-6 pb-10 pt-10 text-center lg:min-h-screen lg:justify-center lg:px-12">
-                <LogoAnime class="size-28 drop-shadow-2xl sm:size-32 lg:size-44 xl:size-52" />
+            <div class="haut-sur relative flex w-full flex-col items-center px-5 pb-9 text-center lg:min-h-screen lg:justify-center lg:px-12 lg:pb-10">
+                <LogoAnime class="size-20 drop-shadow-2xl sm:size-28 lg:size-44 xl:size-52" />
 
-                <h1 class="apparition mt-5 text-4xl font-bold tracking-tight lg:mt-8 lg:text-6xl" style="animation-delay: 2.9s">Lfarmaçien</h1>
-                <p class="apparition mt-2 max-w-md text-base text-emerald-100 lg:text-lg" style="animation-delay: 3.1s">
+                <h1 class="apparition mt-3 w-full text-3xl font-bold tracking-tight sm:text-4xl lg:mt-8 lg:text-6xl" style="animation-delay: 2.9s">Lfarmaçien</h1>
+                <p class="apparition mt-2 hidden w-full max-w-md break-words text-base text-emerald-100 sm:block lg:text-lg" style="animation-delay: 3.1s">
                     {{ $t("Le logiciel de votre officine : comptoir, stock, tiers payant et patients") }}
                 </p>
-                <p dir="rtl" class="arabe apparition mt-2 text-sm text-amber-200 lg:text-base" style="animation-delay: 3.2s">برنامج تسيير الصيدلية</p>
+                <p dir="rtl" class="arabe apparition mt-1.5 w-full text-sm text-amber-200 lg:text-base" style="animation-delay: 3.2s">برنامج تسيير الصيدلية</p>
 
                 <ul class="mt-8 hidden w-full max-w-sm gap-3 text-start lg:grid">
                     <li v-for="(a, i) in atouts" :key="a.titre" class="apparition flex items-center gap-4 rounded-2xl bg-white/10 px-5 py-3.5 ring-1 ring-white/10" :style="{ animationDelay: `${3.3 + i * 0.12}s` }">
@@ -80,9 +84,9 @@ const submit = () => {
         </aside>
 
         <!-- Formulaire -->
-        <main class="flex flex-col items-center justify-center px-5 pb-10 lg:px-10 lg:py-12">
-            <div class="-mt-6 w-full max-w-md rounded-3xl bg-white p-6 shadow-xl shadow-emerald-900/10 ring-1 ring-gray-100 sm:p-8 lg:mt-0 lg:shadow-none lg:ring-0 lg:bg-transparent">
-                <div class="mb-7">
+        <main class="flex w-full flex-col items-center px-4 pb-6 lg:justify-center lg:px-10 lg:py-12">
+            <div class="-mt-5 w-full max-w-md rounded-3xl bg-white p-5 shadow-xl shadow-emerald-900/10 ring-1 ring-gray-100 sm:p-8 lg:mt-0 lg:shadow-none lg:ring-0 lg:bg-transparent">
+                <div class="mb-5 lg:mb-7">
                     <h2 class="text-2xl font-bold text-gray-900">{{ $t("Bienvenue") }}</h2>
                     <p class="mt-1.5 text-sm text-gray-500">{{ $t("Connectez-vous pour accéder à votre espace") }}</p>
                 </div>
@@ -96,7 +100,7 @@ const submit = () => {
                 </div>
 
                 <!-- Form -->
-                <form @submit.prevent="submit" class="space-y-5">
+                <form @submit.prevent="submit" class="space-y-4 lg:space-y-5">
                     <!-- Email -->
                     <div>
                         <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">
@@ -116,7 +120,7 @@ const submit = () => {
                                 autofocus
                                 autocomplete="username"
                                 placeholder="nom@pharmacie.com"
-                                class="block w-full ps-11 pe-4 py-3 bg-white border border-gray-300 rounded-xl text-sm text-gray-900 placeholder-gray-400 transition duration-200
+                                class="block w-full ps-11 pe-4 py-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 lg:text-sm placeholder-gray-400 transition duration-200
                                        focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500
                                        hover:border-gray-400"
                                 :class="{ 'border-red-400 focus:ring-red-500/20 focus:border-red-500': form.errors.email }"
@@ -143,7 +147,7 @@ const submit = () => {
                                 required
                                 autocomplete="current-password"
                                 :placeholder="$t('Entrez votre mot de passe')"
-                                class="block w-full ps-11 pe-12 py-3 bg-white border border-gray-300 rounded-xl text-sm text-gray-900 placeholder-gray-400 transition duration-200
+                                class="block w-full ps-11 pe-12 py-3 bg-white border border-gray-300 rounded-xl text-base text-gray-900 lg:text-sm placeholder-gray-400 transition duration-200
                                        focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500
                                        hover:border-gray-400"
                                 :class="{ 'border-red-400 focus:ring-red-500/20 focus:border-red-500': form.errors.password }"
@@ -201,7 +205,7 @@ const submit = () => {
                     </button>
                 </form>
 
-                <p class="mt-8 text-center text-xs text-gray-400 lg:hidden">
+                <p class="mt-5 text-center text-xs text-gray-400 lg:hidden">
                     © {{ annee }} KMT Services ·
                     <a href="https://wa.me/212610603939" target="_blank" rel="noopener" class="text-emerald-700">WhatsApp +212 6 10 60 39 39</a>
                 </p>
@@ -213,6 +217,9 @@ const submit = () => {
 <style scoped>
 .connexion { font-family: "Aptos Narrow", "Archivo Narrow", "Noto Kufi Arabic", sans-serif; }
 .arabe { font-family: "Noto Kufi Arabic", sans-serif; }
+/* Le haut du bandeau passe sous l'heure et l'encoche de l'iPhone */
+.haut-sur { padding-top: max(1.75rem, calc(env(safe-area-inset-top) + .75rem)); }
+@media (min-width: 1024px) { .haut-sur { padding-top: 2.5rem; } }
 /* Petites croix de pharmacie en filigrane */
 .motif {
     opacity: .07;

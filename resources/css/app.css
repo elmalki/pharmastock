@@ -9,6 +9,19 @@ body { background-color: #f4f6f5; }
 /* Rien ne dépasse en largeur : la page reste à la taille de l'écran (iPhone compris). */
 html, body { overflow-x: clip; max-width: 100%; }
 
+/* iPhone : un champ écrit en moins de 16 px fait zoomer la page quand on le touche ; la page devient alors plus large
+   que l'écran et on peut la faire glisser de côté. Sur téléphone et tablette, les champs restent à 16 px. */
+@media (max-width: 1023px) {
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+}
+/* Pas de rebond ni de glissement de côté sur la page entière */
+html, body { overscroll-behavior-x: none; }
+
+/* Page de connexion sur téléphone : le sélecteur de langue va en haut, sur le bandeau vert */
+@media (max-width: 1023px) {
+    html.page-connexion .bouton-langue { top: calc(env(safe-area-inset-top) + .75rem); bottom: auto !important; }
+}
+
 [x-cloak] {
     display: none;
 }

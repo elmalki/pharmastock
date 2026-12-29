@@ -1,7 +1,7 @@
 <script setup>
 // Logo Lfarmaçien animé : le croissant se trace, la coupe d'Hygie monte, puis le serpent grimpe
-// autour du pied de la coupe jusqu'en haut. Ensuite il reste vivant en boucle : il se balance,
-// un reflet remonte son corps, sa langue vibre et un éclat traverse le logo de temps en temps.
+// autour du pied de la coupe jusqu'en haut. Ensuite, en boucle : il reste un moment en haut (balancement,
+// reflet, langue), redescend jusqu'au pied de la coupe, puis remonte. Un éclat traverse le logo de temps en temps.
 // Même dessin que public/logo-lfarmacien.svg. Sans animation si l'appareil demande moins de mouvement.
 defineProps({
     fond: { type: Boolean, default: true }, // carré émeraude derrière le dessin
@@ -85,20 +85,26 @@ const id = `lf${Math.random().toString(36).slice(2, 8)}`;
 .la-carre { transform-origin: center; animation: la-apparait .6s cubic-bezier(.2, .8, .2, 1.2) both; }
 .la-croissant { transform-origin: 30% 50%; animation: la-croissant 1s .2s cubic-bezier(.2, .8, .2, 1) both; }
 .la-coupe { transform-origin: 50% 100%; animation: la-monte .7s .7s cubic-bezier(.2, .8, .2, 1.15) both; }
-.la-serpent { stroke-dasharray: 1; stroke-dashoffset: 1; animation: la-grimpe 1.6s 1.2s cubic-bezier(.45, .05, .35, 1) forwards; }
+/* Cycle de 7 s : monte (0–24 %), reste en haut (24–62 %), redescend (62–86 %), pause en bas */
+.la-serpent { stroke-dasharray: 1; stroke-dashoffset: 1; animation: la-grimpe 7s 1.2s cubic-bezier(.45, .05, .35, 1) infinite both; }
 .la-tete { transform-origin: 40% 60%; }
 .la-langue { transform-origin: 50% 0; animation: la-langue 2.6s 3.2s ease-in-out infinite; }
 .la-eclat { animation: la-eclat 8s 3s ease-in-out infinite both; }
 /* En boucle après l'arrivée : balancement du serpent, reflet qui grimpe, tête qui hoche */
 .la-vivant { transform-origin: 50% 100%; animation: la-balance 3.2s 3.1s ease-in-out infinite; }
-.la-reflet { stroke-dasharray: .16 2; stroke-dashoffset: .16; animation: la-reflet 3.2s 3.1s cubic-bezier(.45, .05, .35, 1) infinite; }
-.la-tete { animation: la-tete .45s 2.65s cubic-bezier(.2, .8, .2, 1.4) both, la-hoche 3.2s 3.1s ease-in-out infinite; }
+.la-reflet { stroke-dasharray: .16 2; stroke-dashoffset: .16; opacity: 0; animation: la-reflet 7s 1.2s linear infinite both; }
+.la-tete { animation: la-tete 7s 1.2s ease-in-out infinite both, la-hoche 3.2s 3.1s ease-in-out infinite; }
 
 @keyframes la-apparait { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes la-croissant { from { opacity: 0; transform: rotate(-70deg) scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes la-monte { from { opacity: 0; transform: translateY(40px) scale(.9); } to { opacity: 1; transform: none; } }
-@keyframes la-grimpe { to { stroke-dashoffset: 0; } }
-@keyframes la-tete { from { opacity: 0; transform: scale(0) rotate(-25deg); } to { opacity: 1; transform: none; } }
+@keyframes la-grimpe { 0% { stroke-dashoffset: 1; } 24%, 62% { stroke-dashoffset: 0; } 86%, 100% { stroke-dashoffset: 1; } }
+/* La tête sort quand le corps arrive en haut et rentre au début de la descente */
+@keyframes la-tete {
+    0%, 20% { opacity: 0; transform: scale(0) rotate(-25deg); }
+    26%, 61% { opacity: 1; transform: none; }
+    65%, 100% { opacity: 0; transform: scale(0) rotate(-25deg); }
+}
 @keyframes la-langue {
     0%, 82%, 100% { transform: scaleY(1); }
     86% { transform: scaleY(.2); }
@@ -111,7 +117,15 @@ const id = `lf${Math.random().toString(36).slice(2, 8)}`;
     14%, 100% { transform: translateX(820px) rotate(20deg); opacity: 0; }
 }
 @keyframes la-balance { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } }
-@keyframes la-reflet { 0% { stroke-dashoffset: .16; } 55%, 100% { stroke-dashoffset: -1; } }
+@keyframes la-reflet {
+    0%, 28% { stroke-dashoffset: .16; opacity: 0; }
+    29% { stroke-dashoffset: .16; opacity: 1; }
+    44% { stroke-dashoffset: -1; opacity: 1; }
+    45% { stroke-dashoffset: .16; opacity: 0; }
+    46% { stroke-dashoffset: .16; opacity: 1; }
+    60% { stroke-dashoffset: -1; opacity: 1; }
+    61%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
 @keyframes la-hoche { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg) translateY(-2px); } 60% { transform: rotate(7deg); } }
 
 @media (prefers-reduced-motion: reduce) {
