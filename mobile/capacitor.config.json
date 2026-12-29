@@ -2,7 +2,7 @@
   "appId": "com.kmtservice.lfarmacien",
   "appName": "Lfarmaçien",
   "webDir": "www",
-  "backgroundColor": "#ffffff",
+  "backgroundColor": "#f4f6f5",
   "server": {
     "url": "https://pharmastock.kmt-service.com",
     "cleartext": false,
@@ -12,6 +12,13 @@
   },
   "ios": {
     "contentInset": "never",
-    "limitsNavigationsToAppBoundDomains": false
+    "limitsNavigationsToAppBoundDomains": false,
+    "backgroundColor": "#f4f6f5"
+  },
+  "plugins": {
+    "Keyboard": {
+      "resize": "native",
+      "resizeOnFullScreen": true
+    }
   }
 }
