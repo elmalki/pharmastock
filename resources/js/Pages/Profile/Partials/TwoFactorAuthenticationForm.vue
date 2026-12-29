@@ -106,30 +106,34 @@ const disableTwoFactorAuthentication = () => {
 
 <template>
     <ActionSection>
+        <template #icone>
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>
+        </template>
+
         <template #title>
-            Authentification à deux facteurs
+            {{ $t("Authentification à deux facteurs") }}
         </template>
 
         <template #description>
-            Ajoutez une sécurité supplémentaire à votre compte en utilisant l'authentification à deux facteurs.
+            {{ $t("Ajoutez une sécurité supplémentaire à votre compte en utilisant l'authentification à deux facteurs.") }}
         </template>
 
         <template #content>
             <h3 v-if="twoFactorEnabled && ! confirming" class="text-lg font-medium text-gray-900">
-                Vous avez activé l’authentification à deux facteurs.
+                {{ $t("Vous avez activé l’authentification à deux facteurs.") }}
             </h3>
 
             <h3 v-else-if="twoFactorEnabled && confirming" class="text-lg font-medium text-gray-900">
-                Terminez l’activation de l’authentification à deux facteurs.
+                {{ $t("Terminez l’activation de l’authentification à deux facteurs.") }}
             </h3>
 
             <h3 v-else class="text-lg font-medium text-gray-900">
-                Vous n'avez pas activé l'authentification à deux facteurs.
+                {{ $t("Vous n'avez pas activé l'authentification à deux facteurs.") }}
             </h3>
 
             <div class="mt-3 max-w-xl text-sm text-gray-600">
                 <p>
-                    Lorsque l'authentification à deux facteurs est activée, un jeton aléatoire et sécurisé vous sera demandé lors de l'authentification. Vous pouvez récupérer ce jeton à partir de l'application Google Authenticator de votre téléphone.
+                    {{ $t("Lorsque l'authentification à deux facteurs est activée, un jeton aléatoire et sécurisé vous sera demandé lors de l'authentification. Vous pouvez récupérer ce jeton à partir de l'application Google Authenticator de votre téléphone.") }}
                 </p>
             </div>
 
@@ -137,11 +141,11 @@ const disableTwoFactorAuthentication = () => {
                 <div v-if="qrCode">
                     <div class="mt-4 max-w-xl text-sm text-gray-600">
                         <p v-if="confirming" class="font-semibold">
-                            Pour terminer l'activation de l'authentification à deux facteurs, scannez le code QR suivant à l'aide de l'application d'authentification de votre téléphone ou entrez la clé de configuration et fournissez le code OTP généré.
+                            {{ $t("Pour terminer l'activation de l'authentification à deux facteurs, scannez le code QR suivant à l'aide de l'application d'authentification de votre téléphone ou entrez la clé de configuration et fournissez le code OTP généré.") }}
                         </p>
 
                         <p v-else>
-                            L'authentification à deux facteurs est désormais activée. Scannez le code QR suivant à l'aide de l'application d'authentification de votre téléphone ou saisissez la clé de configuration.
+                            {{ $t("L'authentification à deux facteurs est désormais activée. Scannez le code QR suivant à l'aide de l'application d'authentification de votre téléphone ou saisissez la clé de configuration.") }}
                         </p>
                     </div>
 
@@ -149,12 +153,12 @@ const disableTwoFactorAuthentication = () => {
 
                     <div v-if="setupKey" class="mt-4 max-w-xl text-sm text-gray-600">
                         <p class="font-semibold">
-                            Clé de configuration: <span v-html="setupKey"></span>
+                            {{ $t("Clé de configuration") }} : <span v-html="setupKey"></span>
                         </p>
                     </div>
 
                     <div v-if="confirming" class="mt-4">
-                        <InputLabel for="code" value="Code" />
+                        <InputLabel for="code" :value="$t('Code')" />
 
                         <TextInput
                             id="code"
@@ -175,7 +179,7 @@ const disableTwoFactorAuthentication = () => {
                 <div v-if="recoveryCodes.length > 0 && ! confirming">
                     <div class="mt-4 max-w-xl text-sm text-gray-600">
                         <p class="font-semibold">
-                            Conservez ces codes de récupération dans un gestionnaire de mots de passe sécurisé. Ils peuvent être utilisés pour récupérer l'accès à votre compte en cas de perte de votre dispositif d'authentification à deux facteurs.
+                            {{ $t("Conservez ces codes de récupération dans un gestionnaire de mots de passe sécurisé. Ils peuvent être utilisés pour récupérer l'accès à votre compte en cas de perte de votre dispositif d'authentification à deux facteurs.") }}
                         </p>
                     </div>
 
@@ -191,7 +195,7 @@ const disableTwoFactorAuthentication = () => {
                 <div v-if="! twoFactorEnabled">
                     <ConfirmsPassword @confirmed="enableTwoFactorAuthentication">
                         <PrimaryButton type="button" :class="{ 'opacity-25': enabling }" :disabled="enabling">
-                            Activer
+                            {{ $t("Activer") }}
                         </PrimaryButton>
                     </ConfirmsPassword>
                 </div>
@@ -205,7 +209,7 @@ const disableTwoFactorAuthentication = () => {
                             :class="{ 'opacity-25': enabling }"
                             :disabled="enabling"
                         >
-                            Confirmer
+                            {{ $t("Confirmer") }}
                         </PrimaryButton>
                     </ConfirmsPassword>
 
@@ -214,7 +218,7 @@ const disableTwoFactorAuthentication = () => {
                             v-if="recoveryCodes.length > 0 && ! confirming"
                             class="me-3"
                         >
-                            Regénérer les codes de récupération
+                            {{ $t("Regénérer les codes de récupération") }}
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -223,7 +227,7 @@ const disableTwoFactorAuthentication = () => {
                             v-if="recoveryCodes.length === 0 && ! confirming"
                             class="me-3"
                         >
-                            Afficher les codes de récupération
+                            {{ $t("Afficher les codes de récupération") }}
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -233,7 +237,7 @@ const disableTwoFactorAuthentication = () => {
                             :class="{ 'opacity-25': disabling }"
                             :disabled="disabling"
                         >
-                            Annuler
+                            {{ $t("Annuler") }}
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -243,7 +247,7 @@ const disableTwoFactorAuthentication = () => {
                             :class="{ 'opacity-25': disabling }"
                             :disabled="disabling"
                         >
-                            Désactiver
+                            {{ $t("Désactiver") }}
                         </DangerButton>
                     </ConfirmsPassword>
                 </div>

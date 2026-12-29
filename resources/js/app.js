@@ -1,5 +1,13 @@
 import './bootstrap';
 import '../css/app.css';
+
+// Dans l'application iPhone / Android (Capacitor), la page ne se zoome pas et ne glisse pas de côté :
+// elle se comporte comme une vraie app. Le site ouvert dans un navigateur garde le zoom normal.
+if (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.()) {
+    document.querySelector('meta[name="viewport"]')
+        ?.setAttribute('content', 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
+    document.documentElement.classList.add('app-native');
+}
 import 'primeicons/primeicons.css'
 import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/vue3';

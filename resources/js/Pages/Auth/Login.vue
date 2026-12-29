@@ -18,9 +18,28 @@ const form = useForm({
 
 const showPassword = ref(false);
 
-// Sur téléphone, le sélecteur de langue passe en haut de l'écran pour ne pas couvrir le bouton « Se connecter »
-onMounted(() => document.documentElement.classList.add('page-connexion'));
-onUnmounted(() => document.documentElement.classList.remove('page-connexion'));
+// Sur téléphone, le sélecteur de langue passe en haut de l'écran pour ne pas couvrir le bouton « Se connecter ».
+// Quand le clavier est ouvert (ou l'écran très bas), le bandeau se réduit au nom : le formulaire tient
+// au-dessus du clavier, sans vide à faire défiler en dessous.
+const clavier = ref(false);
+const bas = typeof window !== 'undefined' ? window.matchMedia('(max-width: 1023px) and (max-height: 600px)') : null;
+const mesurer = () => {
+    const vv = window.visualViewport;
+    const ouvert = !! vv && window.innerWidth < 1024 && vv.height < window.innerHeight * 0.78;
+    clavier.value = ouvert || !! bas?.matches;
+    if (ouvert) window.scrollTo(0, 0);
+};
+onMounted(() => {
+    document.documentElement.classList.add('page-connexion');
+    window.visualViewport?.addEventListener('resize', mesurer);
+    bas?.addEventListener?.('change', mesurer);
+    mesurer();
+});
+onUnmounted(() => {
+    document.documentElement.classList.remove('page-connexion');
+    window.visualViewport?.removeEventListener('resize', mesurer);
+    bas?.removeEventListener?.('change', mesurer);
+});
 const annee = new Date().getFullYear();
 
 // Icônes Heroicons (outline), chemins SVG
@@ -48,7 +67,7 @@ const submit = () => {
         <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet" />
     </Head>
 
-    <div class="connexion min-h-dvh w-full max-w-full overflow-x-hidden bg-gray-50 lg:grid lg:grid-cols-2">
+    <div class="connexion w-full max-w-full overflow-x-hidden bg-gray-50 lg:grid lg:min-h-dvh lg:grid-cols-2" :class="{ compact: clavier, 'min-h-dvh': !clavier }">
         <!-- Panneau de marque : bandeau en haut sur téléphone, moitié gauche sur ordinateur -->
         <aside class="relative isolate overflow-hidden [contain:paint] bg-[#033d22] text-white rounded-b-[2rem] lg:rounded-none">
             <div class="motif absolute inset-0" />
@@ -56,13 +75,13 @@ const submit = () => {
             <div class="absolute -bottom-32 -right-24 size-80 rounded-full bg-amber-300/10 blur-3xl" />
 
             <div class="haut-sur relative flex w-full flex-col items-center px-5 pb-9 text-center lg:min-h-screen lg:justify-center lg:px-12 lg:pb-10">
-                <LogoAnime class="size-20 drop-shadow-2xl sm:size-28 lg:size-44 xl:size-52" />
+                <LogoAnime v-show="!clavier" class="size-20 drop-shadow-2xl sm:size-28 lg:size-44 xl:size-52" />
 
                 <h1 class="apparition mt-3 w-full text-3xl font-bold tracking-tight sm:text-4xl lg:mt-8 lg:text-6xl" style="animation-delay: 2.9s">Lfarmaçien</h1>
                 <p class="apparition mt-2 hidden w-full max-w-md break-words text-base text-emerald-100 sm:block lg:text-lg" style="animation-delay: 3.1s">
                     {{ $t("Le logiciel de votre officine : comptoir, stock, tiers payant et patients") }}
                 </p>
-                <p dir="rtl" class="arabe apparition mt-1.5 w-full text-sm text-amber-200 lg:text-base" style="animation-delay: 3.2s">برنامج تسيير الصيدلية</p>
+                <p v-show="!clavier" dir="rtl" class="arabe apparition mt-1.5 w-full text-sm text-amber-200 lg:text-base" style="animation-delay: 3.2s">برنامج تسيير الصيدلية</p>
 
                 <ul class="mt-8 hidden w-full max-w-sm gap-3 text-start lg:grid">
                     <li v-for="(a, i) in atouts" :key="a.titre" class="apparition flex items-center gap-4 rounded-2xl bg-white/10 px-5 py-3.5 ring-1 ring-white/10" :style="{ animationDelay: `${3.3 + i * 0.12}s` }">
@@ -205,7 +224,7 @@ const submit = () => {
                     </button>
                 </form>
 
-                <p class="mt-5 text-center text-xs text-gray-400 lg:hidden">
+                <p v-show="!clavier" class="mt-5 text-center text-xs text-gray-400 lg:hidden">
                     © {{ annee }} KMT Services ·
                     <a href="https://wa.me/212610603939" target="_blank" rel="noopener" class="text-emerald-700">WhatsApp +212 6 10 60 39 39</a>
                 </p>
@@ -220,6 +239,12 @@ const submit = () => {
 /* Le haut du bandeau passe sous l'heure et l'encoche de l'iPhone */
 .haut-sur { padding-top: max(1.75rem, calc(env(safe-area-inset-top) + .75rem)); }
 @media (min-width: 1024px) { .haut-sur { padding-top: 2.5rem; } }
+/* Clavier ouvert sur téléphone : bandeau réduit au nom */
+@media (max-width: 1023px) {
+    .compact .haut-sur { padding-top: max(.75rem, calc(env(safe-area-inset-top) + .25rem)); padding-bottom: 1.25rem; }
+    .compact h1 { margin-top: 0; font-size: 1.5rem; }
+    .compact main > div { margin-top: -.75rem; }
+}
 /* Petites croix de pharmacie en filigrane */
 .motif {
     opacity: .07;

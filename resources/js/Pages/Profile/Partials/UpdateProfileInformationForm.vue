@@ -77,12 +77,16 @@ const clearPhotoFileInput = () => {
 
 <template>
     <FormSection @submitted="updateProfileInformation">
+        <template #icone>
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+        </template>
+
         <template #title>
-            Information de Profile
+            {{ $t("Informations du profil") }}
         </template>
 
         <template #description>
-            Mettez à jour les informations de profil et l'adresse e-mail de votre compte.
+            {{ $t("Mettez à jour les informations de profil et l'adresse e-mail de votre compte.") }}
         </template>
 
         <template #form>
@@ -97,7 +101,7 @@ const clearPhotoFileInput = () => {
                     @change="updatePhotoPreview"
                 >
 
-                <InputLabel for="photo" value="Photo" />
+                <InputLabel for="photo" :value="$t('Photo')" />
 
                 <!-- Current Profile Photo -->
                 <div v-show="! photoPreview" class="mt-2">
@@ -113,7 +117,7 @@ const clearPhotoFileInput = () => {
                 </div>
 
                 <SecondaryButton class="mt-2 me-2" type="button" @click.prevent="selectNewPhoto">
-                    Sélectionnez une nouvelle photo
+                    {{ $t("Sélectionnez une nouvelle photo") }}
                 </SecondaryButton>
 
                 <SecondaryButton
@@ -122,7 +126,7 @@ const clearPhotoFileInput = () => {
                     class="mt-2"
                     @click.prevent="deletePhoto"
                 >
-                    Supprimer la Photo
+                    {{ $t("Supprimer la photo") }}
                 </SecondaryButton>
 
                 <InputError :message="form.errors.photo" class="mt-2" />
@@ -130,7 +134,7 @@ const clearPhotoFileInput = () => {
 
             <!-- Name -->
             <div class="col-span-6 sm:col-span-4">
-                <InputLabel for="name" value="Name" />
+                <InputLabel for="name" :value="$t('Nom')" />
                 <TextInput
                     id="name"
                     v-model="form.name"
@@ -144,7 +148,7 @@ const clearPhotoFileInput = () => {
 
             <!-- Email -->
             <div class="col-span-6 sm:col-span-4">
-                <InputLabel for="email" value="Email" />
+                <InputLabel for="email" :value="$t('Adresse e-mail')" />
                 <TextInput
                     id="email"
                     v-model="form.email"
@@ -157,7 +161,7 @@ const clearPhotoFileInput = () => {
 
                 <div v-if="$page.props.jetstream.hasEmailVerification && user.email_verified_at === null">
                     <p class="text-sm mt-2">
-                        Votre adresse e-mail n'est pas vérifiée.
+                        {{ $t("Votre adresse e-mail n'est pas vérifiée.") }}
                         <Link
                             :href="route('verification.send')"
                             method="post"
@@ -165,12 +169,12 @@ const clearPhotoFileInput = () => {
                             class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
                             @click.prevent="sendEmailVerification"
                         >
-                            Cliquez ici pour renvoyer l'e-mail de vérification.
+                            {{ $t("Cliquez ici pour renvoyer l'e-mail de vérification.") }}
                         </Link>
                     </p>
 
                     <div v-show="verificationLinkSent" class="mt-2 font-medium text-sm text-green-600">
-                        Un nouveau lien de vérification a été envoyé à votre adresse e-mail.
+                        {{ $t("Un nouveau lien de vérification a été envoyé à votre adresse e-mail.") }}
                     </div>
                 </div>
             </div>
@@ -178,11 +182,11 @@ const clearPhotoFileInput = () => {
 
         <template #actions>
             <ActionMessage :on="form.recentlySuccessful" class="me-3">
-                Enregistré.
+                {{ $t("Enregistré.") }}
             </ActionMessage>
 
             <PrimaryButton :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                Sauvegarder
+                {{ $t("Sauvegarder") }}
             </PrimaryButton>
         </template>
     </FormSection>

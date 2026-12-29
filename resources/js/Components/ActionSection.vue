@@ -1,22 +1,21 @@
 <script setup>
-import SectionTitle from './SectionTitle.vue';
+// Carte d'action (page Profil…) : titre et explication en haut, contenu en dessous.
 </script>
 
 <template>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-        <SectionTitle>
-            <template #title>
-                <slot name="title" />
-            </template>
-            <template #description>
-                <slot name="description" />
-            </template>
-        </SectionTitle>
-
-        <div class="mt-5 md:mt-0 md:col-span-2">
-            <div class="px-4 py-5 sm:p-6 bg-white shadow sm:rounded-lg">
-                <slot name="content" />
+    <section class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200/80">
+        <header class="flex items-start gap-3 border-b border-gray-100 px-4 py-4 sm:px-6">
+            <span v-if="$slots.icone" class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <slot name="icone" />
+            </span>
+            <div class="min-w-0">
+                <h3 class="text-base font-semibold text-gray-900"><slot name="title" /></h3>
+                <p class="mt-0.5 text-sm leading-relaxed text-gray-500"><slot name="description" /></p>
             </div>
+        </header>
+
+        <div class="px-4 py-5 text-sm sm:p-6">
+            <slot name="content" />
         </div>
-    </div>
+    </section>
 </template>

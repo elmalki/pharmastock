@@ -1,38 +1,34 @@
 <script setup>
 import { computed, useSlots } from 'vue';
-import SectionTitle from './SectionTitle.vue';
 
+// Carte de formulaire (page Profil…) : titre et explication en haut, champs, puis boutons en bas.
 defineEmits(['submitted']);
 
 const hasActions = computed(() => !! useSlots().actions);
 </script>
 
 <template>
-    <div class="md:grid md:grid-cols-3 md:gap-6">
-        <SectionTitle>
-            <template #title>
-                <slot name="title" />
-            </template>
-            <template #description>
-                <slot name="description" />
-            </template>
-        </SectionTitle>
+    <section class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200/80">
+        <header class="flex items-start gap-3 border-b border-gray-100 px-4 py-4 sm:px-6">
+            <span v-if="$slots.icone" class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <slot name="icone" />
+            </span>
+            <div class="min-w-0">
+                <h3 class="text-base font-semibold text-gray-900"><slot name="title" /></h3>
+                <p class="mt-0.5 text-sm leading-relaxed text-gray-500"><slot name="description" /></p>
+            </div>
+        </header>
 
-        <div class="mt-5 md:mt-0 md:col-span-2">
-            <form @submit.prevent="$emit('submitted')">
-                <div
-                    class="px-4 py-5 bg-white sm:p-6 shadow"
-                    :class="hasActions ? 'sm:rounded-tl-md sm:rounded-tr-md' : 'sm:rounded-md'"
-                >
-                    <div class="grid grid-cols-6 gap-6">
-                        <slot name="form" />
-                    </div>
+        <form @submit.prevent="$emit('submitted')">
+            <div class="px-4 py-5 sm:p-6">
+                <div class="grid grid-cols-6 gap-5">
+                    <slot name="form" />
                 </div>
+            </div>
 
-                <div v-if="hasActions" class="flex items-center justify-end px-4 py-3 bg-gray-50 text-end sm:px-6 shadow sm:rounded-bl-md sm:rounded-br-md">
-                    <slot name="actions" />
-                </div>
-            </form>
-        </div>
-    </div>
+            <div v-if="hasActions" class="flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 bg-gray-50/70 px-4 py-3 sm:px-6">
+                <slot name="actions" />
+            </div>
+        </form>
+    </section>
 </template>

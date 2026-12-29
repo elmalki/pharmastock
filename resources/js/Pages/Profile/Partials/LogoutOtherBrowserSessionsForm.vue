@@ -44,17 +44,21 @@ const closeModal = () => {
 
 <template>
     <ActionSection>
+        <template #icone>
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" /></svg>
+        </template>
+
         <template #title>
-            Sessions de navigateurs
+            {{ $t("Sessions de navigateurs") }}
         </template>
 
         <template #description>
-            Gérez et déconnectez vos sessions actives sur d'autres navigateurs et appareils.
+            {{ $t("Gérez et déconnectez vos sessions actives sur d'autres navigateurs et appareils.") }}
         </template>
 
         <template #content>
             <div class="max-w-xl text-sm text-gray-600">
-                Si nécessaire, vous pouvez vous déconnecter de toutes vos autres sessions de navigation sur tous vos appareils. Certaines de vos sessions récentes sont répertoriées ci-dessous ; cependant, cette liste peut ne pas être exhaustive. Si vous pensez que votre compte a été compromis, vous devez également mettre à jour votre mot de passe.
+                {{ $t("Si nécessaire, vous pouvez vous déconnecter de toutes vos autres sessions de navigation sur tous vos appareils. Certaines de vos sessions récentes sont répertoriées ci-dessous ; cependant, cette liste peut ne pas être exhaustive. Si vous pensez que votre compte a été compromis, vous devez également mettre à jour votre mot de passe.") }}
             </div>
 
             <!-- Other Browser Sessions -->
@@ -72,15 +76,15 @@ const closeModal = () => {
 
                     <div class="ms-3">
                         <div class="text-sm text-gray-600">
-                            {{ session.agent.platform ? session.agent.platform : 'Unknown' }} - {{ session.agent.browser ? session.agent.browser : 'Unknown' }}
+                            {{ session.agent.platform || $t('Inconnu') }} · {{ session.agent.browser || $t('Inconnu') }}
                         </div>
 
                         <div>
                             <div class="text-xs text-gray-500">
                                 {{ session.ip_address }},
 
-                                <span v-if="session.is_current_device" class="text-green-500 font-semibold">This device</span>
-                                <span v-else>Last active {{ session.last_active }}</span>
+                                <span v-if="session.is_current_device" class="text-green-500 font-semibold">{{ $t('Cet appareil') }}</span>
+                                <span v-else>{{ $t('Dernière activité') }} : {{ session.last_active }}</span>
                             </div>
                         </div>
                     </div>
@@ -89,29 +93,29 @@ const closeModal = () => {
 
             <div class="flex items-center mt-5">
                 <PrimaryButton @click="confirmLogout">
-                    Déconnecter les autres sessions de navigation
+                    {{ $t("Déconnecter les autres sessions de navigation") }}
                 </PrimaryButton>
 
                 <ActionMessage :on="form.recentlySuccessful" class="ms-3">
-                    Fait.
+                    {{ $t("Fait.") }}
                 </ActionMessage>
             </div>
 
             <!-- Log Out Other Devices Confirmation Modal -->
             <DialogModal :show="confirmingLogout" @close="closeModal">
                 <template #title>
-                    Déconnecter les autres sessions de navigation
+                    {{ $t("Déconnecter les autres sessions de navigation") }}
                 </template>
 
                 <template #content>
-                    Veuillez saisir votre mot de passe pour confirmer que vous souhaitez vous déconnecter de vos autres sessions de navigateur sur tous vos appareils.
+                    {{ $t("Veuillez saisir votre mot de passe pour confirmer que vous souhaitez vous déconnecter de vos autres sessions de navigateur sur tous vos appareils.") }}
                     <div class="mt-4">
                         <TextInput
                             ref="passwordInput"
                             v-model="form.password"
                             type="password"
                             class="mt-1 block w-3/4"
-                            placeholder="Password"
+                            :placeholder="$t('Mot de passe')"
                             autocomplete="current-password"
                             @keyup.enter="logoutOtherBrowserSessions"
                         />
@@ -122,7 +126,7 @@ const closeModal = () => {
 
                 <template #footer>
                     <SecondaryButton @click="closeModal">
-                        Annuler
+                        {{ $t("Annuler") }}
                     </SecondaryButton>
 
                     <PrimaryButton
@@ -131,7 +135,7 @@ const closeModal = () => {
                         :disabled="form.processing"
                         @click="logoutOtherBrowserSessions"
                     >
-                        Déconnecter les autres sessions de navigation
+                        {{ $t("Déconnecter les autres sessions de navigation") }}
                     </PrimaryButton>
                 </template>
             </DialogModal>
