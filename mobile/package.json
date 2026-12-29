@@ -10,7 +10,7 @@
   "dependencies": {
     "@capacitor/android": "^8.6.2",
     "@capacitor/core": "8.6.2",
-    "@capacitor/keyboard": "^8.0.0"
+    "@capacitor/keyboard": "^8.0.7"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.2",
