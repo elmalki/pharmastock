@@ -5,7 +5,7 @@ Rien du Laravel n'est embarqué : une mise à jour du site est visible dans l'ap
 
 - Nom : **Lfarmaçien** · bundle id : `com.kmtservice.lfarmacien` (à confirmer par l'utilisateur avant de créer la fiche App Store Connect).
 - Icône : `resources/icon-1024.png` (1024×1024, RGB, sans transparence).
-- Le projet `ios/` est dans la branche (Capacitor SPM). Build actuel : 1.0 (5) (même coque, refait le 2026-12-29) ; build 4 : même coque que le 3 ; build 3 : le menu « Patients » (pharma.kmt-service.com, Lfarmaçien Patients) s'ouvre dans l'app (server.allowNavigation).
+- Le projet `ios/` est dans la branche (Capacitor SPM). Build actuel : 1.0 (6) (même coque, refait le 2026-12-29 après la correction de la page de connexion) ; build 5 : même coque ; build 4 : même coque que le 3 ; build 3 : le menu « Patients » (pharma.kmt-service.com, Lfarmaçien Patients) s'ouvre dans l'app (server.allowNavigation).
 
 ## Sur le Mac (Xcode 26.3)
 
